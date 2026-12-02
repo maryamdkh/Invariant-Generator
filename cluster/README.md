@@ -61,7 +61,8 @@ rsync -av <user>@<cluster>:<project-dir>/Invariant-Generator/results/feynman_ben
 .venv/bin/python scripts/merge_feynman_benchmark.py results/feynman_benchmark/v2
 ```
 
-Partition names, module systems and per-cluster limits differ between Vera
+Vera has a 60,000-file home quota: use the container setup in
+`cluster/vera/README.md`. Partition names, module systems and per-cluster limits differ between Vera
 and Arrhenius; add `#SBATCH -p <partition>` if your project requires one.
 
 ## LLM-SRBench (LSR-Transform)

@@ -22,7 +22,7 @@ RUN="${RUN:-fey_l1_s1}"
 TASKS="${TASKS:-cluster/tasks_l1.txt}"
 ARCH="$(uname -m)"
 export UV_PROJECT_ENVIRONMENT="$PWD/.venv-$ARCH"
-PYTHON="$UV_PROJECT_ENVIRONMENT/bin/python"
+PYTHON="${PYTHON:-$UV_PROJECT_ENVIRONMENT/bin/python}"  # Vera: PYTHON=cluster/vera/python
 export OMP_NUM_THREADS=1
 
 read -r EQUATION SEED < <(sed -n "${SLURM_ARRAY_TASK_ID}p" "$TASKS")

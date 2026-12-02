@@ -51,6 +51,14 @@ RUN, TASKS, MANIFEST, DATA_DIR; 16 cores, 64G, 1.5 h). Julia needs LD_PRELOAD
 of its bundled libstdc++ (handled in scripts). Cost ~0.28 GPU-h per task.
 Results are copied to the Mac with rsync (run on the Mac).
 
+## Vera (C3SE), second cluster (RESEARCH_LOG 99)
+
+Project `C3SE2026-1-12` (departmental, over allocation, ends 2027-01-01),
+partition `vera`, CPU only. Home quota 60,000 files, so the runtime is one
+Apptainer image (`cluster/vera/invariant-generator.def`) run through
+`cluster/vera/python`; submit the usual array scripts with
+`PYTHON=cluster/vera/python`. Steps: `cluster/vera/README.md`. Not tested yet.
+
 ## Results so far
 
 - Feynman full run, v3, seed 42 (110 equations): recovered pipeline 85,

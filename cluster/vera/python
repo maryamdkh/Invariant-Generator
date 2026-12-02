@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Drop-in "python" for Vera: runs the project's Python inside the container.
+#   cluster/vera/python scripts/run_feynman_benchmark.py ...
+#   PYTHON=cluster/vera/python sbatch ... cluster/feynman_array.sbatch
+# Code comes from this checkout (src/ on PYTHONPATH); packages, Julia and the
+# precompiled PySR come from the image. Julia's writable depot (logs, any
+# extra compilation) lives in node-local $TMPDIR, never in the home quota.
+set -euo pipefail
+
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+SIF="${IG_SIF:-$HOME/containers/invariant-generator.sif}"
+SCRATCH="${TMPDIR:-/tmp}/ig-${USER}"
+mkdir -p "$SCRATCH/julia_depot"
+
+if [ ! -f "$SIF" ]; then
+    echo "Container not found: $SIF (build it, see cluster/vera/README.md)" >&2
+    exit 1
+fi
+
+export APPTAINERENV_PYTHONPATH="$REPO/src"
+export APPTAINERENV_JULIA_DEPOT_PATH="$SCRATCH/julia_depot:/opt/julia_depot"
+export APPTAINERENV_JULIA_CPU_TARGET="generic;skylake-avx512,clone_all;icelake-server,clone_all;znver3,clone_all"
+export APPTAINERENV_PYTHON_JULIAPKG_OFFLINE=yes
+# The Arrhenius scripts may preload a libstdc++ from a venv that does not
+# exist here; the image has a recent one, so never pass LD_PRELOAD inside.
+unset LD_PRELOAD
+
+exec apptainer exec --bind "$SCRATCH" --pwd "$PWD" "$SIF" /opt/venv/bin/python "$@"

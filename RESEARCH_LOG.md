@@ -1865,3 +1865,46 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Order (one at a time): FEY-L2-B, FEY-L2-A, FEY-L3-B, FEY-L3-A. Task lists
   `cluster/tasks_l2.txt`, `cluster/tasks_l3.txt` (119 each, seed 42).
   Data reach Arrhenius by rsync from the Mac (gitignored).
+
+## 98. IJCAI-27 paper skeleton (2026-11-30)
+
+- Goal: start writing the paper for IJCAI-27 (main track, anonymous; 7
+  content pages + 2 for references/ethics; line numbers on; abstract <= 200
+  words; named.bst citations, no natbib; captions below figures and tables).
+- Done: `paper/ijcai27/` with `main.tex` (sections, page budget, writing
+  notes and `\todo{}` placeholders; `\finalfalse`/`\finaltrue` switch for
+  submission vs camera-ready), `references.bib` (13 starter entries, to be
+  verified), unmodified copies of the official `ijcai27.sty` and `named.bst`
+  (official kit in `paper/FormattingGuidelines-IJCAI-27/`).
+- Not compiled yet: no LaTeX on the Mac (compile on Overleaf or install
+  a TeX distribution). Static checks passed (braces, environments,
+  citation keys, labels).
+
+## 99. Vera (C3SE) as a second cluster: container setup for the file quota (2026-12-02)
+
+- Goal: run experiments on Vera too. Access: departmental project
+  `C3SE2026-1-12` (CSE, Centre Local, ends 2027-01-01; 911,895 h used of
+  430,000, so jobs run at low priority). Home quota 30 GiB / 60,000 files,
+  28,859 already used.
+- Problem: a normal setup does not fit. Mac counts: venv 38,682 files,
+  Julia depot 24,944 (~63,600 together, above the whole quota).
+- Done: `cluster/vera/invariant-generator.def` (Apptainer image: Python
+  3.12 venv with the uv.lock versions of the symbolic + benchmarks extras,
+  CPU build of the same torch 2.12.0, Julia + SymbolicRegression.jl
+  precompiled for generic/skylake-avx512/icelake/znver3) = 1 file.
+  `cluster/vera/python` runs it with the checkout's `src/` on PYTHONPATH and
+  Julia's writable depot in node-local `$TMPDIR`. The three array scripts
+  take `PYTHON=cluster/vera/python`; their default (Arrhenius venv) is
+  unchanged. Steps in `cluster/vera/README.md`. No shared Python code changed,
+  so the Hill check does not apply.
+- Not yet tested on Vera (image not built). Caveat: CPU torch instead of
+  CUDA torch; Vera results are not bit-identical to Arrhenius (different
+  CPUs anyway).
+- Next: build the image, smoke test, then run the next queued experiment
+  (FEY-L2-B) there if the queue is fast.
+- Arrhenius status (2026-12-02): FEY-L2-B = job 5734158 (tasks 1-105 done,
+  106-119 pending with JobArrayTaskLimit and nothing running: stuck throttle
+  as in entry 88, reset with `scontrol update JobId=5734158
+  ArrayTaskThrottle=40`); FEY-L2-A = job 5734166 (1-98 done, 99-119 pending,
+  Priority). Results `results/feynman_benchmark/fey_l2_{a,b}/seed42/`.
+- Vera plan: FEY-L3-B next (independent of the L2 jobs), then FEY-L3-A.

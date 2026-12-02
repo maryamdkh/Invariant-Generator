@@ -33,7 +33,7 @@ KEEP_ARTIFACTS="${KEEP_ARTIFACTS:-pack}"
 ARCH="$(uname -m)"
 export UV_PROJECT_ENVIRONMENT="$PWD/.venv-$ARCH"
 export JULIA_DEPOT_PATH="$PWD/.julia_depot-$ARCH"
-PYTHON="$UV_PROJECT_ENVIRONMENT/bin/python"
+PYTHON="${PYTHON:-$UV_PROJECT_ENVIRONMENT/bin/python}"  # Vera: PYTHON=cluster/vera/python
 # Julia (PySR) needs a newer libstdc++ than many clusters ship in /lib64
 # (GLIBCXX_3.4.30 not found). Preload only the copy bundled with Julia;
 # putting its whole lib directory on LD_LIBRARY_PATH breaks Julia's own

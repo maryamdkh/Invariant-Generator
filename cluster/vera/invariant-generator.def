@@ -1,0 +1,51 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+# Whole runtime (Python venv + Julia + precompiled PySR) in ONE file, so it
+# costs 1 file of the Vera home quota (60,000 files) instead of ~60,000.
+# Build from the repository root on Vera (see cluster/vera/README.md):
+#   apptainer build ~/containers/invariant-generator.sif cluster/vera/invariant-generator.def
+# The repository code is NOT inside the image: cluster/vera/python puts the
+# checkout's src/ on PYTHONPATH, so `git pull` updates code without a rebuild.
+# Rebuild only when pyproject.toml / uv.lock change.
+
+%files
+    pyproject.toml /opt/ig/pyproject.toml
+    uv.lock /opt/ig/uv.lock
+
+%post
+    set -eu
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends ca-certificates curl git
+    rm -rf /var/lib/apt/lists/*
+
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh
+    export UV_PYTHON_INSTALL_DIR=/opt/python
+    export UV_CACHE_DIR=/tmp/uv-cache
+    uv venv --python 3.12 /opt/venv
+
+    # Same pinned versions as uv.lock (extras symbolic + benchmarks), except
+    # torch: the CPU build of the same version (jobs run on CPU cores; this
+    # drops ~3 GB of CUDA libraries).
+    cd /opt/ig
+    uv export --frozen --no-hashes --no-dev --no-emit-project \
+        --extra symbolic --extra benchmarks -o /tmp/req-all.txt
+    TORCH_VERSION=$(sed -n 's/^torch==\([0-9.]*\).*/\1/p' /tmp/req-all.txt | head -1)
+    grep -vE '^(torch|triton|nvidia-|cuda-)' /tmp/req-all.txt > /tmp/req.txt
+    uv pip install --python /opt/venv/bin/python -r /tmp/req.txt
+    uv pip install --python /opt/venv/bin/python "torch==${TORCH_VERSION}" \
+        --index-url https://download.pytorch.org/whl/cpu
+
+    # Julia + SymbolicRegression.jl, precompiled into a depot inside the image.
+    # Multi-target code so the same cache loads on Vera's Skylake, Icelake and
+    # Zen nodes without recompiling (cluster/vera/python sets the same target).
+    export JULIA_DEPOT_PATH=/opt/julia_depot
+    export JULIA_CPU_TARGET="generic;skylake-avx512,clone_all;icelake-server,clone_all;znver3,clone_all"
+    /opt/venv/bin/python -c "import numpy as np; from pysr import PySRRegressor; X = np.random.default_rng(0).uniform(1, 2, size=(50, 2)); PySRRegressor(niterations=2, progress=False).fit(X, X[:, 0] * X[:, 1]); print('PySR ready')"
+
+    rm -rf /tmp/uv-cache /tmp/req-all.txt /tmp/req.txt
+    chmod -R a+rX /opt
+
+%labels
+    Description Invariant-Generator runtime (Python + PySR/Julia) for C3SE Vera
