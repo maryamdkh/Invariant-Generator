@@ -21,6 +21,7 @@ export APPTAINERENV_PYTHONPATH="$REPO/src"
 export APPTAINERENV_JULIA_DEPOT_PATH="$SCRATCH/julia_depot:/opt/julia_depot"
 export APPTAINERENV_JULIA_CPU_TARGET="generic;skylake-avx512,clone_all;icelake-server,clone_all;znver3,clone_all"
 export APPTAINERENV_PYTHON_JULIAPKG_OFFLINE=yes
+export APPTAINERENV_PYTHON_JULIAPKG_EXE=/opt/julia-1.11.9/bin/julia
 # The Arrhenius scripts may preload a libstdc++ from a venv that does not
 # exist here; the image has a recent one, so never pass LD_PRELOAD inside.
 unset LD_PRELOAD
