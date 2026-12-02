@@ -22,7 +22,12 @@ From: ubuntu:24.04
 
     curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh
     export UV_PYTHON_INSTALL_DIR=/opt/python
-    export UV_CACHE_DIR=/tmp/uv-cache
+    # Build scratch inside the image, NOT /tmp: Apptainer binds the host /tmp
+    # during builds, and on a shared login node /tmp/uv-cache may belong to
+    # another user (Permission denied).
+    mkdir -p /opt/build/tmp
+    export UV_CACHE_DIR=/opt/build/uv-cache
+    export TMPDIR=/opt/build/tmp
     uv venv --python 3.12 /opt/venv
 
     # Same pinned versions as uv.lock (extras symbolic + benchmarks), except
@@ -30,10 +35,10 @@ From: ubuntu:24.04
     # drops ~3 GB of CUDA libraries).
     cd /opt/ig
     uv export --frozen --no-hashes --no-dev --no-emit-project \
-        --extra symbolic --extra benchmarks -o /tmp/req-all.txt
-    TORCH_VERSION=$(sed -n 's/^torch==\([0-9.]*\).*/\1/p' /tmp/req-all.txt | head -1)
-    grep -vE '^(torch|triton|nvidia-|cuda-)' /tmp/req-all.txt > /tmp/req.txt
-    uv pip install --python /opt/venv/bin/python -r /tmp/req.txt
+        --extra symbolic --extra benchmarks -o /opt/build/req-all.txt
+    TORCH_VERSION=$(sed -n 's/^torch==\([0-9.]*\).*/\1/p' /opt/build/req-all.txt | head -1)
+    grep -vE '^(torch|triton|nvidia-|cuda-)' /opt/build/req-all.txt > /opt/build/req.txt
+    uv pip install --python /opt/venv/bin/python -r /opt/build/req.txt
     uv pip install --python /opt/venv/bin/python "torch==${TORCH_VERSION}" \
         --index-url https://download.pytorch.org/whl/cpu
 
@@ -44,7 +49,7 @@ From: ubuntu:24.04
     export JULIA_CPU_TARGET="generic;skylake-avx512,clone_all;icelake-server,clone_all;znver3,clone_all"
     /opt/venv/bin/python -c "import numpy as np; from pysr import PySRRegressor; X = np.random.default_rng(0).uniform(1, 2, size=(50, 2)); PySRRegressor(niterations=2, progress=False).fit(X, X[:, 0] * X[:, 1]); print('PySR ready')"
 
-    rm -rf /tmp/uv-cache /tmp/req-all.txt /tmp/req.txt
+    rm -rf /opt/build
     chmod -R a+rX /opt
 
 %labels
