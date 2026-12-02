@@ -1908,3 +1908,13 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   ArrayTaskThrottle=40`); FEY-L2-A = job 5734166 (1-98 done, 99-119 pending,
   Priority). Results `results/feynman_benchmark/fey_l2_{a,b}/seed42/`.
 - Vera plan: FEY-L3-B next (independent of the L2 jobs), then FEY-L3-A.
+- Vera setup working (2026-12-02): image built on vera1 (870 MB, 1 file;
+  fixes on the way: build scratch out of the shared /tmp, Julia pinned to
+  1.11.9 as on the Mac (unpinned juliapkg took 1.13.4 and the install
+  failed), `--writable-tmpfs` for juliapkg's lock file). Smoke test on a
+  compute node: imports 13 s, PySR found x0/x1 in 20 s with no recompiling.
+- FEY-L3-B submitted on Vera: job 10854486, commit 1b2f270, same settings as
+  FEY-B / L1-B / L2-B (`configs/feynman_pysr_paper.toml`, 8 cores, 1 h PySR,
+  2 h wall, seed 42, 119 tasks, %40). First 40 tasks started at once.
+  Results `results/feynman_benchmark/fey_l3_b/seed42/` on Vera. Caveat:
+  different cluster from the other B runs (x86_64, CPU torch).

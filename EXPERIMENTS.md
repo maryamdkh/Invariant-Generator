@@ -251,7 +251,7 @@ Data `data/feynman_redundant/{L1,L2,L3}` (`scripts/prepare_redundant_feynman.py`
 | FEY-L1-A3 | Feynman L1, 4 eqs with y < 0 | A2 + log(-y) Stage 1 target (`configs/feynman_redundant_linear_knee_signed.toml`) | R | done | 1 (42) | `567b458` | III_19_51, test_9 now n = n* = 5 but not recovered (1.06e-6 near miss; 1 h cap). L1 total A2+A3 92/119 vs FEY-B 93, A 75, L1-B 54; held out 82 vs FEY-B 81 | 94, 95, 96 |
 | FEY-L2-B | Feynman L2 (x = u1 + u2 + u3, 3d inputs) | PySR alone (`configs/feynman_pysr_paper.toml`) | R | running on Arrhenius: job 5734158, 105/119 done (2026-12-02) | 1 (42) | | vs FEY-B 93 | 97 |
 | FEY-L2-A | Feynman L2 | Ours, Stage 1 rule frozen (`configs/feynman_redundant_linear_knee_signed.toml`) | R | running on Arrhenius: job 5734166, 98/119 done (2026-12-02) | 1 (42) | | vs FEY-L2-B, FEY-B; held out | 97 |
-| FEY-L3-B | Feynman L3 (L1 + d distractors, 3d inputs) | PySR alone (`configs/feynman_pysr_paper.toml`) | R | planned | 1 (42) | | vs FEY-B 93 | 97 |
+| FEY-L3-B | Feynman L3 (L1 + d distractors, 3d inputs) | PySR alone (`configs/feynman_pysr_paper.toml`) | R | running on Vera: job 10854486, submitted 2026-12-02 | 1 (42) | | vs FEY-B 93 | 97 |
 | FEY-L3-A | Feynman L3 | Ours, Stage 1 rule frozen (`configs/feynman_redundant_linear_knee_signed.toml`) | R | planned | 1 (42) | | vs FEY-L3-B, FEY-B; held out | 97 |
 
 ### 6. Noise robustness
