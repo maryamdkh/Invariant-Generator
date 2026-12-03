@@ -2074,3 +2074,39 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   redundancy gains. The raw share must be fixed before rerunning; 1/3 was
   seen on these results, 0.5 was fixed in advance. Decision pending
   (author).
+
+## 105. Stage 1 thresholds instead of a portfolio: offline replay (2026-12-03)
+
+- Goal: the author rejected the portfolio (entry 104); can Stage 1
+  thresholds alone stop the harmful reductions on the original inputs
+  without losing the L1/L2 gains?
+- Method: `experiments/probes/stage1_rule_replay.py` re-runs the selection
+  logic of `run_adaptive_sweep` on the saved Stage 1 curves (val/train NRMSE
+  per n + full-input reference, from each task's artifacts.tar.gz). Same n
+  as the run -> the actual result; no reduction -> PySR alone on the same
+  inputs (feyb_paper / fey_l1_b / fey_l2_b); another n -> unknown. Check:
+  replaying the current rule reproduces every selected n (one
+  harmless mismatch, I_6_2a has 1 input). Output
+  `experiments/outputs/stage1_rule_replay.txt`.
+- Knobs: relative factor (2), floor (1e-3), knee ratio (1.25), last-n check
+  (compare the last swept n with the reference, i.e. the missing knee test),
+  reference-fit gate (reduce only if reference NRMSE <= gate).
+- Results (original / L1 / L2; PySR alone 93 / 54 / 36; current 89 / 91 / 79):
+  - factor 1.5 or 1.25, floor 1e-4: no gain on original (89-90).
+  - knee 1.10: hurts L1/L2 (needs larger n, not swept -> unknown; >= 77/66).
+  - last-n check only: 90 / 91 / 79 (fixes test_7; costs nothing).
+  - last-n check + gate 0.04: 92 / 91 / 80; gate 0.03: 92 / 90 / 77;
+    gate 0.02: 93 / 89 / 70; gate 0.01: 93 / 76 / 49.
+  All with 0 unknowns, so these numbers are exact for seed 42 (no rerun
+  needed on original/L1/L2).
+- Why no threshold gives 93 for free: on test_5 and I_29_16 the reduced fit
+  is as good as the full-input fit (val/ref 0.90 and 0.73), so no rule on
+  these numbers can see the error; only the gate removes them, and the gate
+  also removes L2 equations whose reference is weak because of the
+  redundant inputs (exactly where the encoder helps).
+- Caveat: gate value chosen after seeing original/L1/L2. L3 (FEY-L3-A not
+  run) stays the held-out test for whatever rule is frozen now. 92 vs 93 is
+  within single-seed noise (+-2).
+- Decision pending (author): which rule to freeze. Implementing needs
+  opt-in keys in `adaptive.py`/`config.py` (default = current behaviour)
+  and the Hill old-vs-new check.
