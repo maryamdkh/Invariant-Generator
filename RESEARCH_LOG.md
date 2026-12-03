@@ -1918,3 +1918,33 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   2 h wall, seed 42, 119 tasks, %40). First 40 tasks started at once.
   Results `results/feynman_benchmark/fey_l3_b/seed42/` on Vera. Caveat:
   different cluster from the other B runs (x86_64, CPU torch).
+
+## 100. FEY-L3-B: PySR alone on Feynman L3 (L1 + d distractors), 51/115 (2026-12-03)
+
+- Job 10854486 on Vera (C3SE2026-1-12), commit `1b2f270`, same settings as
+  FEY-B / L1-B (`configs/feynman_pysr_paper.toml`, 8 cores, 1 h PySR, seed
+  42). 115/119 completed. Results rsynced to
+  `results/feynman_benchmark/fey_l3_b/seed42/`.
+- 4 tasks FAILED with exit 134 after 22-38 min: II_11_27 (task 18), I_30_5
+  (74), I_32_17 (75), test_16 (107). Log: `GC error (probable corruption)`,
+  then `!!! ERROR in jl_ -- ABORTING !!!`, inside SymbolicRegression's
+  threaded constant optimization. Not memory (MaxRSS ~2.2 GB of 94.8 GB),
+  not one bad node (3 different nodes), not the equations (all 4 ran fine in
+  L1-B on Arrhenius): a random Julia GC crash. Rerun of these 4 with the
+  same settings (`--array=18,74,75,107`); if they crash again, count as not
+  recovered and consider multiprocessing for Vera (opt-in).
+- Scoring probe `experiments/probes/fey_baseline_score.py` (new, read-only);
+  output `experiments/outputs/fey_l3_b_score.txt`.
+- Recovered: **51/115** (51/119 with the 4 missing as not recovered). On the
+  same 115: L1-B 53, FEY-B 92. Vs L1-B: 9 gained, 11 lost. Vs FEY-B: 1 gained
+  (I_37_4), 42 lost. The 4 missing: L1-B recovered 1 of them, FEY-B 1.
+- By d (L3-B / L1-B / FEY-B): d=1 1/1/1, d=2 12/12/13, d=3 20/21/32,
+  d=4 14/14/23, d=5 4/5/15, d>=6 0/0/8.
+- Time: 64/115 full hour (L1-B 62, FEY-B 23 on the same); median 494 s on
+  the 51 recovered. Not recovered: median fresh error 5.1e-2, 8 near misses
+  (< 1e-3). Symbolic check passes on 38.
+- Reading: adding d distractors on top of the split costs PySR almost
+  nothing more (51 vs 53, inside the noise; the 9/11 churn shows how much a
+  single seed moves individual equations). The drop is from the split.
+  Caveat: different cluster (Vera x86_64, CPU torch) from L1-B.
+- Next: the 4 reruns; FEY-L2-A/B on Arrhenius; then FEY-L3-A.

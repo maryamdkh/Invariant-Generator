@@ -763,3 +763,26 @@ quadratic.
   end, the encoder removes the cost of a redundant linear input space
   (54 -> 92, PySR on clean inputs 93), finding exact interpretable
   combinations; the remaining misses have identified causes.
+
+## FEY-L3-B: PySR alone with split inputs plus distractors (RESEARCH_LOG 100)
+
+- **Result (115 of 119; 4 tasks crashed, rerun pending).** PySR alone
+  recovers 51/115. On the same 115 equations: L1-B (split only) 53, FEY-B
+  (original inputs) 92. All equations with d >= 6 are lost, as on L1.
+- **Meaning.** Adding d irrelevant inputs on top of the split (3d inputs in
+  total) does not hurt PySR measurably beyond the split itself. The cost of
+  the redundant representation is the linear mixing of the inputs, not the
+  extra columns: PySR seems to ignore unused inputs cheaply but cannot
+  cheaply assemble sums.
+- **Why.** Distractors only enlarge the leaf set; a correct expression never
+  uses them, and PySR's selection drops expressions that do. The sums
+  still cost 2+ nodes per occurrence, which is what pushes the expressions
+  toward maxsize 35 and the time cap (64/115 full hour vs 23 for FEY-B).
+- **Caveats.** One seed: 9 gained and 11 lost vs L1-B shows how much single
+  equations move between runs; only the totals are meaningful. Run on Vera
+  (x86_64, CPU torch) while the other B runs ran on Arrhenius. 4 tasks
+  crashed in Julia's GC (not memory, not the equations); counting them as
+  not recovered gives 51/119.
+- **Contribution supported.** L3 baseline for the held-out test: the gap
+  FEY-L3-A must close is 51 -> ~92. Also supports the framing that the
+  harmful redundancy is mixing, which is what the linear encoder removes.

@@ -57,7 +57,10 @@ Project `C3SE2026-1-12` (departmental, over allocation, ends 2027-01-01),
 partition `vera`, CPU only. Home quota 60,000 files, so the runtime is one
 Apptainer image (`cluster/vera/invariant-generator.def`) run through
 `cluster/vera/python`; submit the usual array scripts with
-`PYTHON=cluster/vera/python`. Steps: `cluster/vera/README.md`. Not tested yet.
+`PYTHON=cluster/vera/python`. Steps: `cluster/vera/README.md`. Working:
+FEY-L3-B ran there (RESEARCH_LOG 100: 51/115, L1-B 53, FEY-B 92 on the same
+115). 4 tasks (18, 74, 75, 107) hit a random Julia GC crash (exit 134);
+rerun with `--array=18,74,75,107`. Next on Vera: FEY-L3-A.
 
 ## Results so far
 
