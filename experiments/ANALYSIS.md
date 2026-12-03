@@ -849,3 +849,24 @@ quadratic.
   the cost has one identified cause, Stage 1's choice of n, which is also
   the main limit on L2. Full ladder (PySR / ours): original 93 / 89,
   L1 54 / 92, L2 36 / 79, L3 52 / to run.
+
+## Stage 1 rule after FEY-A: last-n check + reference-fit gate (RESEARCH_LOG 105, 106)
+
+- Meaning: ours lost to PySR alone on the original inputs (89 vs 93)
+  because Stage 1 compressed 15 equations it should have left alone. Two
+  Stage 1 changes, replayed exactly on the saved runs, give original 92 /
+  L1 91 / L2 80 (PySR alone 93 / 54 / 36): the encoder no longer hurts
+  clean inputs beyond single-seed noise and keeps the redundancy gains.
+- Why: (1) the knee rule accepted the largest swept n without comparing it
+  with the full-input fit, which is its n + 1 (a bug); (2) when the
+  full-input network itself does not fit (NRMSE > 0.04), its fit errors are
+  larger than the error of a wrong merge, so Stage 1 cannot judge; handing
+  the inputs to PySR unchanged is the safe default.
+- Honest notes: the gate value was chosen after seeing original/L1/L2;
+  FEY-L3-A is the held-out check. The remaining loss on the original inputs
+  (test_5, I_29_16: the merged fit is as good as the full fit) is invisible
+  to any fit-based rule; that is a limit of an MLP-precision Stage 1. Gate
+  0.02 would give 93 on the original at the cost of L2 (70).
+- Contribution supported: "the encoder does no harm without redundancy"
+  holds up to one equation (within noise), with a rule that is a stated,
+  checkable condition rather than a tuned budget split.

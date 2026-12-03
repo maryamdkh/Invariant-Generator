@@ -363,7 +363,7 @@ def test_stage1_restarts_keep_the_best_seed_per_dimension(tmp_path, monkeypatch)
     assert [record["seed"] for record in result.runs[0].restarts] == [10, 11, 12]
 
 
-def _knee_sweep(tmp_path, monkeypatch, values, *, knee_ratio, stop=True):
+def _knee_sweep(tmp_path, monkeypatch, values, *, knee_ratio, stop=True, reference=None, **adaptive):
     config = Config()
     config.invariants.selected = ["I1", "I2", "I3", "I4", "I5"]
     config.invariants.enable_second_order = True
@@ -376,6 +376,12 @@ def _knee_sweep(tmp_path, monkeypatch, values, *, knee_ratio, stop=True):
     config.adaptive.rmse_threshold = 0.2
     config.adaptive.knee_ratio = knee_ratio
     config.adaptive.stop_on_first_success = stop
+    if reference is not None:
+        config.adaptive.acceptance = "relative_to_reference"
+        config.adaptive.relative_factor = 2.0
+        config.adaptive.relative_floor = 0.0
+    for key, value in adaptive.items():
+        setattr(config.adaptive, key, value)
 
     def fake_train_from_config(run_config):
         exp = run_config.experiment_dir
@@ -392,7 +398,7 @@ def _knee_sweep(tmp_path, monkeypatch, values, *, knee_ratio, stop=True):
 
     monkeypatch.setattr("invariant_generator.adaptive.train_from_config", fake_train_from_config)
     monkeypatch.setattr("invariant_generator.adaptive.evaluate_checkpoint_on_train_and_test", fake_evaluate)
-    return run_adaptive_sweep(config)
+    return run_adaptive_sweep(config, reference=reference)
 
 
 def test_knee_rule_off_keeps_first_passing_n(tmp_path, monkeypatch):
@@ -413,3 +419,34 @@ def test_knee_rule_accepts_last_n_without_successor(tmp_path, monkeypatch):
     result = _knee_sweep(tmp_path, monkeypatch, [0.5, 0.4, 0.15, 0.05], knee_ratio=1.25, stop=False)
     assert result.selected_n == 4
     assert len(result.runs) == 4
+
+
+def _reference(value):
+    return {"train_metrics": {"rmse": value}, "test_metrics": {"rmse": value}}
+
+
+def test_knee_last_vs_reference_off_keeps_old_behaviour(tmp_path, monkeypatch):
+    # Last swept n (3) passes (0.05 <= 2 x 0.03) and is accepted unchecked.
+    result = _knee_sweep(tmp_path, monkeypatch, [0.5, 0.4, 0.05], knee_ratio=1.25,
+                         reference=_reference(0.03))
+    assert result.selected_n == 3
+
+
+def test_knee_last_vs_reference_rejects_when_reference_is_much_better(tmp_path, monkeypatch):
+    # 0.05 > 1.25 x 0.03: the full-input reference still helps, so no reduction.
+    result = _knee_sweep(tmp_path, monkeypatch, [0.5, 0.4, 0.05], knee_ratio=1.25,
+                         reference=_reference(0.03), knee_last_vs_reference=True)
+    assert result.selected_n is None
+    result = _knee_sweep(tmp_path, monkeypatch, [0.5, 0.4, 0.035], knee_ratio=1.25,
+                         reference=_reference(0.03), knee_last_vs_reference=True)
+    assert result.selected_n == 3
+
+
+def test_reference_fit_gate_skips_sweep_when_reference_does_not_fit(tmp_path, monkeypatch):
+    result = _knee_sweep(tmp_path, monkeypatch, [0.5, 0.05, 0.048], knee_ratio=1.25,
+                         reference=_reference(0.045), reference_fit_gate=0.04)
+    assert result.selected_n is None
+    assert result.runs == []
+    result = _knee_sweep(tmp_path, monkeypatch, [0.5, 0.05, 0.048], knee_ratio=1.25,
+                         reference=_reference(0.035), reference_fit_gate=0.04)
+    assert result.selected_n == 2

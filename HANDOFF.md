@@ -59,7 +59,7 @@ Apptainer image (`cluster/vera/invariant-generator.def`) run through
 `cluster/vera/python`; submit the usual array scripts with
 `PYTHON=cluster/vera/python`. Steps: `cluster/vera/README.md`. Working:
 Ladder (RESEARCH_LOG 102, seed 42, of 119): PySR alone original 93 / L1 54 /
-L2 36 / L3 52; ours original 89 (FEY-A, RESEARCH_LOG 103) / L1 92 / L2 79. FEY-L3-A next. Rare Julia GC crashes (exit 134)
+L2 36 / L3 52; ours original 89 (FEY-A, RESEARCH_LOG 103) / L1 92 / L2 79. Stage 1 rule frozen 2026-12-03 (RESEARCH_LOG 105, 106): `configs/feynman_redundant_linear_knee_signed_gate.toml` (last-n check + reference-fit gate 0.04); replayed on saved runs: original 92 / L1 91 / L2 80. FEY-L3-A next with that config (held out). Rare Julia GC crashes (exit 134)
 on Vera: rerun the task.
 
 ## Results so far

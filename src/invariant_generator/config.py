@@ -274,6 +274,16 @@ class AdaptiveSweepConfig:
     # last swept n needs no n + 1. Requires patience = 0. FEY-L1-S1 chose 1.25
     # (RESEARCH_LOG 90).
     knee_ratio: float = 0.0
+    # Opt-in (False = old behaviour). With the knee rule and a reference, the
+    # last swept n is compared with the bottleneck-free reference (which plays
+    # the n + 1 role) instead of being accepted without comparison
+    # (RESEARCH_LOG 104, 105).
+    knee_last_vs_reference: bool = False
+    # Opt-in (None = old behaviour). Reduce only when the bottleneck-free
+    # reference fits: max(train, val) reference metric <= this value. Otherwise
+    # no n is trained and Stage 1 reports no reduction (PySR gets the inputs
+    # unchanged). FEY-L3-A froze 0.04 (RESEARCH_LOG 105, 106).
+    reference_fit_gate: float | None = None
     # Stage 1 target for Feynman runs (feynman_benchmark.run_pipeline only):
     # fixed = data.target_transform as configured (old behaviour);
     # reference = train the bottleneck-free reference on log y and on y and
@@ -557,7 +567,7 @@ def _set_known_fields(section_obj: Any, values: dict[str, Any], *, section: str)
             if len(value) != 2:
                 raise ValueError("[augmentation].k_range must contain exactly two values.")
             value = (float(value[0]), float(value[1]))
-        elif key == "max_generalization_gap" and value is not None:
+        elif key in {"max_generalization_gap", "reference_fit_gate"} and value is not None:
             value = float(value)
         elif key in {
             "selected",

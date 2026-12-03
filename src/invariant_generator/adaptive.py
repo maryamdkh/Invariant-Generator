@@ -279,6 +279,9 @@ def run_adaptive_sweep(
             float(reference["test_metrics"][metric]),  # type: ignore[index]
         )
         threshold = max(float(config.adaptive.relative_factor) * attainable, float(config.adaptive.relative_floor))
+    gate = config.adaptive.reference_fit_gate
+    gated_out = reference is not None and gate is not None and attainable > float(gate)
+    n_values = [] if gated_out else adaptive_n_values(config)
 
     runs: list[AdaptiveRunSummary] = []
     selected_n: int | None = None
@@ -291,7 +294,7 @@ def run_adaptive_sweep(
     knee_candidate: AdaptiveRunSummary | None = None  # passed; waits for n + 1
 
     restarts = max(1, int(config.adaptive.restarts))
-    for n in adaptive_n_values(config):
+    for n in n_values:
         run_config = config_for_adaptive_n(config, n)
         restart_records: list[dict[str, object]] = []
         best: tuple[float, Config, TrainResult, dict[str, float], dict[str, float]] | None = None
@@ -360,8 +363,14 @@ def run_adaptive_sweep(
             ):
                 chosen = knee_candidate
             knee_candidate = run_summary if passes else None
-            if chosen is None and knee_candidate is not None and n == adaptive_n_values(config)[-1]:
-                chosen = knee_candidate  # last swept n: no n + 1 to compare
+            if chosen is None and knee_candidate is not None and n == n_values[-1]:
+                # Last swept n: no n + 1 was trained. Old behaviour accepts it;
+                # knee_last_vs_reference lets the reference play n + 1.
+                if not (config.adaptive.knee_last_vs_reference and reference is not None) or (
+                    float(knee_candidate.test_metrics[metric])
+                    <= knee_ratio * float(reference["test_metrics"][metric])  # type: ignore[index]
+                ):
+                    chosen = knee_candidate
             if chosen is not None and selected_n is None:
                 chosen.selected = True
                 selected_n = chosen.n
@@ -385,6 +394,8 @@ def run_adaptive_sweep(
             **({} if reference is None else {
                 "acceptance": acceptance,
                 **({"knee_ratio": knee_ratio} if knee_ratio > 0 else {}),
+                **({"knee_last_vs_reference": True} if config.adaptive.knee_last_vs_reference else {}),
+                **({"reference_fit_gate": float(gate), "gated_out": gated_out} if gate is not None else {}),
                 "reference": {k: v for k, v in reference.items() if k != "right_singular_vectors"},
             }),
             "max_generalization_gap": config.adaptive.max_generalization_gap,

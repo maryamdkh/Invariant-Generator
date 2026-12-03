@@ -252,7 +252,7 @@ Data `data/feynman_redundant/{L1,L2,L3}` (`scripts/prepare_redundant_feynman.py`
 | FEY-L2-B | Feynman L2 (x = u1 + u2 + u3, 3d inputs) | PySR alone (`configs/feynman_pysr_paper.toml`) | R | done (1-105 Arrhenius job 5734158, 106-119 Vera job 10856960) | 1 (42) | `1b2f270` | 36/119 vs L1-B 54, FEY-B 93; vs L1-B 2 gained, 20 lost; d >= 5: 1/34; 83 full hour | 97, 100, 102 |
 | FEY-L2-A | Feynman L2 | Ours, Stage 1 rule frozen (`configs/feynman_redundant_linear_knee_signed.toml`) | R | done (1-98 Arrhenius job 5734166, 99-119 Vera job 10856975) | 1 (42) | `1b2f270` | 79/119 vs L2-B 36, FEY-B 93 (all held out); 45 gained, 2 lost vs L2-B; n=d 92, n<d 22 (5 recovered); 12 of the 18 FEY-B-only are n<d | 97, 102 |
 | FEY-L3-B | Feynman L3 (L1 + d distractors, 3d inputs) | PySR alone (`configs/feynman_pysr_paper.toml`) | R | done on Vera (job 10854486; 4 Julia GC crashes rerun as job 10856906) | 1 (42) | `1b2f270` | 52/119 vs L1-B 54, FEY-B 93; vs L1-B 9 gained, 11 lost (noise-level); d >= 6: 0/14 | 97, 99, 100, 102 |
-| FEY-L3-A | Feynman L3 | Ours, Stage 1 rule frozen (`configs/feynman_redundant_linear_knee_signed.toml`) | R | planned | 1 (42) | | vs FEY-L3-B, FEY-B; held out | 97 |
+| FEY-L3-A | Feynman L3 | Ours, Stage 1 rule frozen with last-n check + reference-fit gate 0.04 (`configs/feynman_redundant_linear_knee_signed_gate.toml`) | R | ready (Vera) | 1 (42) | | vs FEY-L3-B 52, FEY-B 93; held out for the rule (same rule replayed: original 92, L1 91, L2 80) | 97, 105, 106 |
 
 ### 6. Noise robustness
 

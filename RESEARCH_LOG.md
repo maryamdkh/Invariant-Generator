@@ -2110,3 +2110,28 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Decision pending (author): which rule to freeze. Implementing needs
   opt-in keys in `adaptive.py`/`config.py` (default = current behaviour)
   and the Hill old-vs-new check.
+
+## 106. Stage 1 rule frozen: last-n check + reference-fit gate 0.04 (2026-12-03)
+
+- Decision (author): freeze the rule from entry 105 instead of a portfolio.
+- Code (opt-in, defaults = old behaviour): `[adaptive]`
+  `knee_last_vs_reference` (bool, default false): with the knee rule and a
+  reference, the last swept n must satisfy val(n) <= knee_ratio x reference
+  val, else no reduction. `reference_fit_gate` (float, default unset): if
+  max(train, val) reference metric > gate, no n is trained and Stage 1
+  reports no reduction (summary records `gated_out`). Files:
+  `src/invariant_generator/adaptive.py`, `config.py`, `benchmark.py` (config
+  writer skips an unset gate), tests in `tests/test_adaptive.py` (3 new).
+  Full test suite passes; `hill_old_vs_new.py f575c4a` prints IDENTICAL.
+- Frozen config: `configs/feynman_redundant_linear_knee_signed_gate.toml`
+  = `feynman_redundant_linear_knee_signed.toml` + `knee_last_vs_reference =
+  true`, `reference_fit_gate = 0.04`.
+- Same rule replayed on the saved seed-42 runs (exact, 0 unknowns): original
+  92 (PySR alone 93), L1 91 (54), L2 80 (36). Gate chosen on these levels;
+  FEY-L3-A (L3, never run with ours) is the held-out test.
+- Vera command (author runs):
+  PYTHON=cluster/vera/python CONFIG=configs/feynman_redundant_linear_knee_signed_gate.toml
+  RUN=fey_l3_a ARMS=pipeline TIMEOUT_MINUTES=60
+  MANIFEST=data/feynman_redundant/L3/manifest.json DATA_DIR=data/feynman_redundant/L3
+  TASKS=cluster/tasks_l3.txt sbatch -A C3SE2026-1-12 -p vera -c 8 -t 02:00:00
+  --array=1-119%40 cluster/feynman_array.sbatch
