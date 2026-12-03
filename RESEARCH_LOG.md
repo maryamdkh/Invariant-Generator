@@ -1973,3 +1973,33 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   redundancy to remove; a drop would show what the encoder costs on clean
   inputs.
 - Order on Vera: FEY-A and FEY-L3-A after the running L2 / L3-B jobs.
+
+## 102. FEY-L2-B 36/119, FEY-L2-A 79/119, FEY-L3-B final 52/119 (2026-12-03)
+
+- All tasks done. L2 runs are split across clusters (see entry 100):
+  L2-B 1-105 Arrhenius + 106-119 Vera (job 10856960); L2-A 1-98 Arrhenius +
+  99-119 Vera (job 10856975). L3-B reruns (job 10856906) all completed, no
+  crash: II_11_27 recovered (1.8e-7), I_30_5 (1.8e-3), I_32_17, test_16 not.
+  Same settings everywhere (seed 42, 8 cores, 1 h PySR).
+- Scores: `experiments/outputs/fey_l2_b_score.txt`, `fey_l2_a_score.txt`,
+  `fey_l3_b_score.txt` (probes `fey_baseline_score.py`,
+  `fey_redundant_score.py`).
+- **FEY-L2-B (PySR alone, x = u1 + u2 + u3): 36/119** (L1-B 54, FEY-B 93).
+  Vs L1-B 2 gained, 20 lost; vs FEY-B 0 gained, 57 lost. By d (L2-B / L1-B /
+  FEY-B): d=2 12/12/13, d=3 17/21/32, d=4 6/15/24, d=5 1/5/15, d>=6 0/0/8.
+  83/119 searches at the 1 h cap (L1-B 65, FEY-B 26); median 847 s on the
+  36 kept.
+- **FEY-L2-A (ours, rule frozen, all held out): 79/119.** Vs L2-B 45 gained,
+  2 lost (III_15_12, I_15_10); vs FEY-B: 4 only ours, 18 only FEY-B.
+  n = d on 92, n < d on 22, n > d on 5. The n < d group is the main gap:
+  ours 5/22 vs FEY-B 17/22, and 12 of the 18 FEY-B-only are n < d. Rows:
+  pure 93 (ours 71 / FEY-B 74), span 20 (5 / 15), other 6 (3 / 4).
+  14 near misses (< 1e-3). Median Stage 1+2 355 s, PySR 183 s, 40 at the cap.
+- **FEY-L3-B final: 52/119** (L1-B 54, FEY-B 93): the 4 reruns added 1.
+- Ladder so far (seed 42, of 119): PySR alone original 93 / L1 54 / L2 36 /
+  L3 52; ours L1 92 / L2 79. FEY-A (ours on original inputs) done on Vera,
+  to rsync; FEY-L3-A to run.
+- Reading: L2 hurts PySR far more than L1 (three-way sums cost more nodes);
+  ours recovers 43 of the 57 lost, but less than on L1 because Stage 1
+  picks n < d more often on L2 (22 vs ~8 on L1). The next lever is Stage 1
+  on finer splits, not PySR. Caveat: one seed, two clusters per L2 run.

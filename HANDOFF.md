@@ -58,9 +58,10 @@ partition `vera`, CPU only. Home quota 60,000 files, so the runtime is one
 Apptainer image (`cluster/vera/invariant-generator.def`) run through
 `cluster/vera/python`; submit the usual array scripts with
 `PYTHON=cluster/vera/python`. Steps: `cluster/vera/README.md`. Working:
-FEY-L3-B ran there (RESEARCH_LOG 100: 51/115, L1-B 53, FEY-B 92 on the same
-115). 4 tasks (18, 74, 75, 107) hit a random Julia GC crash (exit 134);
-rerun with `--array=18,74,75,107`. Next on Vera: FEY-L3-A.
+Ladder (RESEARCH_LOG 102, seed 42, of 119): PySR alone original 93 / L1 54 /
+L2 36 / L3 52; ours L1 92 / L2 79. FEY-A (ours on original inputs) done on
+Vera, rsync + score pending; FEY-L3-A next. Rare Julia GC crashes (exit 134)
+on Vera: rerun the task.
 
 ## Results so far
 

@@ -1,24 +1,24 @@
-fey_l3_b (L3): 115/119 tasks with results, missing: ['feynman_II_11_27', 'feynman_I_30_5', 'feynman_I_32_17', 'feynman_test_16']
-Recovered: 51/115 scored (51/119 counting missing as not recovered)
-  vs fey_l1_b on the same 115: fey_l1_b 53, fey_l3_b 51; gained 9 ['feynman_III_19_51', 'feynman_III_8_54', 'feynman_II_13_17', 'feynman_II_13_23', 'feynman_II_34_29b', 'feynman_II_8_7', 'feynman_I_32_5', 'feynman_I_37_4', 'feynman_I_43_16'], lost 11
+fey_l3_b (L3): 119/119 tasks with results, missing: []
+Recovered: 52/119 scored (52/119 counting missing as not recovered)
+  vs fey_l1_b on the same 119: fey_l1_b 54, fey_l3_b 52; gained 9 ['feynman_III_19_51', 'feynman_III_8_54', 'feynman_II_13_17', 'feynman_II_13_23', 'feynman_II_34_29b', 'feynman_II_8_7', 'feynman_I_32_5', 'feynman_I_37_4', 'feynman_I_43_16'], lost 11
     fey_l1_b on all 119: 54
-  vs feyb_paper on the same 115: feyb_paper 92, fey_l3_b 51; gained 1 ['feynman_I_37_4'], lost 42
+  vs feyb_paper on the same 119: feyb_paper 93, fey_l3_b 52; gained 1 ['feynman_I_37_4'], lost 42
     feyb_paper on all 119: 93
 
 By d (original variables): fey_l3_b / fey_l1_b / feyb_paper  [n scored]
   d=1: 1 / 1 / 1  [1]
   d=2: 12 / 12 / 13  [15]
-  d=3: 20 / 21 / 32  [36]
-  d=4: 14 / 14 / 23  [31]
+  d=3: 20 / 21 / 32  [37]
+  d=4: 15 / 15 / 24  [32]
   d=5: 4 / 5 / 15  [20]
-  d=6: 0 / 0 / 4  [7]
+  d=6: 0 / 0 / 4  [9]
   d=7: 0 / 0 / 3  [3]
   d=8: 0 / 0 / 1  [1]
   d=9: 0 / 0 / 0  [1]
 
-Time: 64 of 115 searches ran the full hour (>= 3500 s)
-  fey_l1_b: 62 full-hour on the same equations
-  feyb_paper: 23 full-hour on the same equations
-  median time on the 51 recovered: 494 s
-Not recovered (63): median fresh error 5.1e-02; near misses (< 1e-3): 8
+Time: 67 of 119 searches ran the full hour (>= 3500 s)
+  fey_l1_b: 65 full-hour on the same equations
+  feyb_paper: 26 full-hour on the same equations
+  median time on the 52 recovered: 497 s
+Not recovered (66): median fresh error 5.1e-02; near misses (< 1e-3): 8
 Symbolic check passes on 38

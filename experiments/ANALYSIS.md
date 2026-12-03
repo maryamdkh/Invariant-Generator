@@ -766,9 +766,9 @@ quadratic.
 
 ## FEY-L3-B: PySR alone with split inputs plus distractors (RESEARCH_LOG 100)
 
-- **Result (115 of 119; 4 tasks crashed, rerun pending).** PySR alone
-  recovers 51/115. On the same 115 equations: L1-B (split only) 53, FEY-B
-  (original inputs) 92. All equations with d >= 6 are lost, as on L1.
+- **Result (all 119; 4 tasks rerun after a Julia GC crash).** PySR alone
+  recovers 52/119; L1-B (split only) 54, FEY-B (original inputs) 93. All
+  equations with d >= 6 are lost, as on L1.
 - **Meaning.** Adding d irrelevant inputs on top of the split (3d inputs in
   total) does not hurt PySR measurably beyond the split itself. The cost of
   the redundant representation is the linear mixing of the inputs, not the
@@ -780,9 +780,48 @@ quadratic.
   toward maxsize 35 and the time cap (64/115 full hour vs 23 for FEY-B).
 - **Caveats.** One seed: 9 gained and 11 lost vs L1-B shows how much single
   equations move between runs; only the totals are meaningful. Run on Vera
-  (x86_64, CPU torch) while the other B runs ran on Arrhenius. 4 tasks
-  crashed in Julia's GC (not memory, not the equations); counting them as
-  not recovered gives 51/119.
+  (x86_64, CPU torch) while L1-B ran on Arrhenius. 4 tasks crashed in
+  Julia's GC (not memory, not the equations) and passed on rerun.
 - **Contribution supported.** L3 baseline for the held-out test: the gap
-  FEY-L3-A must close is 51 -> ~92. Also supports the framing that the
+  FEY-L3-A must close is 52 -> ~93. Also supports the framing that the
   harmful redundancy is mixing, which is what the linear encoder removes.
+
+## FEY-L2-B: PySR alone when each input is split in three (RESEARCH_LOG 102)
+
+- **Result.** 36/119, vs 54 on L1 (split in two) and 93 on the original
+  inputs. Nothing is gained against FEY-B; 57 equations are lost. At d = 4
+  PySR keeps 6/32 (L1 15, original 24); at d >= 5 it keeps 1/34.
+- **Meaning.** The cost of redundancy grows with how finely the useful
+  variables are spread over the inputs: each occurrence of a variable now
+  costs a three-term sum, so PySR loses even more equations than on L1. This
+  is the strongest version of the failure the encoder targets.
+- **Why.** Expression size grows with the number of parts per variable and
+  hits maxsize 35 and the 1 h cap sooner: 83/119 searches use the full hour
+  (L1 65, original 26), and even the 36 kept take a median 847 s.
+- **Caveats.** One seed. Tasks 1-105 ran on Arrhenius, 106-119 on Vera
+  (same settings). The loss vs L1 (20 lost, 2 gained) is well beyond noise.
+- **Contribution supported.** Motivation, scaled up: PySR degrades
+  monotonically with redundancy (93 -> 54 -> 36).
+
+## FEY-L2-A: ours when each input is split in three (RESEARCH_LOG 102)
+
+- **Result.** 79/119 with the Stage 1 rule frozen (nothing tuned on L2, so
+  all 119 are held out). PySR alone on the same inputs 36 (45 gained, 2
+  lost); PySR on the original inputs 93 (4 only ours, 18 only PySR).
+- **Meaning.** The encoder recovers 43 of the 57 equations the finer split
+  takes from PySR, so the method generalizes to a redundancy level it was
+  not tuned on. It does not fully close the gap here, unlike L1 (92 vs 93).
+- **Why the gap.** Mostly Stage 1 choosing too few rows: n < d on 22
+  equations (ours 5/22, PySR on original 17/22), and 12 of the 18
+  PySR-only equations are in this group. When n = d the rows are almost
+  always the exact sums (pure rows on 93) and ours matches PySR on the
+  original inputs (71 vs 74 on those 93). With three parts per variable
+  the MLP sees each variable's effect spread more thinly, so weak variables
+  fall below the knee threshold more often.
+- **Caveats.** One seed; tasks 1-98 on Arrhenius, 99-119 on Vera. 14 near
+  misses (< 1e-3) would move the total with a looser criterion; we keep
+  1e-6 throughout.
+- **Contribution supported.** Held-out generalization of the front-end
+  claim (36 -> 79), and an honest limit: Stage 1's choice of n is the
+  bottleneck as redundancy grows. Ladder so far: PySR 93 / 54 / 36 / 52
+  (original / L1 / L2 / L3), ours - / 92 / 79 / - (FEY-A and FEY-L3-A to come).
