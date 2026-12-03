@@ -825,3 +825,27 @@ quadratic.
   claim (36 -> 79), and an honest limit: Stage 1's choice of n is the
   bottleneck as redundancy grows. Ladder so far: PySR 93 / 54 / 36 / 52
   (original / L1 / L2 / L3), ours - / 92 / 79 / - (FEY-A and FEY-L3-A to come).
+
+## FEY-A: ours on the original Feynman inputs (RESEARCH_LOG 103)
+
+- **Result.** 89/119 vs PySR alone 93/119, same config as the redundancy
+  ladder. Stage 1 finds no reduction on 104 equations, where the pipeline
+  hands the problem to PySR unchanged (identical result by construction).
+  On the 15 it reduces: ours 4, PySR alone 8 (1 gained, 5 lost).
+- **Meaning.** With no redundancy to remove, the encoder mostly steps
+  aside, as it should. Where it does act on clean inputs it is right when
+  the physics has differences of variables (I_9_18, I_8_14, I_6_2b,
+  III_9_52, test_2, test_3: rows are exactly x_i - x_j), and it gains
+  I_9_18, which PySR alone misses.
+- **Why the 5 losses.** Four are Stage 1 choosing n too small and merging
+  variables that act separately (III_8_54, test_5, test_7, test_19); the
+  same failure explains most of ours' misses on L1 and L2. One (I_29_16)
+  has exact rows but PySR timed out on the encoded problem.
+- **Caveats.** One seed; a net -4 is near the +-2 PySR noise. No-reduction
+  rows reuse FEY-B rather than a separate PySR run (same settings and
+  seed). Stage 1 adds a median 171 s per equation.
+- **Contribution supported.** "Does no harm" check, with an honest
+  qualification: the encoder costs little on clean inputs (89 vs 93) and
+  the cost has one identified cause, Stage 1's choice of n, which is also
+  the main limit on L2. Full ladder (PySR / ours): original 93 / 89,
+  L1 54 / 92, L2 36 / 79, L3 52 / to run.

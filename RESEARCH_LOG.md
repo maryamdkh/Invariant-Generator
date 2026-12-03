@@ -2003,3 +2003,33 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   ours recovers 43 of the 57 lost, but less than on L1 because Stage 1
   picks n < d more often on L2 (22 vs ~8 on L1). The next lever is Stage 1
   on finer splits, not PySR. Caveat: one seed, two clusters per L2 run.
+
+## 103. FEY-A: ours on the original Feynman inputs, 89/119 (FEY-B 93) (2026-12-03)
+
+- Vera, commit `9d97a50`, `configs/feynman_redundant_linear_knee_signed.toml`
+  (frozen L-ladder config), `data/feynman_all`, seed 42, 8 cores, 1 h PySR.
+  119/119 done. Results `results/feynman_benchmark/fey_a/seed42/`.
+- Scoring probe `experiments/probes/fey_a_score.py` (new, read-only), output
+  `experiments/outputs/fey_a_score.txt`. Stage 1 searches n = 1..d-1; with
+  no reduction the pipeline hands the problem to PySR unchanged, so those
+  rows report FEY-B (same split, budget, seed), as in
+  `experiment_summary.py` / `merge_feynman_benchmark.py`.
+- Stage 1 found no reduction on 104/119 (= PySR alone), reduced on 15.
+  **Total 89/119 vs FEY-B 93.** On the 15 reduced: ours 4, FEY-B 8;
+  gained I_9_18 (as on L1: rows = the three coordinate differences),
+  lost 5.
+- Correct reductions (rows = true differences): I_6_2b, I_8_14, I_9_18,
+  III_9_52, I_29_16, test_2, test_3. Of these, I_29_16 lost (rows exact,
+  theta1 - theta2, but PySR hit the 1 h cap; FEY-B 455 s); the rest match
+  FEY-B or gain.
+- Wrong reductions (Stage 1 merges variables that act separately):
+  III_8_54 ([1,1,0]), test_5, test_7, test_19, test_13, test_14. Four of
+  the 5 losses are here; III_8_54, test_7, test_19 are the same Stage 1
+  failures as on L1 (entry 96).
+- Stage 1 costs a median 171 s per equation even when it finds nothing.
+- Reading: on clean inputs the encoder mostly steps aside (104/119) and
+  costs 4 equations net, from known Stage 1 n-too-small cases. Single seed;
+  4 is just beyond the +-2 noise, so state it as a small cost, not a
+  significant one, until more seeds.
+- Ladder complete except L3-A (seed 42, of 119): PySR alone original 93 /
+  L1 54 / L2 36 / L3 52; ours original 89 / L1 92 / L2 79.

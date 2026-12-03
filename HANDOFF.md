@@ -59,8 +59,7 @@ Apptainer image (`cluster/vera/invariant-generator.def`) run through
 `cluster/vera/python`; submit the usual array scripts with
 `PYTHON=cluster/vera/python`. Steps: `cluster/vera/README.md`. Working:
 Ladder (RESEARCH_LOG 102, seed 42, of 119): PySR alone original 93 / L1 54 /
-L2 36 / L3 52; ours L1 92 / L2 79. FEY-A (ours on original inputs) done on
-Vera, rsync + score pending; FEY-L3-A next. Rare Julia GC crashes (exit 134)
+L2 36 / L3 52; ours original 89 (FEY-A, RESEARCH_LOG 103) / L1 92 / L2 79. FEY-L3-A next. Rare Julia GC crashes (exit 134)
 on Vera: rerun the task.
 
 ## Results so far
