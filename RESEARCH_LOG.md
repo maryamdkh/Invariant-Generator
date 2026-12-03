@@ -1948,3 +1948,14 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   single seed moves individual equations). The drop is from the split.
   Caveat: different cluster (Vera x86_64, CPU torch) from L1-B.
 - Next: the 4 reruns; FEY-L2-A/B on Arrhenius; then FEY-L3-A.
+- Rerun of the 4 crashed L3-B tasks on Vera: job 10856906
+  (`--array=18,74,75,107`, same settings).
+- L2 moved off Arrhenius (2026-12-03): the remaining tasks had been pending
+  on Priority for over a day. sacct showed no failures: FEY-L2-B 105/105
+  COMPLETED with results, FEY-L2-A 98/98. Pending tasks cancelled
+  (`scancel 5734158 5734166`) and submitted on Vera with the same settings
+  and task numbers: FEY-L2-B 106-119 = job 10856960 (started at once),
+  FEY-L2-A 99-119 = job 10856975 (`configs/feynman_redundant_linear_knee_signed.toml`,
+  ARMS=pipeline, 8 cores, 1 h PySR, 2 h wall). Each equation runs once, so
+  the runs merge without overlap. Caveat: L2-A and L2-B are each split
+  across Arrhenius (aarch64, CUDA torch) and Vera (x86_64, CPU torch).
