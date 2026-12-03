@@ -2033,3 +2033,44 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   significant one, until more seeds.
 - Ladder complete except L3-A (seed 42, of 119): PySR alone original 93 /
   L1 54 / L2 36 / L3 52; ours original 89 / L1 92 / L2 79.
+
+## 104. Why ours < PySR alone on the original inputs (FEY-A 89 vs 93): diagnosis (2026-12-03)
+
+- Author: not acceptable; a front end must not lose to PySR alone on
+  clean inputs, otherwise no claim holds. FEY-L3-A on hold (keep L3 as the
+  untouched held-out level until the method is fixed).
+- Probe `experiments/probes/stage1_last_n_check.py` (reads Stage 1 summaries
+  from the artifacts), outputs `experiments/outputs/stage1_last_n_check_fey_a.txt`,
+  `stage1_last_n_check_l1_l2.txt`.
+- Cause 1, a rule inconsistency: the knee accepts n only if n + 1 improves
+  the fit by > 1.25x, but for the last swept n (= inputs - 1) the code
+  accepts without comparing, although the full-input reference is the
+  n + 1 point. 14 of the 15 FEY-A reductions are such last-n picks. With
+  the comparison, test_7 (1.30), test_2, test_3, test_13, test_16 would be
+  rejected: +1 (test_7), so 90/119. On L1/L2 only 2 selections are last-n,
+  so this barely matters there.
+- Cause 2, MLP precision: Stage 1 decides at the MLP's fit level (NRMSE
+  ~1e-3 to 5e-2) while recovery needs 1e-6. Merging a weak variable costs
+  less than the MLP's own error (test_5: 2.0e-3 vs reference 2.3e-3;
+  test_19: 4.8e-2 vs 4.8e-2), and when the MLP cannot fit at all (III_8_54,
+  reference 0.38) every n passes. No threshold on Stage 1 fixes this
+  without tuning; it is also what drives the n < d misses on L2 (entry 102).
+- Cause 3: I_29_16 has exact rows (theta1 - theta2) but PySR on the encoded
+  inputs hit the 1 h cap (alone: 455 s). Single seed.
+- Safeguard that needs no Stage 1 change: the existing portfolio arm
+  (entry 11, `run_portfolio`): PySR on the groups and on the raw inputs
+  with a split budget, keep the lower validation RMSE (no use of the true
+  formula). Estimate from the existing 1 h runs
+  (`experiments/probes/portfolio_estimate.py`, `experiments/outputs/portfolio_estimate.txt`;
+  an arm counts at a budget share if its 1 h run recovered within that
+  time; approximate):
+  raw share 0.5 (default, set in entry 11): original 93, L1 86, L2 77;
+  raw share 1/3 or 1/4: original 93, L1 89, L2 79;
+  raw share 0.1: original 89, L1 90, L2 79.
+  Pipeline as run: original 89, L1 91 (92 with the II_11_28 scoring fix),
+  L2 79; PySR alone 93 / 54 / 36.
+- Reading: with a portfolio, ours = PySR alone on clean inputs (by
+  construction, up to the budget split) and keeps nearly all of the
+  redundancy gains. The raw share must be fixed before rerunning; 1/3 was
+  seen on these results, 0.5 was fixed in advance. Decision pending
+  (author).

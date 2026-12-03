@@ -1,0 +1,3 @@
+original PySR alone  93  ours (pipeline)  89  portfolio 50/50 estimate  93   (of 119)
+L1       PySR alone  54  ours (pipeline)  91  portfolio 50/50 estimate  86   (of 119)
+L2       PySR alone  36  ours (pipeline)  79  portfolio 50/50 estimate  77   (of 119)
