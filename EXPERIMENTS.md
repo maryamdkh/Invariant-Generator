@@ -223,7 +223,7 @@ the equation index (about 10 equations per d, 5 seeds).
 
 | ID | Dataset | Method | Req | Status | Seeds | Commit | Result | Log |
 |---|---|---|---|---|---|---|---|---|
-| FEY-A | Feynman | Ours | R | planned (old: seed 42, 85/110) | | | | 27 |
+| FEY-A | Feynman, original inputs (`data/feynman_all`, 119) | Ours, same frozen config as the L-ladder (`configs/feynman_redundant_linear_knee_signed.toml`) | R | planned: next on Vera (`cluster/tasks_fey.txt`) | 1 (42) | | ladder row 0: ours vs FEY-B 93 with no redundancy (should not hurt) | 27, 101 |
 | FEY-B | Feynman | PySR alone (PySR-paper budget, `configs/feynman_pysr_paper.toml`, 119 equations) | R | done | 1/5 (42) | `bf38ba6` | 93/119 recovered (78.2%; test_9 run on the Mac); same as 15-min budget on common 109 (87 vs 86) | 83, 84 |
 | FEY-C | Feynman | Distillation | R | planned | | | | |
 | FEY-D | Feynman | Sparse linear | o | planned | | | | |

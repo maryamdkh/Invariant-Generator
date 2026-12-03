@@ -1959,3 +1959,17 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   ARMS=pipeline, 8 cores, 1 h PySR, 2 h wall). Each equation runs once, so
   the runs merge without overlap. Caveat: L2-A and L2-B are each split
   across Arrhenius (aarch64, CUDA torch) and Vera (x86_64, CPU torch).
+
+## 101. FEY-A added: ours on the original Feynman inputs (2026-12-03)
+
+- Author's request: run ours on the original Feynman inputs as a further
+  baseline, so the ladder has both methods at every level
+  (original / L1 / L2 / L3 x PySR alone / ours).
+- Same frozen config as L1-L3 (`configs/feynman_redundant_linear_knee_signed.toml`),
+  data `data/feynman_all` (119 equations, same rows as FEY-B), task list
+  `cluster/tasks_fey.txt` (119 x seed 42, same order as the L lists),
+  same budget (8 cores, 1 h PySR). Replaces the old FEY-A plan (log-feature
+  pipeline, 85/110). Expected: close to FEY-B 93, since there is no
+  redundancy to remove; a drop would show what the encoder costs on clean
+  inputs.
+- Order on Vera: FEY-A and FEY-L3-A after the running L2 / L3-B jobs.
