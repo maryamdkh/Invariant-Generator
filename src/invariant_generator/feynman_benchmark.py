@@ -184,11 +184,14 @@ def run_pipeline(
     symbolic_hours: float | None = None,
     stage3_subdir: str | None = None,
     reuse_stages: bool = False,
+    stage1_only: bool = False,
 ) -> dict[str, Any]:
     """Stage 1 -> Stage 2 -> Stage 3 for one equation.
 
     With reuse_stages, saved Stage 1 and Stage 2 results are loaded instead of
     retrained (e.g. for a second Stage 3 with a different PySR budget).
+    With stage1_only (arm "stage1"), stop after Stage 1: target choice,
+    reference and selected n, no Stage 2 or PySR.
     """
     result: dict[str, Any] = {}
     if config.input_transform.kind == "log":
@@ -224,6 +227,8 @@ def run_pipeline(
         result["reduction"] = False
         return result
     result["reduction"] = True
+    if stage1_only:
+        return result
 
     stage_config = config_for_adaptive_n(config, selected_n)
     stage2_summary = (
@@ -337,6 +342,8 @@ def run_benchmark(
             try:
                 if arm == "pipeline":
                     row[arm] = run_pipeline(config)
+                elif arm == "stage1":
+                    row[arm] = run_pipeline(config, stage1_only=True)
                 elif arm == "baseline":
                     row[arm] = run_pysr_baseline(config, results_dir / name / "baseline_pysr")
                 elif arm == "portfolio":

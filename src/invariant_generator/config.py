@@ -284,6 +284,10 @@ class AdaptiveSweepConfig:
     # no n is trained and Stage 1 reports no reduction (PySR gets the inputs
     # unchanged). FEY-L3-A froze 0.04 (RESEARCH_LOG 105, 106).
     reference_fit_gate: float | None = None
+    # Opt-in (1 = old behaviour). Random restarts for the bottleneck-free
+    # reference (seed + r, like adaptive.restarts); the best selection-partition
+    # metric is kept. Restart 0 is the old single run (RESEARCH_LOG 110, 111).
+    reference_restarts: int = 1
     # Stage 1 target for Feynman runs (feynman_benchmark.run_pipeline only):
     # fixed = data.target_transform as configured (old behaviour);
     # reference = train the bottleneck-free reference on log y and on y and

@@ -232,15 +232,36 @@ def reference_gradient_spectrum(
 def _train_reference(config: Config, metric: str) -> dict[str, object]:
     """Full-width model without the bottleneck: the attainable fit and the
     gradient spectrum for this dataset and MLP."""
-    reference_config = deepcopy(config)
-    reference_config.encoder.enabled = False
-    reference_config.train.run_id = str(
+    base_config = deepcopy(config)
+    base_config.encoder.enabled = False
+    base_config.train.run_id = str(
         Path(config.adaptive.results_subdir) / config.adaptive.stage1_subdir / "reference"
     )
-    result = train_from_config(reference_config)
-    train_metrics, test_metrics = evaluate_checkpoint_on_train_and_test(
-        reference_config, result.best_checkpoint,
-    )
+    best = None
+    restart_records: list[dict[str, object]] = []
+    for restart in range(max(1, int(config.adaptive.reference_restarts))):
+        restart_config = base_config
+        if restart > 0:
+            # Restart 0 is the old single reference run (same run_id and seed).
+            restart_config = deepcopy(base_config)
+            restart_config.train.seed = int(base_config.train.seed) + restart
+            restart_config.train.run_id = str(
+                Path(base_config.train.run_id) / f"seed{restart_config.train.seed:03d}"
+            )
+        restart_result = train_from_config(restart_config)
+        restart_train, restart_test = evaluate_checkpoint_on_train_and_test(
+            restart_config, restart_result.best_checkpoint,
+        )
+        if config.adaptive.reference_restarts > 1:
+            restart_records.append({
+                "seed": restart_config.train.seed,
+                "train_metrics": restart_train,
+                "test_metrics": restart_test,
+            })
+        if best is None or float(restart_test[metric]) < float(best[3][metric]):
+            best = (restart_config, restart_result, restart_train, restart_test)
+    assert best is not None
+    reference_config, result, train_metrics, test_metrics = best
     device = resolve_device(reference_config.train.device)
     model = InvariantYieldModel.from_config(reference_config).to(device)
     checkpoint = torch.load(result.best_checkpoint, map_location=device, weights_only=False)
@@ -254,6 +275,7 @@ def _train_reference(config: Config, metric: str) -> dict[str, object]:
         "gradient_spectrum": spectrum.tolist(),
         "right_singular_vectors": Vt.tolist(),
         "metric": metric,
+        **({"restarts": restart_records} if restart_records else {}),
     }
 
 

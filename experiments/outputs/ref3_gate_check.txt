@@ -1,0 +1,15 @@
+level     equation     d  old ref  new ref (restarts)            gated  n   FEY-B
+L1        I_29_16      4  0.056    0.040 [0.054, 0.04, 0.051]   False  3   True
+L1        I_30_3       3  0.272    0.172 [0.28, 0.161, 0.152]   True   None   True
+L1        test_19      6  0.063    0.055 [0.062, 0.055, 0.057]  True   None   True
+L1        test_20      7  0.125    0.125 [0.125, 0.126, 0.126]  True   None   True
+L2        II_6_15b     4  0.102    0.075 [0.102, 0.09, 0.075]   True   None   True
+L2        I_12_11      5  0.043    0.036 [0.043, 0.036, 0.038]  False  5   True
+L2        I_29_16      4  0.058    0.059 [0.059, 0.059, 0.062]  True   None   True
+L2        I_40_1       6  0.086    0.080 [0.08, 0.083, 0.087]   True   None   True
+L2        test_19      6  0.122    0.112 [0.122, 0.115, 0.112]  True   None   True
+L2        test_6       7  0.050    0.044 [0.05, 0.044, 0.048]   True   None   True
+original  III_8_54     3  0.379    0.405 [0.434, 0.405, 0.43]   True   None   True
+original  I_29_16      4  0.021    0.019 [0.022, 0.019, 0.019]  False  3   True
+original  test_19      6  0.048    0.043 [0.049, 0.043, 0.043]  True   None   True
+original  test_5       4  0.002    0.002 [0.002, 0.002, 0.002]  False  3   True

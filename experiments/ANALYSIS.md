@@ -896,3 +896,14 @@ quadratic.
 - Paper wording: a limitation of invariant-based encoders for
   eigenvalue-defined (Barlat-type) criteria, not a missing invariant; no
   method in our comparison gives a readable Yld2004 formula.
+
+## Remaining gap to PySR-on-original (RESEARCH_LOG 110-112)
+
+- With an exact encoding, ours and PySR alone win and lose about equally
+  often (L1 8/5, L2 4/6, L3 6/6): those misses are PySR search variance, not
+  the encoder.
+- The rest are equations where the MLP cannot fit well enough to choose n
+  (reference NRMSE 0.04-0.9). Neither more reference restarts nor gating on
+  the best fit seen changes the outcome, so this is a limit of a
+  neural-fit Stage 1, to state in the paper (with the counts: L1 4, L2 8,
+  L3 6 such equations).

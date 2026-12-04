@@ -2222,3 +2222,57 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   (III_8_54, I_29_16, test_19 are blocked there because the reference is
   poor), and L3 has now been seen, so a changed rule needs a new held-out
   check.
+
+## 111. Reference restarts (opt-in) and a Stage-1-only arm; FEY-S2 prepared (2026-12-04)
+
+- Decision (author, after entry 110): give the bottleneck-free reference
+  the same restarts as every n.
+- Code (opt-in, defaults = old behaviour):
+  - `[adaptive] reference_restarts` (int, default 1): the reference is
+    trained with seeds seed + r, best validation metric kept; restart 0 is
+    the old run (same run_id and seed), so with 1 nothing changes. Restart
+    metrics saved under `reference.restarts`. Also used by the Stage 1
+    target choice (it trains the references).
+  - Arm `stage1` (`run_pipeline(..., stage1_only=True)`): target choice,
+    reference and sweep, stop before Stage 2/PySR.
+  - Tests: 2 new in `tests/test_adaptive.py`; full suite passes;
+    `hill_old_vs_new.py 96bbff5` prints IDENTICAL.
+- Configs: `configs/feynman_redundant_gate_ref3.toml` (frozen L3-A config +
+  reference_restarts = 3; pipeline candidate, not frozen) and
+  `configs/feynman_redundant_gate_ref3_sweep.toml` (same, but
+  stop_on_first_success = false, so every n is trained and any rule can be
+  replayed offline; the selected n is unchanged by this).
+- FEY-S2 plan: Stage 1 only on original, L1, L2, L3 (4 x 119, Vera). Then
+  compare each equation's decision (gated / n) with the current runs; rerun
+  the full pipeline only where it changed; the rest keep their results.
+  A changed rule is judged on all four levels (the gate currently blocks
+  III_8_54, I_29_16, test_19 on the original inputs partly because the
+  reference is poor) and confirmed on a fresh data seed of the ladder,
+  since L3 has been seen.
+
+## 112. Reference restarts do not lift the gate: FEY-S2 not run (2026-12-04)
+
+- Local Stage-1-only check (no PySR) on the 14 equations the gate blocks or
+  that lose on the original inputs: `experiments/probes/run_ref3_gate_check.sh`,
+  reader `experiments/probes/ref3_gate_check_read.py`,
+  `experiments/outputs/ref3_gate_check.txt`
+  (results in `results/feynman_benchmark/fey_s2_check/`), config
+  `configs/feynman_redundant_gate_ref3.toml`. Smoke L1 I_50_26: best of 3
+  references 0.083 (old 0.10), still gated (compressed n=4 reached 0.031).
+- Best of 3 references vs old single run: small changes (e.g. L1 I_30_3
+  0.27 -> 0.17, L2 II_6_15b 0.10 -> 0.075, L2 test_6 0.050 -> 0.044); the
+  gate lifts on only 2 of 10 redundant cases: L1 I_29_16 -> n=3 (< d=4,
+  wrong) and L2 I_12_11 -> n=5 = d (likely +1). Original inputs unchanged
+  (III_8_54, test_19 stay gated; I_29_16, test_5 stay n=3 < d=4).
+- Second idea, replayed offline: gate on the best fit seen in the sweep
+  (min of reference and every n) instead of the reference: original 92,
+  L1 91, L2 80 at gate 0.04 (0.03: same; 0.02: 92/90/80) = no change. The
+  blocked equations fail when compressed too.
+- Reading: the gated bucket is not a reference-training artefact; on these
+  equations the MLP (full or compressed) does not fit well enough to pick
+  the right n. No cheap Stage 1 fix remains; PySR-side misses are noise
+  (entry 110). Expected gain of FEY-S2 <= 1 equation: not run.
+- Code kept (opt-in, defaults unchanged, Hill IDENTICAL): reference_restarts
+  and the `stage1` arm (useful for future Stage-1-only studies).
+- Next: more seeds of the ladder with the frozen config, which also
+  measures how much of the remaining gap is PySR noise.

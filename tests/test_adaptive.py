@@ -450,3 +450,64 @@ def test_reference_fit_gate_skips_sweep_when_reference_does_not_fit(tmp_path, mo
     result = _knee_sweep(tmp_path, monkeypatch, [0.5, 0.05, 0.048], knee_ratio=1.25,
                          reference=_reference(0.035), reference_fit_gate=0.04)
     assert result.selected_n == 2
+
+
+def _reference_with_restarts(tmp_path, monkeypatch, scores, restarts):
+    from types import SimpleNamespace
+
+    from invariant_generator import adaptive
+
+    config = Config()
+    config.train.results_dir = tmp_path / "results"
+    config.train.seed = 10
+    config.adaptive.results_subdir = "ref_test"
+    config.adaptive.reference_restarts = restarts
+    seen = []
+
+    def fake_train(run_config):
+        seen.append((run_config.train.seed, run_config.train.run_id, run_config.encoder.enabled))
+        exp = tmp_path / run_config.train.run_id
+        return TrainResult(experiment_dir=exp, best_checkpoint=exp / "checkpoint_best.pt",
+                           recovery_checkpoint=exp / "checkpoint_latest.pt",
+                           history_path=exp / "history.json", best_epoch=1, best_test_mse=0.0)
+
+    def fake_evaluate(run_config, _checkpoint):
+        value = scores[run_config.train.seed - 10]
+        return {"rmse": value}, {"rmse": value}
+
+    class FakeModel:
+        @staticmethod
+        def from_config(_config):
+            return FakeModel()
+
+        def to(self, _device):
+            return self
+
+        def load_state_dict(self, _state):
+            return None
+
+    monkeypatch.setattr(adaptive, "train_from_config", fake_train)
+    monkeypatch.setattr(adaptive, "evaluate_checkpoint_on_train_and_test", fake_evaluate)
+    monkeypatch.setattr(adaptive, "InvariantYieldModel", FakeModel)
+    monkeypatch.setattr(adaptive.torch, "load", lambda *a, **k: {"model_state_dict": {}})
+    monkeypatch.setattr(adaptive, "prepare_training_data", lambda _c: SimpleNamespace(X_train=None))
+    monkeypatch.setattr(adaptive, "reference_gradient_spectrum",
+                        lambda *a, **k: (np.array([1.0]), np.eye(1)))
+    return adaptive._train_reference(config, "rmse"), seen
+
+
+def test_reference_restarts_default_is_one_unchanged_run(tmp_path, monkeypatch):
+    ref, seen = _reference_with_restarts(tmp_path, monkeypatch, [0.3, 0.1, 0.2], restarts=1)
+    assert seen == [(10, "ref_test/stage1/reference", False)]
+    assert ref["test_metrics"]["rmse"] == 0.3
+    assert "restarts" not in ref
+
+
+def test_reference_restarts_keep_the_best_run(tmp_path, monkeypatch):
+    ref, seen = _reference_with_restarts(tmp_path, monkeypatch, [0.3, 0.1, 0.2], restarts=3)
+    assert [s[0] for s in seen] == [10, 11, 12]
+    assert seen[0][1] == "ref_test/stage1/reference"  # restart 0 = the old run
+    assert seen[1][1] == "ref_test/stage1/reference/seed011"
+    assert ref["test_metrics"]["rmse"] == 0.1
+    assert ref["checkpoint"].endswith("seed011/checkpoint_best.pt")
+    assert [r["seed"] for r in ref["restarts"]] == [10, 11, 12]
