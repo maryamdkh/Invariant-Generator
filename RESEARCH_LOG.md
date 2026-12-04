@@ -2193,3 +2193,32 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Decision: no library change; Yld2004 stays a stated limitation / stress
   test (paper: eigenvalue-based criteria are outside an invariant-polynomial
   encoder; sparse linear "recovers" it only as 363 monomials).
+
+## 110. Where the ladder still loses to FEY-B, by cause (2026-12-04)
+
+- `experiments/probes/fey_ladder_gap.py` -> `experiments/outputs/fey_ladder_gap.txt`:
+  every equation FEY-B (PySR alone, original inputs, the ceiling) recovers
+  and ours (frozen rule; original/L1/L2 replayed, L3 run) misses:
+  original 2 (n<d: I_29_16, test_5); L1 11 (gated 4, PySR cap 4, n<d 2,
+  near miss 1); L2 17 (gated 8, PySR cap 6, n<d 3); L3 17 (PySR cap 6,
+  gated 6, n<d 3, n>d 2). No miss has n = d with wrong rows: Stage 2 is
+  never the problem.
+- PySR-side misses are noise: with an exact encoding (n = d, rows = true
+  sums) ours-only vs FEY-B-only recoveries are L1 8 vs 5, L2 4 vs 6, L3
+  6 vs 6 (same PySR settings and inputs up to column order; e.g. II_24_17
+  FEY-B 85 s, ours 1 h cap on all three levels). Only seeds/budget help.
+- Gated misses are a Stage 1 training problem: the bottleneck-free
+  reference is often far worse than the bottleneck runs it is meant to
+  bound, e.g. L1 I_50_26 ref 0.10 vs n=4 0.031; L2 I_12_11 ref 0.043 vs
+  n=5 0.010; L1 I_30_3 ref 0.27 vs n=3 0.083; L2 I_29_16 ref 0.058 vs
+  n=3 0.017. Cause: the reference is trained once (no restarts, no
+  reference_init) while each n gets 3 restarts. Some references are
+  genuinely poor (III_8_54, III_15_12, I_50_26 L2: NRMSE 0.8-0.96).
+- n<d misses (test_7, test_12, II_36_38) and n>d (L3 II_11_28, test_15):
+  fit differences between n and d below MLP precision (test_7 L1: n=3
+  0.0052, n=4 0.0044, ref 0.0064).
+- Candidate improvement (not implemented): opt-in reference restarts.
+  Caveat: a better reference also changes the gate on the original inputs
+  (III_8_54, I_29_16, test_19 are blocked there because the reference is
+  poor), and L3 has now been seen, so a changed rule needs a new held-out
+  check.

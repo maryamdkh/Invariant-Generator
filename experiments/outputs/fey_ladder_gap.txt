@@ -1,0 +1,20 @@
+== original: ours 92, FEY-B-recovered but ours not: 2
+   n<d             2  I_29_16(d4,FEY-B 455s) test_5(d4,FEY-B 783s)
+
+== L1: ours 91, FEY-B-recovered but ours not: 11
+   gated           4  III_8_54(d3,FEY-B 448s) I_29_16(d4,FEY-B 455s) test_19(d6,FEY-B 402s) test_20(d7,FEY-B 1489s)
+   pysr-cap        4  II_11_28(d2,FEY-B 3616s) II_24_17(d3,FEY-B 85s) I_44_4(d5,FEY-B 48s) test_9(d5,FEY-B 1648s)
+   n<d             2  test_12(d5,FEY-B 832s) test_7(d5,FEY-B 298s)
+   pysr-near       1  III_19_51(d5,FEY-B 63s)
+
+== L2: ours 80, FEY-B-recovered but ours not: 17
+   gated           8  III_8_54(d3,FEY-B 448s) II_6_15b(d4,FEY-B 97s) I_29_16(d4,FEY-B 455s) I_40_1(d6,FEY-B 186s) I_50_26(d4,FEY-B 93s) test_19(d6,FEY-B 402s) test_20(d7,FEY-B 1489s) test_6(d7,FEY-B 2644s)
+   pysr-cap        6  II_11_28(d2,FEY-B 3616s) II_24_17(d3,FEY-B 85s) I_15_10(d3,FEY-B 1253s) I_44_4(d5,FEY-B 48s) test_15(d4,FEY-B 2848s) test_9(d5,FEY-B 1648s)
+   n<d             3  II_36_38(d8,FEY-B 73s) test_12(d5,FEY-B 832s) test_7(d5,FEY-B 298s)
+
+== L3: ours 83, FEY-B-recovered but ours not: 17
+   pysr-cap        6  II_13_23(d3,FEY-B 596s) II_24_17(d3,FEY-B 85s) I_10_7(d3,FEY-B 3586s) I_44_4(d5,FEY-B 48s) test_1(d7,FEY-B 248s) test_9(d5,FEY-B 1648s)
+   gated           6  II_6_15b(d4,FEY-B 97s) I_29_16(d4,FEY-B 455s) I_40_1(d6,FEY-B 186s) test_19(d6,FEY-B 402s) test_20(d7,FEY-B 1489s) test_6(d7,FEY-B 2644s)
+   n<d             3  II_36_38(d8,FEY-B 73s) test_12(d5,FEY-B 832s) test_7(d5,FEY-B 298s)
+   n>d             2  II_11_28(d2,FEY-B 3616s) test_15(d4,FEY-B 2848s)
+
