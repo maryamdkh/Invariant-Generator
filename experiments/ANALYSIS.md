@@ -870,3 +870,18 @@ quadratic.
 - Contribution supported: "the encoder does no harm without redundancy"
   holds up to one equation (within noise), with a rule that is a stated,
   checkable condition rather than a tuned budget split.
+
+## FEY-L3-A: held-out level for the frozen Stage 1 rule (RESEARCH_LOG 107)
+
+- Meaning: with the rule fixed before L3 was run, ours recovers 83/119 on
+  L3 vs 52 for PySR alone on the same inputs (93 on the original inputs).
+  32 gained, 1 lost (a near miss). The gate sent 14 equations to PySR
+  unchanged; it never removed an equation PySR alone solved and ours lost.
+- Why: same mechanism as L1/L2: the encoder collapses the redundant copies
+  back to the true variables (n = d on 89) so PySR searches the original
+  problem.
+- Caveats: single seed; the gate value was chosen on original/L1/L2 (L3
+  is the held-out check for that choice); 27 searches still hit the 1 h cap
+  and 16 end as near misses, so the remaining gap to 93 is partly budget.
+- Contribution supported: the redundancy result holds on a level the rule
+  was not tuned on, with no-harm on clean inputs (92 vs 93, within noise).

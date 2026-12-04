@@ -2135,3 +2135,23 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   MANIFEST=data/feynman_redundant/L3/manifest.json DATA_DIR=data/feynman_redundant/L3
   TASKS=cluster/tasks_l3.txt sbatch -A C3SE2026-1-12 -p vera -c 8 -t 02:00:00
   --array=1-119%40 cluster/feynman_array.sbatch
+
+## 107. FEY-L3-A (held out for the frozen rule): 83/119 vs PySR alone 52 (2026-12-04)
+
+- Run: Vera, config `configs/feynman_redundant_linear_knee_signed_gate.toml`
+  (commit `d96fafb`), 119/119 tasks finished, results rsynced.
+- Score: `experiments/outputs/fey_l3_a_score.txt`
+  (`fey_redundant_score.py --run fey_l3_a --baseline fey_l3_b --level L3`;
+  that script counts reduction=False rows as not recovered, so a corrected
+  section is appended: no-reduction rows = FEY-L3-B result, the convention
+  used for FEY-A).
+- Ours 83/119 vs PySR alone on L3 52, PySR alone on the original inputs 93.
+  Gained 32, lost 1 (II_13_23, near miss). n=d on 89, n<d 11, n>d 5.
+- Gate fired on 14 (L3-B recovered 4 of them, counted for ours); the last-n
+  check decided none. Median PySR 83 s; 27 at the 1 h cap; 16 near misses.
+- Ladder with the frozen rule (seed 42; original/L1/L2 by exact replay,
+  L3 run): ours 92 / 91 / 80 / 83 vs PySR alone 93 / 54 / 36 / 52.
+- Reading: on the level not used to choose the rule, the encoder still
+  restores most of what redundancy takes from PySR (52 -> 83) and loses
+  only one equation to PySR alone on the same inputs.
+- Next: more seeds for the whole ladder (single seed: +-2 is noise).
