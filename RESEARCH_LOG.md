@@ -2155,3 +2155,15 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   restores most of what redundancy takes from PySR (52 -> 83) and loses
   only one equation to PySR alone on the same inputs.
 - Next: more seeds for the whole ladder (single seed: +-2 is noise).
+
+## 108. FEY-G (PySR select_k_features) dropped (2026-12-04)
+
+- PySR's `select_k_features` keeps the k columns a random forest ranks
+  highest and drops the rest; it cannot combine columns. On L1/L2 every
+  column is needed (x = w + z, x = u1 + u2 + u3), and on L3 removing the
+  distractors at best returns PySR to the L1 setting (PySR alone 54, ours
+  on L3 83).
+- Decision (author): do not run FEY-G. A distractor-only level (original
+  inputs + d distractors) where it would be fairly tested was proposed and
+  not taken up.
+- Paper note: if a reviewer asks, the argument above is the answer.

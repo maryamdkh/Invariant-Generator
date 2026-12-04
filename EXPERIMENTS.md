@@ -229,7 +229,7 @@ the equation index (about 10 equations per d, 5 seeds).
 | FEY-D | Feynman | Sparse linear | o | planned | | | | |
 | FEY-E | Feynman | PySR + library | o | planned | | | | |
 | FEY-F | Feynman | Structure recovery (n vs true groups) | R | blocked (FEY-A) (old: 93/102, 8/8) | | | | 27 |
-| FEY-G | Feynman | PySR select_k_features | o | planned | | | | |
+| FEY-G | Feynman | PySR select_k_features | o | dropped (author, 2026-12-04) | | | not run: it keeps or drops whole columns, so it cannot undo the split variables of L1/L2, and on L3 dropping the distractors at best returns PySR to L1 (54) | 108 |
 | FEY-H | Feynman | AI Feynman (cited, not run) | o | planned | | | | |
 | FEY-I | Feynman | Operon +- encoder | o | blocked (P6) | | | | |
 | LLM-A | LLM-SRBench | Ours | R | planned (old: 61.2 +- 2.9 of 91) | | | | 32 |
