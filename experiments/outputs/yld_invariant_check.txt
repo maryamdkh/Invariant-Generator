@@ -1,0 +1,25 @@
+1. Exact form: phi has 110 terms in the six invariants (of 110 possible weighted-degree-8 monomials)
+   largest coefficients:
+      1120 * P1a^2 P2a^1 P1b^2 P2b^1
+      -1120 * P1a^2 P2a^1 P1b^1 P3b^1
+      -1120 * P1a^1 P3a^1 P1b^2 P2b^1
+      1120 * P1a^1 P3a^1 P1b^1 P3b^1
+      -840 * P1a^3 P2a^1 P1b^1 P2b^1
+      840 * P1a^3 P2a^1 P3b^1
+      840 * P1a^2 P3a^1 P1b^1 P2b^1
+      -840 * P1a^2 P3a^1 P3b^1
+
+2. Fit phi on the six true invariants (train rows, fresh-point error):
+   threshold 0: 110 terms, fresh relative L2 3.59e-16
+   threshold 1e-06: 110 terms, fresh relative L2 3.68e-16
+   threshold 0.0001: 110 terms, fresh relative L2 3.68e-16
+   threshold 0.001: 110 terms, fresh relative L2 3.68e-16
+   threshold 0.01: 109 terms, fresh relative L2 4.38e-10
+
+3. Each invariant as a linear combination of library features (train rows):
+   P1a: current library (29) rel. residual 4.0e-01; + degree 1 (32) 1.3e-15
+   P2a: current library (29) rel. residual 1.8e-15; + degree 1 (32) 1.5e-15
+   P3a: current library (29) rel. residual 4.4e-15; + degree 1 (32) 1.7e-15
+   P1b: current library (29) rel. residual 4.1e-01; + degree 1 (32) 1.5e-15
+   P2b: current library (29) rel. residual 1.4e-15; + degree 1 (32) 1.4e-15
+   P3b: current library (29) rel. residual 2.4e-15; + degree 1 (32) 2.2e-15

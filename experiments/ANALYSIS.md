@@ -885,3 +885,14 @@ quadratic.
   and 16 end as near misses, so the remaining gap to 93 is partly budget.
 - Contribution supported: the redundancy result holds on a level the rule
   was not tuned on, with no-harm on clean inputs (92 vs 93, within noise).
+
+## Yld2004 limitation, checked (RESEARCH_LOG 109)
+
+- In the invariants of its two transformed stresses Yld2004 (a = 8) is a
+  110-term polynomial (all possible monomials). Adding degree-1 features
+  would let the encoder produce all six invariants exactly, but the outer
+  function is still 110 terms, so no readable formula exists in invariant
+  form. Its compact form uses eigenvalues of transformed stresses.
+- Paper wording: a limitation of invariant-based encoders for
+  eigenvalue-defined (Barlat-type) criteria, not a missing invariant; no
+  method in our comparison gives a readable Yld2004 formula.

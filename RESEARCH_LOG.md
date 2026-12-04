@@ -2167,3 +2167,29 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   inputs + d distractors) where it would be fairly tested was proposed and
   not taken up.
 - Paper note: if a reviewer asks, the argument above is the answer.
+
+## 109. Yld2004: can the six invariants of X', X'' make it compact? No (2026-12-04)
+
+- Question (author): how to extend the library so ours covers Yld2004
+  (a = 8)? Offline check before any code change:
+  `experiments/probes/yld_invariant_check.py`,
+  `experiments/outputs/yld_invariant_check.txt`.
+- phi = sum_ij (S'_i - S''_j)^8 is a polynomial in the six invariants
+  P1, P2, P3 of X' = C' s and X'' = C'' s (weights 1, 2, 3).
+  1. Exact form (sympy, Newton's identities): 110 terms, i.e. EVERY one of
+     the 110 possible weighted-degree-8 monomials; largest coefficients
+     +-1120, +-840.
+  2. Least squares on the six true invariants: exact (fresh 3.6e-16) with
+     110 terms; thresholding cannot remove any (0.01 -> 109 terms, 4e-10).
+  3. Library: P2, P3 of both transforms are exact linear combinations of the
+     current orthotropic library (residual ~1e-15); P1 is not (0.40) and
+     becomes exact once s11, s22, s33 (degree 1) are added.
+- Reading: adding degree-1 terms is necessary and cheap, but not sufficient.
+  The outer function in the six invariants has 110 terms (vs 363 raw
+  monomials): not a readable formula and far beyond PySR. Yld2004's compact
+  form lives in eigenvalues of two transformed stresses (9 terms in power
+  traces tr X'^k tr X''^(8-k), or the original sum over 9 eigenvalue
+  pairs), a Barlat-specific model class, not more invariants.
+- Decision: no library change; Yld2004 stays a stated limitation / stress
+  test (paper: eigenvalue-based criteria are outside an invariant-polynomial
+  encoder; sparse linear "recovers" it only as 363 monomials).
