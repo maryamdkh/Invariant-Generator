@@ -2304,3 +2304,61 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   Stage 1 would report no compression instead of n = 1). CB's reference
   fits worse than its n = 2 bottleneck (0.022 vs 0.0068), as in entry 112.
 - Decision pending (author): how to define the gate for surface data.
+
+## 114. Unifying the Stage 1 rule, step 2: one rule run on yield and synthetic data (2026-12-06)
+
+- Goal (author): one Stage 1 rule and error measure for all data. The
+  unified rule = the frozen Feynman rule (entry 105): NRMSE, pass if
+  <= 2x the bottleneck-free reference (floor 1e-3), knee 1.25 including
+  the last-n check, reference_init; gate 0.04 run both on and off. The
+  author decides where the gate is on once all results are in.
+- Yield surfaces: `experiments/probes/unified_rule_yield.py` (overrides in
+  memory, reference_restarts 3, CPU, results `results/stage1_unify/<name>`;
+  CB/Yld also Stage 2 graded with snap_acceptance relative_to_dense),
+  outputs `experiments/outputs/unified_rule_yield.txt` and
+  `experiments/outputs/unified_rule_yield/<name>.json`. Gate off in this
+  run; gate on read from the reference NRMSE (gate fires if > 0.04).
+  Surface: reference NRMSE, old n -> unified n:
+  vm25 0.0025, 1 -> 1; vm100 0.0028, 1 -> 1; hill 0.0036, 1 -> 1;
+  rh2 0.0047, 1 -> 1; rh3 0.0040, 1 -> 1; CB2001 0.023, 2 -> 2 (Stage 2
+  rows same support, coefficients agree to ~3 digits); Yld2004 0.058,
+  1 -> 4 (curve 0.097, 0.046, 0.019, 0.013). The gate (0.04) fires only
+  on Yld2004 (-> no compression). Hill Stage 2 (gated method, absolute
+  threshold) not rerun: n unchanged, so its input is unchanged.
+- Synthetic set a (70 problems, Stage-1-only arm, `configs/unified_rule_sa.toml`,
+  `experiments/probes/run_unified_sa.sh`, reader
+  `experiments/probes/unified_rule_sa_read.py`, output
+  `experiments/outputs/unified_rule_sa.txt`; gate-off reruns of the 4
+  gated problems in `results/feynman_benchmark/unify_sa_nogate/`).
+  Correct n (true groups, or no reduction when true = d): old (SA-A,
+  absolute 0.005) 55 (4 old runs missing, so 55-59); unified gate on 63;
+  unified gate off 67. The gate blocks sa_d03_02, sa_d12_04/05/06
+  (references 0.042-0.051), all correct with the gate off. Remaining
+  misses: sa_d02_01 (no reduction, true 1), sa_d02_08 (1, true 2),
+  sa_d04_04 (3, true 2).
+- Feynman (entry 105 replay, L3 run): gate on 92 / 91 / 80 / 83, gate off
+  (last-n only) 90 / 91 / 79 / L3 unknown (gated equations never ran
+  Stage 1). PySR alone 93 / 54 / 36 / 52.
+- Reading: one rule (same metric, same factor, same knee) reproduces the
+  old n on every Hill-ladder surface and CB2001, and beats the tuned
+  absolute rule on set a. The gate is the only data-dependent part: it
+  helps Feynman original (+2) and L2 (+1), costs set a 4, and on yield
+  data fires only on Yld2004 (whose n changes 1 -> 4 without it).
+- Why both rules are needed (author question; probe
+  `experiments/probes/knee_only_replay.py` ->
+  `experiments/outputs/knee_only_replay.txt`): the knee alone (start at
+  n = 1, stop at the first step that improves < 1.25x) picks a smaller n
+  than the frozen rule on 17 / 20 / 19 equations (original / L1 / L2),
+  never a larger one, at 1.9-86x the reference error. Error curves have
+  plateaus (I_11_19: 0.224, 0.198, 0.149, 0.106, 0.080, then 0.0037), so a
+  small step does not mean the fit is done; the 2x-reference test keeps
+  the sweep going. The knee in turn catches wrong compressions within 2x
+  (test_7: n = 4 is 1.3x the reference, rejected by the last-n check).
+- Correction to entries 103, 104 and 110: test_5 is not a wrong reduction.
+  Its snapped rows are G, d, m1 + m2 (exact; the target depends on the
+  masses only through m1 + m2), like I_29_16 (x1, x2, theta1 - theta2).
+  Both are PySR-side losses (1 h cap; FEY-B 783 s and 455 s), i.e. single-
+  seed search variance, not Stage 1. The "n<d" label in
+  `fey_ladder_gap.txt` compares n with the number of inputs, so it counts
+  these two as Stage 1 misses; on the original level both are correct.
+- Decision pending (author): where the gate is on.

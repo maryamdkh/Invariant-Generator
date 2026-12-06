@@ -907,3 +907,27 @@ quadratic.
   the best fit seen changes the outcome, so this is a limit of a
   neural-fit Stage 1, to state in the paper (with the counts: L1 4, L2 8,
   L3 6 such equations).
+
+## One Stage 1 rule for all data (RESEARCH_LOG 114)
+
+- Meaning: the same rule (fit within 2x of the bottleneck-free network,
+  then a 1.25x knee, also at the largest size) gives the old answers on
+  the five Hill-ladder surfaces and CB2001, and more correct n than the
+  hand-tuned absolute threshold on synthetic set a (63-67 vs 55 of 70).
+  So the per-dataset rules can be replaced by one rule without losing the
+  core result.
+- Why it transfers: both tests compare errors on the same data (the
+  reference, or the next n), so the scale of y cancels. The only absolute
+  number is the gate (0.04 on NRMSE), and it is the only part whose effect
+  depends on the dataset: +2 on Feynman original, -4 on set a, fires only
+  on Yld2004 among the surfaces.
+- Why two tests: the knee alone stops on plateaus of the error curve
+  (17-20 wrong small n per Feynman level, 1.9-86x the reference); the 2x
+  test alone accepts wrong compressions that damage only a small term of
+  the target (test_7). Each catches what the other misses.
+- Caveats: single seed for every Stage 1 run; gate value chosen after
+  seeing Feynman original/L1/L2; Yld2004 Stage 2 at n = 4 not scored (no
+  readable formula exists, entry 109).
+- Contribution supported: a dataset-agnostic, scale-free n-selection rule
+  (method section); the gate is reported as an optional safeguard with its
+  measured trade-off.

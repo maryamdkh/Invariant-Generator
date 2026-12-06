@@ -1,0 +1,7 @@
+cb2001: old n 2 new n 2 same True ref 0.0234 curve [(1, 0.0693), (2, 0.008), (3, 0.0105)]
+yld2004: old n 1 new n 4 same False ref 0.0579 curve [(1, 0.0966), (2, 0.0458), (3, 0.0191), (4, 0.0133)]
+vm25: old n 1 new n 1 same True ref 0.0025 curve [(1, 0.002), (2, 0.0031)]
+vm100: old n 1 new n 1 same True ref 0.0028 curve [(1, 0.002), (2, 0.0039)]
+hill: old n 1 new n 1 same True ref 0.0036 curve [(1, 0.003), (2, 0.0065)]
+rh2: old n 1 new n 1 same True ref 0.0047 curve [(1, 0.0047), (2, 0.0049)]
+rh3: old n 1 new n 1 same True ref 0.0040 curve [(1, 0.0032), (2, 0.0068)]

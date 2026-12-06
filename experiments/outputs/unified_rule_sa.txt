@@ -1,0 +1,73 @@
+equation     d  true  old(SA-A)  new(unified)
+sa_d02_00    2     1  None       1          <-- changed
+sa_d02_01    2     1  None       None     
+sa_d02_02    2     1  None       1          <-- changed
+sa_d02_03    2     2  None       None     
+sa_d02_04    2     2  None       None     
+sa_d02_05    2     2  None       None     
+sa_d02_06    2     2  None       None     
+sa_d02_07    2     2  None       None     
+sa_d02_08    2     2  None       1          <-- changed
+sa_d02_09    2     2  None       None     
+sa_d03_00    3     1  None       1          <-- changed
+sa_d03_01    3     1  None       1          <-- changed
+sa_d03_02    3     1  None       None     
+sa_d03_03    3     2  2          2        
+sa_d03_04    3     2  2          2        
+sa_d03_05    3     2  2          2        
+sa_d03_06    3     2  2          2        
+sa_d03_07    3     2  2          2        
+sa_d03_08    3     2  2          2        
+sa_d03_09    3     2  None       2          <-- changed
+sa_d04_00    4     1  1          1        
+sa_d04_01    4     1  1          1        
+sa_d04_02    4     1  1          1        
+sa_d04_03    4     2  2          2        
+sa_d04_04    4     2  2          3          <-- changed
+sa_d04_05    4     2  2          2        
+sa_d04_06    4     2  2          2        
+sa_d04_07    4     2  2          2        
+sa_d04_08    4     2  2          2        
+sa_d04_09    4     2  2          2        
+sa_d06_00    6     1  1          1        
+sa_d06_01    6     1  1          1        
+sa_d06_02    6     1  1          1        
+sa_d06_03    6     2  None       2          <-- changed
+sa_d06_04    6     2  missing    2          <-- changed
+sa_d06_05    6     2  missing    2          <-- changed
+sa_d06_06    6     2  2          2        
+sa_d06_07    6     2  2          2        
+sa_d06_08    6     2  2          2        
+sa_d06_09    6     2  2          2        
+sa_d08_00    8     1  1          1        
+sa_d08_01    8     1  1          1        
+sa_d08_02    8     1  None       1          <-- changed
+sa_d08_03    8     2  2          2        
+sa_d08_04    8     2  2          2        
+sa_d08_05    8     2  2          2        
+sa_d08_06    8     2  2          2        
+sa_d08_07    8     2  2          2        
+sa_d08_08    8     2  2          2        
+sa_d08_09    8     2  2          2        
+sa_d10_00   10     1  1          1        
+sa_d10_01   10     1  1          1        
+sa_d10_02   10     1  1          1        
+sa_d10_03   10     2  None       2          <-- changed
+sa_d10_04   10     2  None       2          <-- changed
+sa_d10_05   10     2  2          2        
+sa_d10_06   10     2  missing    2          <-- changed
+sa_d10_07   10     2  2          2        
+sa_d10_08   10     2  2          2        
+sa_d10_09   10     2  2          2        
+sa_d12_00   12     1  1          1        
+sa_d12_01   12     1  1          1        
+sa_d12_02   12     1  1          1        
+sa_d12_03   12     2  2          2        
+sa_d12_04   12     2  missing    None       <-- changed
+sa_d12_05   12     2  2          None       <-- changed
+sa_d12_06   12     2  2          None       <-- changed
+sa_d12_07   12     2  2          2        
+sa_d12_08   12     2  2          2        
+sa_d12_09   12     2  2          2        
+
+70 problems: correct n (true groups; None if nothing to reduce) old 55, new 63; same choice 53; new missing 0
