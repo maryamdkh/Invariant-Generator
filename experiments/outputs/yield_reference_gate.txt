@@ -1,0 +1,7 @@
+cb2001_2090T3    std(y) 0.332  ref nrmse 0.0221  ref rmse 7.43e-03  gate fires: False  margin 0.04/ref =    1.8x  (saved reference)
+yld2004_2090T3   std(y) 0.332  ref nrmse 0.0579  ref rmse 1.94e-02  gate fires: True   margin 0.04/ref =    0.7x  (saved reference)
+vm25             std(y) 0.334  ref nrmse 0.0028  ref rmse 9.41e-04  gate fires: False  margin 0.04/ref =   14.2x  (trained now, 1 run)
+vm100            std(y) 0.334  ref nrmse 0.0030  ref rmse 1.02e-03  gate fires: False  margin 0.04/ref =   13.2x  (trained now, 1 run)
+hill             std(y) 0.334  ref nrmse 0.0036  ref rmse 1.19e-03  gate fires: False  margin 0.04/ref =   11.1x  (trained now, 1 run)
+rh2              std(y) 0.334  ref nrmse 0.0047  ref rmse 1.54e-03  gate fires: False  margin 0.04/ref =    8.6x  (trained now, 1 run)
+rh3              std(y) 0.334  ref nrmse 0.0040  ref rmse 1.32e-03  gate fires: False  margin 0.04/ref =   10.0x  (trained now, 1 run)

@@ -2276,3 +2276,31 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   and the `stage1` arm (useful for future Stage-1-only studies).
 - Next: more seeds of the ladder with the frozen config, which also
   measures how much of the remaining gap is PySR noise.
+
+## 113. Unifying the Stage 1 rule, step 1: the 0.04 gate on yield data (2026-12-06)
+
+- Question (author): one Stage 1 rule for all data? Four rules exist: Hill
+  ladder absolute RMSE < 0.01; CB2001/Yld2004 relative (2x reference);
+  synthetic set a absolute NRMSE < 0.005 (tuned on 3 dev problems); Feynman
+  relative + knee 1.25 (chosen on 21 dev eqs, entry 90) + target choice +
+  last-n check + gate 0.04 (chosen after seeing original/L1/L2, entry 105).
+- The gate compares NRMSE = RMSE / std(y) with a fixed 0.04. On yield data
+  std(y) (0.33) comes from our scaling k in [0.5, 1.75], not the material,
+  so the gate's decision depends on a sampling choice. The other checks
+  compare errors on the same data, so the scale cancels. The metric is used
+  in Stage 1 and Stage 2 (snap acceptance); not in PySR or scoring.
+- Measured (`experiments/probes/yield_reference_gate.py`,
+  `experiments/outputs/yield_reference_gate.txt`; Hill references trained
+  now, 1 run, CPU; CB/Yld from their saved Stage 1 summaries):
+  reference NRMSE / margin 0.04/ref / relative error RMSE/rms(y):
+  vm25 0.0028 / 14x / 0.0008; vm100 0.0030 / 13x / 0.0009;
+  hill 0.0036 / 11x / 0.0010; rh2 0.0047 / 8.6x / 0.0013;
+  rh3 0.0040 / 10x / 0.0011; CB2001 0.022 / 1.8x / 0.0065;
+  Yld2004 0.058 / 0.7x (gate fires) / 0.017.
+- Reading: Hill ladder far from the gate (std(y) would have to shrink ~10x).
+  CB2001 is fragile: a k range ~1.8x narrower fires the gate, and CB-A (a
+  core result) would become "no reduction" -> PySR alone -> not recovered.
+  Yld2004: gate fires now (outcome unchanged: no method recovers it, but
+  Stage 1 would report no compression instead of n = 1). CB's reference
+  fits worse than its n = 2 bottleneck (0.022 vs 0.0068), as in entry 112.
+- Decision pending (author): how to define the gate for surface data.
