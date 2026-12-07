@@ -2382,3 +2382,58 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Open (not run): Stage 3 on set a with the unified rule (gate off) and
   on Yld2004 at n = 4; yield/set a configs in `configs/` still carry
   their old Stage 1 settings (the unified rule is applied by the probes).
+
+## 116. Supervisor's absolute-tolerance rule (utol), replayed on saved curves (2026-12-07)
+
+- Goal: the supervisor proposed replacing the 2x-reference test with a
+  user tolerance utol on NRMSE: no compression if the full-input reference
+  cannot reach utol; otherwise n* = smallest n with NRMSE <= utol (no
+  ratio, no knee). Check what this would have chosen, without retraining.
+- Done: `experiments/probes/utol_rule_replay.py` ->
+  `experiments/outputs/utol_rule_replay.txt`. Two readings: A (reference
+  must reach utol, as written) and B (only "smallest n below utol").
+  utol 0.001, 0.003, 0.005, 0.01, 0.02, 0.04. Feynman scored as in
+  `stage1_rule_replay.py` (same n -> run result; no compression -> PySR
+  alone; other n -> unknown). New: the gradient rank of each formula (the
+  number of linear input combinations y really depends on; rank of the
+  gradient matrix over the samples). A choice below it cannot give an
+  exact formula with a linear encoder, so it counts as not recovered.
+  Sanity: no recovered run used an n below the rank.
+- Feynman, recovered (original / L1 / L2 / L3), lower-upper bound over
+  unknowns. Frozen rule 92 / 91 / 80 / 83. PySR alone 93 / 54 / 36 / 52.
+  - A, utol 0.001: 93 / 54 / 36 / 52 (never compresses, = PySR alone).
+  - A, utol 0.005: 92 / 60-62 / 38 / 51-55.
+  - A, utol 0.01: 87-88 / 71-73 / 45-47 / 62-66.
+  - A, utol 0.02: 82-84 / 79-81 / 64-66 / 73-76.
+  - A, utol 0.04: 74-76 / 74-76 / 67-70 / 73-76.
+  - B, utol 0.01: 86-88 / 74-97 / 69-94 / 69-98 (most unknowns lie
+    beyond the saved sweeps: the n at the gradient rank has NRMSE
+    0.01-0.02, so B keeps going; unresolved without reruns).
+  - Choices below the gradient rank (certain failures) per level: frozen
+    0 / 2 / 3 / 4; A or B at utol 0.01: 5-6 per level; at 0.02: 13-16; at
+    0.04: 24-25. Frozen-rule cases: test_7, test_12 (L1-L3), II_36_38
+    (L2, L3), I_41_16 (L3).
+- Set a (70, correct n = true groups): frozen 67. A best 45 (utol 0.02;
+  7 at 0.001-0.003). B 13 / 32 / 57 / 64 / 57 / 48 at the six utol values.
+  Reason A fails: the reference is often worse than the compressed
+  network, e.g. d = 10-12: reference 0.016-0.05, n = 2 0.0004-0.006. The
+  assumption "all inputs give the lowest loss" does not hold for a fixed
+  finite MLP; the bottleneck makes training easier.
+- Yield: Hill family n = 1 for utol >= 0.005 (A) (vm at 0.003); CB2001
+  (reference 0.023) n = 2 only for utol 0.04 under A, >= 0.01 under B;
+  Yld2004 never compressed under A, n = 3 under B at 0.02-0.04.
+- Reading: no single utol works across datasets. Small utol (<= 0.005)
+  stops compression on the redundant Feynman levels and set a, because
+  those references (and often the right n) sit at 0.003-0.03; large utol
+  (>= 0.02) accepts approximate compressions below the gradient rank.
+  The best utol differs per dataset (Feynman original <= 0.005, set a
+  0.01, CB2001 >= 0.01-0.04). The frozen rule scales the threshold with
+  what the network reaches on each dataset, which is why one setting
+  works everywhere. The supervisor's valid points: the factor 2 and the
+  reference depend on the network (hence one fixed MLP), and his "cannot
+  reach utol -> pass all to PySR" is our fit gate.
+- Caveats: one seed; Feynman curves are on log y for equations where the
+  reference chose log y (NRMSE scale differs from y); yield JSONs hold
+  validation NRMSE only; reading B on Feynman is unresolved for many
+  equations; utol values were not tuned beyond this grid.
+- Decision: none yet (author to discuss with supervisor).

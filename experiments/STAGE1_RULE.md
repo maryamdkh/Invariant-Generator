@@ -147,6 +147,20 @@ unchanged). Config `reference_fit_gate = 0.04`.
   not lift the gated equations below 0.04, and gating on the best fit seen
   anywhere in the sweep gives the same counts (RESEARCH_LOG 111, 112).
 
+### 3.7 Alternative considered: an absolute tolerance (supervisor, RESEARCH_LOG 116)
+
+Rule: n* = smallest n with NRMSE <= utol; no compression if the full-input
+reference misses utol. Replayed on all saved curves for utol 0.001-0.04
+(`experiments/probes/utol_rule_replay.py`). No single utol works: Feynman
+best 92 / 60-62 / 38 / 51-55 (utol 0.005) or 82-84 / 79-81 / 64-66 /
+73-76 (utol 0.02) vs 92 / 91 / 80 / 83; set a best 45 (64 without the
+reference condition) vs 67. Attainable NRMSE ranges from 0.002 to 0.05
+across datasets, so a fixed tolerance either refuses correct compressions
+or accepts approximate ones below the formula's gradient rank (13-16 per
+Feynman level at utol 0.02, vs 0-4 for the frozen rule). The full-input
+network is often not the best fit (set a d = 10-12: reference 0.016-0.05,
+n = 2 0.0004-0.006).
+
 ## 4. Final settings per dataset
 
 | Setting | Feynman ladder | Hill ladder, CB2001, Yld2004 | Synthetic set a |

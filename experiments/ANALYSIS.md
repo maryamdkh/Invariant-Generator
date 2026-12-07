@@ -935,3 +935,33 @@ quadratic.
   cannot fit oscillatory targets (11 of 14 gated L3 equations contain
   sin/cos); off for yield and set a (set a 67/70 correct n). Full write-up
   with every number and its origin: `experiments/STAGE1_RULE.md`.
+
+## Absolute tolerance (utol) instead of the 2x-reference test (RESEARCH_LOG 116)
+
+- Meaning: an absolute tolerance on NRMSE ("smallest n with error <=
+  utol", and no compression if the full-input reference misses utol) was
+  replayed on all saved Stage 1 curves. No single utol matches the
+  unified rule. Feynman original / L1 / L2 / L3: frozen 92 / 91 / 80 / 83;
+  best absolute setting 92 / 60-62 / 38 / 51-55 (utol 0.005) or
+  82-84 / 79-81 / 64-66 / 73-76 (utol 0.02). Set a: frozen 67/70; best
+  45 with the reference condition, 64 without it (utol 0.01).
+- Why: the attainable NRMSE differs by dataset and by level (0.002 on
+  clean original Feynman, 0.003-0.03 with redundant inputs, up to 0.05 for
+  d = 12 synthetic). A small utol refuses correct compressions; a large
+  one accepts approximate compressions that are below the formula's
+  gradient rank (number of linear combinations y needs), where an exact
+  formula cannot exist: 13-16 such choices per Feynman level at utol 0.02
+  against 0-4 for the frozen rule.
+- Also shown: the full-input network is not the best fit in practice.
+  On set a with d = 10-12 the reference reaches 0.016-0.05 while n = 2
+  reaches 0.0004-0.006, so "reference must reach utol" removes correct
+  compressions.
+- Honest notes: the 2x factor and the reference depend on the network,
+  which is why one MLP is fixed for all data; the "cannot fit -> give PySR
+  everything" idea is the fit gate. Reading B (no reference condition) is
+  unresolved on many Feynman equations because the saved sweeps stop at
+  the chosen n. One seed.
+- Contribution supported: a data-relative acceptance threshold is needed
+  for one setting to transfer across datasets whose attainable error
+  differs by an order of magnitude; the gradient rank gives a hard check
+  that a chosen n is not an approximate compression.
