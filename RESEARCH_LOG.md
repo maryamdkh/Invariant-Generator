@@ -2437,3 +2437,42 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   validation NRMSE only; reading B on Feynman is unresolved for many
   equations; utol values were not tuned beyond this grid.
 - Decision: none yet (author to discuss with supervisor).
+
+## 117. Candidate simplifications of the Stage 1 rule, replayed (2026-12-07)
+
+- Goal: after the author's answer to the supervisor (utol is the target of
+  the whole pipeline, Stage 1 + PySR, not of the Stage 1 network), test
+  the changes under discussion on the saved curves, no retraining.
+- Done: `experiments/probes/stage1_variants_replay.py` ->
+  `experiments/outputs/stage1_variants_replay.txt`. Scoring as entry 116
+  (below the gradient rank = not recovered).
+- Results (Feynman original / L1 / L2 / L3, low-high over unknowns; set a
+  correct of 70; yield n):
+  - Frozen today: 92 / 91 / 80 / 83; set a 67; yield unchanged.
+  - Floor 1e-3 -> utol (0.005, 0.01, 0.02), rest frozen: 92 / 90-91 / 80
+    / 83; set a 67; yield same n. Only change: L1 I_25_13 n 3 -> 2 (rank
+    2, untested n). The knee keeps it safe even at utol 0.02.
+  - One ratio for both tests (factor = knee): 1.25 -> 92 / 87-92 / 78-80
+    / 82-83, set a 66; 1.5 -> 90-91 / 88-91 / 76-80 / 81-86, set a 66,
+    Yld2004 n 3; 2 -> 90-91 / 87-88 / 74-77 / 79-84, set a 68. Choices
+    below the gradient rank rise from 0/2/3/4 to 1/3/6/4 (1.5) and
+    3/8/10/8 (2). The two ratios do different jobs; merging them costs.
+  - Gate on the best fit anywhere in the sweep (reference or any n)
+    <= 0.04, on for ALL data: Feynman 92 / 91 / 80 / 83, set a 67, yield
+    same n. Same as the current per-dataset choice (on Feynman only), so
+    the Feynman-only exception is not needed in this form. L3 gated
+    equations have no saved sweep, so L3 assumes they stay gated (true on
+    original / L1 / L2, entry 112).
+  - Gate on the chosen n (the network handed to PySR must fit <= 0.04),
+    all data: 92 / 91 / 80 / 79-93 (L3 unresolved, as above); set a 67;
+    yield same. On L1 / L2 it compresses 4-5 oscillatory equations the
+    reference gate blocked, with the same recovery count.
+- Reading: replacing the floor with utol and moving the gate from the
+  reference to the chosen (or best) network change nothing measurable and
+  remove one arbitrary constant (1e-3) and the Feynman-only exception.
+  The reference is not a ceiling in practice (set a d = 10-12: reference
+  0.016-0.05, n = 2 0.0004-0.006), which is why a reference-based gate
+  could not be on everywhere. NRMSE 0.04 = R^2 0.998.
+- Caveat: L3 for the moved gate needs the 14 gated equations rerun
+  (Stage 1 + PySR); one seed; replay only.
+- Decision: pending (author).

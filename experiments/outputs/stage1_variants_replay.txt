@@ -1,0 +1,48 @@
+FEYNMAN: recovered low-high (high adds unknowns) | choices below gradient rank, per level
+  PySR alone                         original  93      L1  54      L2  36      L3  52    
+  frozen (today)                     original  92-92   L1  91-91   L2  80-80   L3  83-83   | below rank 0/2/3/4
+  floor = utol 0.005                 original  92-92   L1  90-91   L2  80-80   L3  83-83   | below rank 0/2/3/4
+  floor = utol 0.01                  original  92-92   L1  90-91   L2  80-80   L3  83-83   | below rank 0/2/3/4
+      differs from frozen: L1:I_25_13 run 3 -> 2
+  floor = utol 0.02                  original  92-92   L1  90-91   L2  80-80   L3  83-83   | below rank 0/2/3/4
+  one ratio 1.25                     original  92-92   L1  87-92   L2  78-80   L3  82-83   | below rank 0/2/3/4
+  one ratio 1.5                      original  90-91   L1  88-91   L2  76-80   L3  81-86   | below rank 1/3/6/4
+  one ratio 2                        original  90-91   L1  87-88   L2  74-77   L3  79-84   | below rank 3/8/10/8
+  best-fit gate, all data            original  92-92   L1  91-91   L2  80-80   L3  83-83   | below rank 0/2/3/4
+  chosen-n gate, all data            original  92-92   L1  91-91   L2  80-80   L3  79-93   | below rank 0/2/3/4
+      differs from frozen: L1:III_9_52 run 5 -> 5; L1:I_29_16 run 3 -> 3; L1:I_50_26 run 4 -> 4; L1:test_2 run 5 -> 5; L2:III_9_52 run 5 -> 5; L2:I_12_11 run 5 -> 5; L2:I_26_2 run 2 -> 2; L2:I_29_16 run 3 -> 3; L2:test_13 run 5 -> 5; L3:III_15_12 run None -> unknown; L3:III_8_54 run None -> unknown; L3:III_9_52 run None -> unknown; L3:II_6_15b run None -> unknown; L3:I_29_16 run None -> unknown; L3:I_30_3 run None -> unknown; L3:I_40_1 run None -> unknown; L3:I_50_26 run None -> unknown; L3:test_13 run None -> unknown; L3:test_14 run None -> unknown; L3:test_19 run None -> unknown; L3:test_2 run None -> unknown; L3:test_20 run None -> unknown; L3:test_6 run None -> unknown
+  chosen-n gate + floor 0.01         original  92-92   L1  90-91   L2  80-80   L3  79-93   | below rank 0/2/3/4
+  best gate + floor 0.005            original  92-92   L1  90-91   L2  80-80   L3  83-83   | below rank 0/2/3/4
+  best gate + floor 0.01             original  92-92   L1  90-91   L2  80-80   L3  83-83   | below rank 0/2/3/4
+  best gate + floor .01 + ratio 1.5  original  90-91   L1  89-91   L2  77-80   L3  81-86   | below rank 1/3/6/4
+
+SET A (70): correct n / unknown (beyond sweep)
+  frozen (today)                     correct 67  unknown  0
+  floor = utol 0.005                 correct 67  unknown  0
+  floor = utol 0.01                  correct 67  unknown  0
+  floor = utol 0.02                  correct 67  unknown  0
+  one ratio 1.25                     correct 66  unknown  0
+  one ratio 1.5                      correct 66  unknown  0
+  one ratio 2                        correct 68  unknown  0
+  best-fit gate, all data            correct 67  unknown  0
+  chosen-n gate, all data            correct 67  unknown  0
+  chosen-n gate + floor 0.01         correct 67  unknown  0
+  best gate + floor 0.005            correct 67  unknown  0
+  best gate + floor 0.01             correct 67  unknown  0
+  best gate + floor .01 + ratio 1.5  correct 66  unknown  0
+
+YIELD: chosen n (validation NRMSE only; train taken = validation)
+                                       cb2001     hill      rh2      rh3    vm100     vm25  yld2004
+  frozen (today)                            2        1        1        1        1        1        4
+  floor = utol 0.005                        2        1        1        1        1        1        4
+  floor = utol 0.01                         2        1        1        1        1        1        4
+  floor = utol 0.02                         2        1        1        1        1        1        4
+  one ratio 1.25                            2        1        1        1        1        1        4
+  one ratio 1.5                             2        1        1        1        1        1        3
+  one ratio 2                               2        1        1        1        1        1        3
+  best-fit gate, all data                   2        1        1        1        1        1        4
+  chosen-n gate, all data                   2        1        1        1        1        1        4
+  chosen-n gate + floor 0.01                2        1        1        1        1        1        4
+  best gate + floor 0.005                   2        1        1        1        1        1        4
+  best gate + floor 0.01                    2        1        1        1        1        1        4
+  best gate + floor .01 + ratio 1.5         2        1        1        1        1        1        3

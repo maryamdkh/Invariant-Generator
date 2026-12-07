@@ -161,6 +161,15 @@ Feynman level at utol 0.02, vs 0-4 for the frozen rule). The full-input
 network is often not the best fit (set a d = 10-12: reference 0.016-0.05,
 n = 2 0.0004-0.006).
 
+### 3.8 Candidate simplifications (RESEARCH_LOG 117; not adopted yet)
+
+Replayed on saved curves: floor 1e-3 -> utol (0.005-0.02) and the fit
+gate judged on the chosen network (or the best fit in the sweep) instead
+of the reference, on for all data: Feynman 92 / 91 / 80 (L3 unresolved,
+needs the 14 gated equations rerun), set a 67, yield unchanged. One
+shared ratio for test 1 and the knee costs (ratio 2: below-rank choices
+3/8/10/8 vs 0/2/3/4). Probe `experiments/probes/stage1_variants_replay.py`.
+
 ## 4. Final settings per dataset
 
 | Setting | Feynman ladder | Hill ladder, CB2001, Yld2004 | Synthetic set a |

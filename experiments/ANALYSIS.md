@@ -965,3 +965,30 @@ quadratic.
   for one setting to transfer across datasets whose attainable error
   differs by an order of magnitude; the gradient rank gives a hard check
   that a chosen n is not an approximate compression.
+
+## Simplifying the Stage 1 rule: utol as floor, gate on the chosen network (RESEARCH_LOG 117)
+
+- Meaning: two changes make the rule simpler with no measurable cost on
+  the saved curves. (1) The fixed floor 1e-3 becomes the user tolerance
+  utol: test 1 is "e_n <= max(2 e_ref, utol)", so the supervisor's rule
+  (smallest n reaching utol) is contained in ours, and the 2x-reference
+  part only matters when utol is out of reach. Results identical for utol
+  0.005-0.02 (one L1 equation moves to an untested n). (2) The fit gate
+  judged on the chosen (or best) network instead of the reference can be
+  on for every dataset: Feynman 92 / 91 / 80 (L3 needs a rerun), set a
+  67, yield unchanged, so the "Feynman only" exception goes away.
+- Why: the reference is an estimate of what the MLP reaches, not a
+  ceiling; at high d the bottleneck network fits better (set a d = 10-12,
+  0.016-0.05 vs 0.0004-0.006). A gate on the reference therefore blocks
+  correct compressions on set a; a gate on the network actually handed to
+  PySR does not, and still blocks the oscillatory Feynman equations the
+  MLP cannot fit at any n.
+- The two ratios are not redundant: one shared ratio gives more choices
+  below the gradient rank (ratio 2: 3/8/10/8 per level vs 0/2/3/4).
+  The 2x compares networks with and without a bottleneck (looser); 1.25
+  compares neighbouring n of the same network (tighter).
+- Caveats: replay only; L3 for the moved gate untested; one seed.
+- Contribution supported: the Stage 1 rule can be stated as "accept the
+  smallest n that is good enough for the user (utol) or close to what the
+  network can reach (2x), and that the next n does not clearly improve
+  (1.25x); compress only if that network fits the data (R^2 >= 0.998)".
