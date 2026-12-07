@@ -2362,3 +2362,23 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   `fey_ladder_gap.txt` compares n with the number of inputs, so it counts
   these two as Stage 1 misses; on the original level both are correct.
 - Decision pending (author): where the gate is on.
+
+## 115. Gate decision: fit gate 0.04 on Feynman only; Stage 1 write-up for the paper (2026-12-07)
+
+- Decision (author): the unified Stage 1 rule (entry 114) is used for all
+  data; the reference-fit gate 0.04 is on for the Feynman ladder only and
+  off for the yield surfaces and synthetic set a.
+- Author's reason: Feynman contains equations the MLP cannot fit, mainly
+  oscillatory ones; when the reference cannot fit y, the error curve
+  carries no information about n, so those equations go to PySR
+  unchanged. Supporting count: 11 of the 14 gated L3 equations contain
+  sin/cos; 4 of 5 on original. On yield and set a the MLP fits well, the
+  gate's effect depends on sampling (entry 113), and on set a it only
+  blocks correct reductions (67 off vs 63 on).
+- Final per-dataset outcome: Hill ladder and CB2001 n unchanged; Yld2004
+  n = 4; set a 67/70 correct n; Feynman 92 / 91 / 80 / 83.
+- Write-up for the paper session: `experiments/STAGE1_RULE.md` (rule,
+  reasons, how each number was chosen, results, caveats, file pointers).
+- Open (not run): Stage 3 on set a with the unified rule (gate off) and
+  on Yld2004 at n = 4; yield/set a configs in `configs/` still carry
+  their old Stage 1 settings (the unified rule is applied by the probes).

@@ -931,3 +931,7 @@ quadratic.
 - Contribution supported: a dataset-agnostic, scale-free n-selection rule
   (method section); the gate is reported as an optional safeguard with its
   measured trade-off.
+- Decision (RESEARCH_LOG 115): gate on for Feynman only, where the MLP
+  cannot fit oscillatory targets (11 of 14 gated L3 equations contain
+  sin/cos); off for yield and set a (set a 67/70 correct n). Full write-up
+  with every number and its origin: `experiments/STAGE1_RULE.md`.
