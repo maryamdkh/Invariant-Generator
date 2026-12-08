@@ -1,0 +1,5 @@
+original  swept 119  bottleneck beats reference   7  median reference/best 0.08
+L1        swept 119  bottleneck beats reference 107  median reference/best 1.68
+L2        swept 119  bottleneck beats reference 114  median reference/best 2.51
+L3        swept 105  bottleneck beats reference 102  median reference/best 2.17
+set a     swept  70  bottleneck beats reference  59  median reference/best 3.56

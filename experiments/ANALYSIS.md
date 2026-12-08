@@ -992,3 +992,9 @@ quadratic.
   smallest n that is good enough for the user (utol) or close to what the
   network can reach (2x), and that the next n does not clearly improve
   (1.25x); compress only if that network fits the data (R^2 >= 0.998)".
+- Reference vs bottleneck (follow-up): in capacity the reference is a
+  ceiling (bottleneck = rank-n first layer), but trained on 3000 samples
+  with a fixed budget the bottleneck fits better on L1 107/119, L2 114/119,
+  L3 102/105, set a 59/70 (median 1.7-3.6x); on original Feynman the
+  reference wins (112/119). Paper wording: the reference estimates what
+  this MLP reaches on these data; it is not a guaranteed ceiling.

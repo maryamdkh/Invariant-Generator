@@ -2476,3 +2476,12 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Caveat: L3 for the moved gate needs the 14 gated equations rerun
   (Stage 1 + PySR); one seed; replay only.
 - Decision: pending (author).
+- Follow-up (2026-12-08), is the reference a ceiling? In capacity yes (a
+  linear bottleneck is the reference with its first layer limited to rank
+  n), but not in measured error. Best swept n beats the reference on
+  original 7/119, L1 107/119, L2 114/119, L3 102/105, set a 59/70; median
+  reference/best 0.08 / 1.68 / 2.51 / 2.17 / 3.56. With redundant or
+  irrelevant inputs the bottleneck fits 2-3.5x better; without them (original,
+  usually nothing to compress) the reference is better. Probe
+  `experiments/probes/reference_vs_bottleneck.py` ->
+  `experiments/outputs/reference_vs_bottleneck.txt`.
