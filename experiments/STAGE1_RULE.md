@@ -170,6 +170,17 @@ needs the 14 gated equations rerun), set a 67, yield unchanged. One
 shared ratio for test 1 and the knee costs (ratio 2: below-rank choices
 3/8/10/8 vs 0/2/3/4). Probe `experiments/probes/stage1_variants_replay.py`.
 
+### 3.9 Why r = 2 (RESEARCH_LOG 118)
+
+Over all saved sweeps, sizes with enough variables (n >= gradient rank on
+Feynman, n >= true groups on set a) have e_n / e_ref median 0.51 (95th
+percentile 1.28); sizes missing a variable have median 11.9 (5th
+percentile 1.58). r = 2 passes 99.2% of the first and 6.6% of the second;
+the knee catches most of the rest. Results are flat for r in 1.5-3
+(Feynman 92 / 89-91 / 79-80 / 82-83 vs 92 / 91 / 80 / 83; set a 67);
+r = 5-10 accepts missing-variable sizes (8-14 below-rank choices per
+level). Probe `experiments/probes/r_justification.py`.
+
 ## 4. Final settings per dataset
 
 | Setting | Feynman ladder | Hill ladder, CB2001, Yld2004 | Synthetic set a |

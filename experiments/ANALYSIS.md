@@ -998,3 +998,17 @@ quadratic.
   L3 102/105, set a 59/70 (median 1.7-3.6x); on original Feynman the
   reference wins (112/119). Paper wording: the reference estimates what
   this MLP reaches on these data; it is not a guaranteed ceiling.
+
+## Why r = 2 in test 1 (RESEARCH_LOG 118)
+
+- Meaning: r only separates sizes n with enough variables from sizes
+  missing one. Over all saved sweeps, enough sizes have e_n / e_ref median
+  0.51 (95th percentile 1.28); missing sizes median 11.9 (5th percentile
+  1.58). r = 2 passes 99.2% of enough sizes and 6.6% of missing ones.
+- Results are flat for r in 1.5-3 (Feynman 92 / 89-91 / 79-80 / 82-83 vs
+  92 / 91 / 80 / 83 at r = 2; set a 67); r = 5-10 accepts missing-variable
+  sizes (below-rank choices 8-14 per level), r = 1.25 rejects some correct
+  sizes.
+- Contribution supported: r is not a tuned hyperparameter; it is any
+  value inside a wide gap between two error populations, and 2 is in the
+  middle of that gap.

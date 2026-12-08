@@ -2485,3 +2485,31 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   usually nothing to compress) the reference is better. Probe
   `experiments/probes/reference_vs_bottleneck.py` ->
   `experiments/outputs/reference_vs_bottleneck.txt`.
+
+## 118. Why r = 2 in test 1 (2026-12-08)
+
+- Goal: justify the factor r in test 1 (e_n <= max(r e_ref, floor)).
+- Done: `experiments/probes/r_justification.py` ->
+  `experiments/outputs/r_justification.txt`. For every swept size n,
+  ratio e_n / e_ref (e = max(train, val) NRMSE; references <= 0.04 only),
+  split into sizes with enough variables (Feynman: n >= gradient rank of
+  the formula; set a: n >= true groups) and sizes missing one or more.
+  Then replay of the frozen rule with r = 1.25 ... 10.
+- Ratios, all data: enough (753 sizes) median 0.51, 95th percentile 1.28;
+  missing (1208 sizes) median 11.9, 5th percentile 1.58. Per level the
+  same picture (enough medians 0.34-0.94, missing medians 8-22).
+  r = 2 passes 99.2% of enough sizes and 6.6% of missing ones (1.5: 97.3 /
+  4.6; 3: 99.9 / 12.0; 5: 99.9 / 23.5; 10: 99.9 / 43.9).
+- Replay (Feynman orig / L1 / L2 / L3; below-rank choices; set a):
+  r 1.25: 92 / 87-92 / 78-80 / 82-83, 0/2/3/4, 66; r 1.5: 92 / 89-91 /
+  79-80 / 83, 0/2/3/4, 67; r 2: 92 / 91 / 80 / 83, 0/2/3/4, 67; r 3: 92 /
+  89-90 / 79 / 82, 0/3/5/5, 67; r 5: 91 / 85-86 / 76 / 80, 1/8/11/9, 67;
+  r 10: 88 / 81-82 / 73 / 76, 4/13/14/13, 67. Yield n unchanged for all r.
+- Reading: r only has to separate sizes with enough variables (error at
+  or below the reference) from sizes missing a variable (error ~12x the
+  reference). The gap is wide, so results are flat for r in 1.5-3; r = 2
+  sits in the middle. Smaller r rejects correct sizes (training noise);
+  larger r accepts missing-variable sizes. The knee catches most of the
+  6.6% that pass at r = 2.
+- Caveat: one seed; "enough" by gradient rank does not mean the network
+  found the right combinations.
