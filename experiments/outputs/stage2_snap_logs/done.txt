@@ -6,3 +6,9 @@ cb2001 raw exit 0
 vm25 drop_const exit 0
 vm100 drop_const exit 0
 rh2 drop_const exit 0
+rh2 unified exit 0
+hill unified exit 0
+vm100 unified exit 0
+vm25 unified exit 0
+rh3 unified exit 0
+cb2001 unified exit 0

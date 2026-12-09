@@ -10,6 +10,10 @@ Stage 2 snap replay on yield datasets (log 119)
       D=4: test 1.79e-02 passes=False residual 0.064
       D=6: test 4.19e-04 passes=True residual 0.041
       J1 = 0.166667*I4 - 0.166667*I5 - 0.166667*I6 + 0.166667*I7 + I11
+   unified: snapped=True D=1 test 4.70e-04 dense-refit test 1.46e-03 threshold 3.53e-03
+      D=1: test 4.70e-04 passes=True residual 0.183
+      J1 = 0.207999*I11
+      (rescaled) +1*I11
 
 == vm100  (old method gated, metric rmse)
    old: test 2.22e-04  rows:
@@ -21,6 +25,10 @@ Stage 2 snap replay on yield datasets (log 119)
       D=4: test 8.30e-02 passes=False residual 0.091
       D=6: test 1.11e-02 passes=True residual 0.039
       J1 = -0.166667*I2 + I4 - 1.16667*I5 - 0.833333*I6 + I7 + 6.83333*I11
+   unified: snapped=True D=1 test 4.80e-04 dense-refit test 1.26e-03 threshold 3.07e-03
+      D=1: test 4.80e-04 passes=True residual 0.172
+      J1 = 0.0524457*I11
+      (rescaled) +1*I11
 
 == hill  (old method gated, metric rmse)
    old: test 5.50e-04  rows:
@@ -31,6 +39,10 @@ Stage 2 snap replay on yield datasets (log 119)
    drop_const: snapped=True D=1 test 2.02e-04 dense-refit test 8.70e-04 threshold 1.88e-03
       D=1: test 2.02e-04 passes=True residual 0.176
       J1 = I11
+   unified: snapped=True D=1 test 4.11e-04 dense-refit test 1.14e-03 threshold 2.46e-03
+      D=1: test 4.11e-04 passes=True residual 0.176
+      J1 = 2.06967*I11
+      (rescaled) +1*I11
 
 == rh2  (old method gated, metric rmse)
    old: test 2.16e-04  rows:
@@ -43,6 +55,10 @@ Stage 2 snap replay on yield datasets (log 119)
       D=4: test 5.42e-03 passes=False residual 0.078
       D=6: test 5.44e-03 passes=False residual 0.047
       J1 = -8.62799e-06*I1 + 0.242997*I2 - 0.000947003*I3 - 0.667063*I4 + 2.03297*I5 + 0.405206*I6 - 0.747053*I7 + 3.90219e+07*I8 + 4.4504e+07*I9 - 4.74737e+07*I10 - 
+   unified: snapped=True D=1 test 1.65e-03 dense-refit test 1.63e-03 threshold 3.27e-03
+      D=1: test 1.65e-03 passes=True residual 0.314
+      J1 = 1.85409e-05*I1 - 0.522186*I2 + 0.0020395*I3 + 1.43347*I4 - 4.3687*I5 - 0.870755*I6 + 1.60536*I7 + 2.7777*I11 - 0.00281822*I12 + 0.0719943*I13
+      (rescaled) -4.24e-06*I1 +0.12*I2 -0.000467*I3 -0.328*I4 +1*I5 +0.199*I6 -0.367*I7 -0.636*I11 +0.000645*I12 -0.0165*I13
 
 == rh3  (old method gated, metric rmse)
    old: test 1.68e-04  rows:
@@ -51,6 +67,10 @@ Stage 2 snap replay on yield datasets (log 119)
    drop_const: snapped=True D=1 test 6.03e-04 dense-refit test 9.52e-04 threshold 2.19e-03
       D=1: test 6.03e-04 passes=True residual 0.186
       J1 = I11
+   unified: snapped=True D=1 test 3.24e-04 dense-refit test 9.66e-04 threshold 2.30e-03
+      D=1: test 3.24e-04 passes=True residual 0.186
+      J1 = 2.05537*I11
+      (rescaled) +1*I11
 
 == cb2001  (old method graded, metric nrmse)
    old: test 4.47e-03  rows:
@@ -64,6 +84,15 @@ Stage 2 snap replay on yield datasets (log 119)
       J1 = 0.5*sxx*sxx*sxx - 1.25*sxx*sxx*syy + 0.25*sxx*syy*syy + 2*sxx*syy*szz - sxx*szz*szz - 0.5*syy*syy*syy + syy*syy*szz - 2*syy*szz*szz + szz*szz*szz - 5*syz*s
       J2 = sxx*sxx - 0.75*sxx*syy - 1.25*sxx*szz + 1.25*syy*syy - 1.5*syy*szz + 1.25*szz*szz + 4.25*syz*syz + 4.25*sxz*sxz + 4*sxy*sxy
    drop_const: not run
+   unified: snapped=True D=4 test 3.30e-02 dense-refit test 2.45e-02 threshold 4.90e-02
+      D=1: test 4.69e-01 passes=False residual 0.349
+      D=2: test 8.90e-02 passes=False residual 0.211
+      D=3: test 8.23e-02 passes=False residual 0.139
+      D=4: test 3.30e-02 passes=True residual 0.091
+      J1 = 0.944011*sxx*sxx*sxx - 2.36003*sxx*sxx*syy + 0.472006*sxx*syy*syy + 3.77604*sxx*syy*szz - 1.88802*sxx*szz*szz - 0.944011*syy*syy*syy + 1.88802*syy*syy*szz 
+      J2 = 1.42113*sxx*sxx - 1.06585*sxx*syy - 1.77642*sxx*szz + 1.77642*syy*syy - 2.1317*syy*szz + 1.77642*szz*szz + 6.03982*syz*syz + 6.03982*sxz*sxz + 5.68454*sxy*
+      (rescaled) +0.0333*sxx*sxx*sxx -0.0833*sxx*sxx*syy +0.0167*sxx*syy*syy +0.133*sxx*syy*szz -0.0667*sxx*szz*szz -0.0333*syy*syy*syy +0.0667*syy*syy*szz -0.133*syy*szz*szz +0.0667*szz*szz*szz -0.333*syz*syz*sxx +0.
+      (rescaled) +0.235*sxx*sxx -0.176*sxx*syy -0.294*sxx*szz +0.294*syy*syy -0.353*syy*szz +0.294*szz*szz +1*syz*syz +1*sxz*sxz +0.941*sxy*sxy
 
 == yld2004  (old method graded, metric nrmse)
    old: test 1.33e-02  rows:
@@ -81,4 +110,5 @@ Stage 2 snap replay on yield datasets (log 119)
       J3 = 6*sxx*sxx - 10.5*sxx*syy - 1.5*sxx*szz + 5*syy*syy + 0.75*szz*szz + 11.75*syz*syz + 15.75*sxz*sxz + 25.25*sxy*sxy + 0.75*sxx*sxx*sxx - 2.5*sxx*sxx*syy + 0.
       J4 = -7.25*sxx*sxx + 27.25*sxx*syy - 13.25*sxx*szz + 5*syy*syy - 36*syy*szz + 24.75*szz*szz + 31.25*syz*syz + 25.5*sxz*sxz + 0.25*sxx*sxx*sxx - 0.5*sxx*sxx*syy 
    drop_const: not run
+   unified: not run
 

@@ -2551,4 +2551,19 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   drop_const), (3) no row scaling before refit (CB2001), (4) refit too
   short / acceptance relative to a poorly converged dense refit (vm25,
   vm100). One seed; not a result.
-- Decision: pending (author).
+- Follow-up, variant `unified` (one rule: round to the simplest values whose
+  frozen refit stays within 2x of the unrounded rows, else keep the
+  unrounded rows; plus drop constant inputs, unit-spread rows before the
+  refit, one refit setting for all data: 4000 epochs, lr 3e-3 cosine):
+  vm25, vm100, hill, rh3 -> J1 = I11 at D=1, test RMSE 4.7e-4, 4.8e-4,
+  4.1e-4, 3.2e-4 (gated 1.5e-4, 2.2e-4, 5.5e-4, 1.7e-4). rh2 -> passes at
+  "D=1" but the row is the dense Stage 1 row (I5 - 0.64 I11 - 0.37 I7 ...;
+  1.7e-3): rounding in raw units cannot remove the I2, I4-I7 terms, whose
+  raw coefficients are large because their spread is small on rh2. CB2001
+  -> D=4 rows (one cubic, one quadratic) at NRMSE 3.3e-2; graded 4.5e-3,
+  Stage 1 8.0e-3, dense frozen refit 2.4e-2. Its true coefficients are
+  material parameters, not simple fractions, so rounding costs accuracy;
+  the 2x test passes because the dense frozen refit is itself 3x worse
+  than Stage 1.
+- Reading: one rule covers 4 of 5 Hill-ladder datasets with the same row
+  as gated. rh2 and CB2001 are where it is weaker. Decision: pending (author).

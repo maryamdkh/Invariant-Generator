@@ -100,15 +100,53 @@ def install_drop_const() -> None:
     sparsify.encoder_formula_report = wrapped
 
 
+def install_unit_spread(config: Config, checkpoint: Path) -> None:
+    """Scale every candidate row (and the unrounded rows) so J has unit spread
+    on the training data, as graded does. Rounding is unaffected: snap
+    rescales each row by one of its entries before rounding."""
+    import torch
+
+    from invariant_generator.data import prepare_training_data
+
+    model = sparsify.load_model_for_checkpoint(config, checkpoint)
+    data = prepare_training_data(config)
+    with torch.no_grad():
+        features = model.raw_invariant_features(
+            torch.as_tensor(data.X_train, dtype=torch.float32)
+        ).numpy().astype(np.float64)
+
+    def unit(rows: np.ndarray) -> np.ndarray:
+        rows = np.asarray(rows, dtype=np.float64)
+        return rows / (features @ rows.T).std(axis=0).clip(1e-300)[:, None]
+
+    canonical, snap = sparsify.canonical_encoder_rows, sparsify.snap_encoder_rows
+    sparsify.canonical_encoder_rows = lambda B: unit(canonical(B))
+
+    def snap_unit(R, *, denominator):
+        snapped, residual = snap(R, denominator=denominator)
+        return unit(snapped), residual
+
+    sparsify.snap_encoder_rows = snap_unit
+
+
 def run(case: str, variant: str) -> None:
     import torch
 
     torch.set_num_threads(2)
-    if variant == "drop_const":
+    config = load_case_config(case, variant)
+    if variant in ("drop_const", "unified"):
         install_drop_const()
     elif variant != "raw":
         raise ValueError(variant)
-    config = load_case_config(case, variant)
+    if variant == "unified":
+        # One refit setting for every dataset (CB2001's; Feynman uses the
+        # same learning rate and schedule with 1500 epochs).
+        sp = config.sparsification
+        sp.masked_refit_epochs = 4000
+        sp.masked_refit_learning_rate = 3e-3
+        sp.masked_refit_schedule = "cosine"
+        sp.masked_refit_min_learning_rate = 1e-5
+        install_unit_spread(config, PROJECT_ROOT / CASES[case][1])
     result = sparsify.sparsify_encoder_from_checkpoint(
         config, checkpoint_path=PROJECT_ROOT / CASES[case][1], run_id=variant,
     )
@@ -129,7 +167,7 @@ def report() -> None:
         lines.append(f"   old: test {_rmse(old['test_metrics'], metric)}  rows:")
         for f in old["formulas"]["formulas"]:
             lines.append(f"      {f['raw_formula'][:160]}")
-        for variant in ("raw", "drop_const"):
+        for variant in ("raw", "drop_const", "unified"):
             path = OUT_ROOT / case / variant / "adaptive_stage2_sparsify.json"
             if not path.exists():
                 lines.append(f"   {variant}: not run")
@@ -149,6 +187,14 @@ def report() -> None:
                 )
             for f in s["formulas"]["formulas"]:
                 lines.append(f"      {f['raw_formula'][:160]}")
+            if variant == "unified" and s["snapped"]:
+                names = old["formulas"]["invariant_names"] if "invariant_names" in old["formulas"] else None
+                chosen = [c for c in s["candidate_results"] if c["passes"]][-1]
+                for row in chosen["rows"]:
+                    row = np.asarray(row)
+                    row = row / row[np.argmax(np.abs(row))]
+                    terms = [f"{v:+.3g}*{names[j] if names else j}" for j, v in enumerate(row) if abs(v) > 1e-9]
+                    lines.append("      (rescaled) " + " ".join(terms)[:200])
         lines.append("")
     REPORT.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
