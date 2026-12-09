@@ -330,10 +330,10 @@ def run_old(case: str) -> None:
 def _rows(entry: list[list[float]], names: list[str], *, exact=None) -> list[str]:
     lines = []
     for i, row in enumerate(entry):
-        row = np.asarray(row, dtype=float)
         if exact is not None:
             terms = [f"{exact[i][j]}*{names[j]}" for j in range(len(names)) if exact[i][j] not in ("0", "0.0")]
         else:
+            row = np.asarray(row, dtype=float)
             scale = row[np.argmax(np.abs(row))] if np.any(row) else 1.0
             terms = [f"{v / scale:+.3g}*{names[j]}" for j, v in enumerate(row) if abs(v) > 1e-12]
         lines.append(f"{len(terms):3d} terms: " + " ".join(terms)[:170])

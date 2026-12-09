@@ -1028,3 +1028,36 @@ quadratic.
   would be new opt-in code and Hill reruns. One seed.
 - **Contribution supported.** None yet; this decides whether the paper can describe a
   single Stage 2 procedure.
+
+## One Stage 2 method: gate -> fewest terms -> round (S2-GR, RESEARCH_LOG 120)
+
+Table: `experiments/outputs/stage2_gate_round_probe.txt`. One setting everywhere (Hill's
+gate settings), acceptance <= max(2 x Stage 1 error, 1e-3). One seed.
+
+| family | cases | pass | rounded | vs current method |
+|---|---|---|---|---|
+| Hill ladder | 5 | 5 | 4 (vm25 already 1 term) | same answer as gated: I11 alone |
+| CB2001 | 1 | 1 | 0 | finds the degree split itself (9 degree-2 terms, 17 degree-3 terms); test 1.4e-2 vs graded 4.5e-3 |
+| Feynman L1 (dev 22) | 22 | 21 | 19 | all 19 rounded span the same space as snap; 9/19 use more terms (198 vs 142 in total) |
+| set a | 14 | 3 | 2 | graded passes 14/14 |
+
+- **Meaning.** One gated method with one setting covers Hill, Feynman and CB2001. On
+  CB2001 it reaches the pure-degree rows without the graded rule, which supports the
+  argument that graded's answer is simply the sparsest basis. It does not cover set a.
+- **Why.**
+  - Feynman extra terms: k caps the largest row, not the total, and rounding without
+    RREF keeps mixes such as u1+u3+u7+u10. The exact row space is right in every case.
+  - Feynman misses: I_29_4 and I_9_18 have the same rows as snap but the refit misses
+    the threshold narrowly (1.26e-2 vs 9.0e-3; 8.6e-3 vs 7.3e-3), so this is refit
+    noise. On I_15_10 the gate did not find the 2-term rows (k=6).
+  - set a: the true rows use all products (dense). L1 0.1 removes small but needed cross
+    terms during gate training, so even the largest k fails (error 0.03-0.6).
+- **Honest notes.**
+  - CB2001 is 3x less accurate than graded and is not rounded.
+  - The 22 Feynman cases are a dev subset.
+  - Set a fails because of the method's prior (few terms), not because of a bug. A fixed
+    L1 strength is itself a tuned number.
+- **Contribution supported.** Partial: "one Stage 2 method" holds for the yield data and
+  Feynman (with an exact change of basis after rounding, still to add) but not for dense
+  rows. Either set a needs a fallback (keep the Stage 1 rows when no k passes) or the
+  paper states the few-terms prior as a limitation.

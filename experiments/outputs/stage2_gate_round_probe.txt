@@ -1,0 +1,439 @@
+S2: one Stage 2 method (gate -> fewest terms -> round), RESEARCH_LOG 120
+
+Tally: {"cb2001": {"cases": 1, "final_passes": 1, "rounded": 0, "same_as_old": 0, "old_exact": 0}, "fey": {"cases": 22, "final_passes": 21, "rounded": 19, "same_as_old": 19, "old_exact": 22}, "hill": {"cases": 5, "final_passes": 5, "rounded": 4, "same_as_old": 0, "old_exact": 0}, "sa": {"cases": 14, "final_passes": 3, "rounded": 2, "same_as_old": 0, "old_exact": 0}}
+== cb2001  (nrmse; Stage 1 8.00e-03; accept <= 1.60e-02)
+   fewest terms: chosen k=17 passes=True  [k=1:8.7e-01, k=2:7.3e-01, k=3:3.8e-01, k=4:4.3e-01, k=11:1.7e-01, k=14:3.6e-02, k=16:6.6e-02, k=17:1.4e-02P]
+   round: D=None rounded=False  final test 1.39e-02 passes=True
+      (normalized)   9 terms: +0.548*sxx*sxx -0.314*sxx*syy -0.412*sxx*szz +0.656*syy*syy -0.54*syy*szz +0.612*szz*szz +1*syz*syz +0.98*sxz*sxz +0.957*sxy*sxy
+      (normalized)  17 terms: -0.426*sxx*sxx*sxx +0.706*sxx*sxx*syy -0.821*sxx*syy*szz +0.438*sxx*szz*szz +0.419*syy*syy*syy -0.611*syy*syy*szz +1*syy*szz*szz -0.815*szz*szz*szz +0.817*syz*syz*sxx -0.
+   old (graded): test 4.47e-03
+      J1 = 1.41853*sxx*sxx - 1.17801*sxx*syy - 1.65733*sxx*szz + 1.64451*syy*syy - 2.1089*syy*szz + 1.88372*szz*szz + 6.03865*syz*syz + 6.03697*sxz*sxz + 5.79759*sxy*sxy
+      J2 = -0.808651*sxx*sxx*sxx + 2.31264*sxx*sxx*syy + 0.106718*sxx*sxx*szz - 0.433981*sxx*syy*syy - 3.7538*sxx*syy*szz + 1.78152*sxx*szz*szz + 0.843698*syy*syy*syy - 2.09045
+
+== fey:feynman_III_10_19  (nrmse; Stage 1 4.74e-03; accept <= 9.47e-03)
+   fewest terms: chosen k=4 passes=True  [k=1:7.3e-01, k=2:3.0e-01, k=3:1.9e-01, k=4:4.3e-03P]
+   round: D=2 rounded=True  final test 8.50e-03 passes=True
+        2 terms: 1*u1 1*u2
+        2 terms: 1*u6 1*u7
+        4 terms: -3/2*u3 1*u4 1*u5 -3/2*u8
+        4 terms: 1*u3 1/2*u4 1/2*u5 1*u8
+   old (snap): rounded=True D=1 test 5.09e-03
+        2 terms: 1*u3 1*u8
+        2 terms: 1*u6 1*u7
+        2 terms: 1*u4 1*u5
+        2 terms: 1*u1 1*u2
+   same exact rows as old: True
+
+== fey:feynman_III_15_27  (nrmse; Stage 1 5.26e-03; accept <= 1.05e-02)
+   fewest terms: chosen k=3 passes=True  [k=1:7.7e-01, k=2:6.1e-01, k=3:3.5e-03P]
+   round: D=1 rounded=True  final test 4.33e-03 passes=True
+        2 terms: 1*u4 1*u5
+        2 terms: 1*u1 1*u2
+        2 terms: 1*u3 1*u6
+   old (snap): rounded=True D=1 test 4.84e-03
+        2 terms: 1*u3 1*u6
+        2 terms: 1*u1 1*u2
+        2 terms: 1*u4 1*u5
+   same exact rows as old: True
+
+== fey:feynman_III_7_38  (nrmse; Stage 1 5.24e-03; accept <= 1.05e-02)
+   fewest terms: chosen k=3 passes=True  [k=1:8.2e-01, k=2:5.0e-01, k=3:1.2e-03P]
+   round: D=1 rounded=True  final test 1.15e-03 passes=True
+        2 terms: 1*u2 1*u4
+        2 terms: 1*u1 1*u5
+        2 terms: 1*u3 1*u6
+   old (snap): rounded=True D=1 test 2.88e-03
+        2 terms: 1*u2 1*u4
+        2 terms: 1*u1 1*u5
+        2 terms: 1*u3 1*u6
+   same exact rows as old: True
+
+== fey:feynman_II_11_3  (nrmse; Stage 1 4.62e-03; accept <= 9.23e-03)
+   fewest terms: chosen k=2 passes=True  [k=1:8.0e-01, k=2:5.3e-03P]
+   round: D=1 rounded=True  final test 3.73e-03 passes=True
+        2 terms: 1*u3 1*u4
+        2 terms: 1*u5 1*u7
+        2 terms: 1*u6 1*u9
+        2 terms: 1*u8 1*u10
+        2 terms: 1*u1 1*u2
+   old (snap): rounded=True D=1 test 6.57e-03
+        2 terms: 1*u1 1*u2
+        2 terms: 1*u3 1*u4
+        2 terms: 1*u5 1*u7
+        2 terms: 1*u8 1*u10
+        2 terms: 1*u6 1*u9
+   same exact rows as old: True
+
+== fey:feynman_II_15_5  (nrmse; Stage 1 8.06e-03; accept <= 1.61e-02)
+   fewest terms: chosen k=2 passes=True  [k=1:9.8e-01, k=2:2.0e-03P]
+   round: D=1 rounded=True  final test 2.10e-03 passes=True
+        2 terms: 1*u3 1*u5
+        2 terms: 1*u4 1*u6
+        2 terms: 1*u1 1*u2
+   old (snap): rounded=True D=1 test 6.35e-03
+        2 terms: 1*u3 1*u5
+        2 terms: 1*u4 1*u6
+        2 terms: 1*u1 1*u2
+   same exact rows as old: True
+
+== fey:feynman_II_2_42  (nrmse; Stage 1 9.49e-03; accept <= 1.90e-02)
+   fewest terms: chosen k=4 passes=True  [k=1:1.4e+00, k=2:1.2e+00, k=3:8.1e-01, k=4:2.3e-03P]
+   round: D=1 rounded=True  final test 1.62e-03 passes=True
+        4 terms: -1*u3 1*u4 -1*u5 1*u9
+        2 terms: 1*u1 1*u6
+        2 terms: 1*u7 1*u8
+        4 terms: 1*u1 -1*u2 1*u6 -1*u10
+   old (snap): rounded=True D=1 test 5.02e-03
+        2 terms: 1*u7 1*u8
+        2 terms: 1*u1 1*u6
+        2 terms: 1*u2 1*u10
+        4 terms: -1*u3 1*u4 -1*u5 1*u9
+   same exact rows as old: True
+
+== fey:feynman_II_34_2a  (nrmse; Stage 1 5.78e-03; accept <= 1.16e-02)
+   fewest terms: chosen k=2 passes=True  [k=1:7.3e-01, k=2:1.6e-03P]
+   round: D=1 rounded=True  final test 3.02e-03 passes=True
+        2 terms: 1*u3 1*u5
+        2 terms: 1*u1 1*u6
+        2 terms: 1*u2 1*u4
+   old (snap): rounded=True D=1 test 3.94e-03
+        2 terms: 1*u2 1*u4
+        2 terms: 1*u3 1*u5
+        2 terms: 1*u1 1*u6
+   same exact rows as old: True
+
+== fey:feynman_II_38_14  (nrmse; Stage 1 3.75e-03; accept <= 7.50e-03)
+   fewest terms: chosen k=2 passes=True  [k=1:7.6e-01, k=2:1.9e-03P]
+   round: D=1 rounded=True  final test 3.34e-03 passes=True
+        2 terms: 1*u3 1*u4
+        2 terms: 1*u1 1*u2
+   old (snap): rounded=True D=1 test 1.61e-03
+        2 terms: 1*u3 1*u4
+        2 terms: 1*u1 1*u2
+   same exact rows as old: True
+
+== fey:feynman_II_6_15a  (nrmse; Stage 1 4.35e-03; accept <= 8.69e-03)
+   fewest terms: chosen k=4 passes=True  [k=1:9.8e-01, k=2:1.7e-01, k=3:6.7e-02, k=4:3.1e-03P]
+   round: D=1 rounded=True  final test 3.54e-03 passes=True
+        4 terms: -1*u2 1*u4 -1*u5 1*u6
+        4 terms: 1*u1 -2*u9 1*u10 -2*u11
+        4 terms: 1*u2 1*u4 1*u5 1*u6
+        2 terms: 1*u8 1*u12
+        4 terms: 1*u1 1*u3 1*u7 1*u10
+        2 terms: 1*u9 1*u11
+   old (snap): rounded=True D=1 test 7.28e-03
+        2 terms: 1*u9 1*u11
+        2 terms: 1*u8 1*u12
+        2 terms: 1*u4 1*u6
+        2 terms: 1*u2 1*u5
+        2 terms: 1*u1 1*u10
+        2 terms: 1*u3 1*u7
+   same exact rows as old: True
+
+== fey:feynman_I_11_19  (nrmse; Stage 1 3.61e-03; accept <= 7.23e-03)
+   fewest terms: chosen k=3 passes=True  [k=1:1.3e+00, k=2:1.0e+00, k=3:1.4e-03P]
+   round: D=1 rounded=True  final test 1.48e-03 passes=True
+        2 terms: 1*u1 1*u8
+        2 terms: 1*u4 1*u6
+        2 terms: 1*u2 1*u5
+        2 terms: 1*u10 1*u11
+        2 terms: 1*u9 1*u12
+        2 terms: 1*u3 1*u7
+   old (snap): rounded=True D=1 test 2.99e-03
+        2 terms: 1*u2 1*u5
+        2 terms: 1*u1 1*u8
+        2 terms: 1*u10 1*u11
+        2 terms: 1*u3 1*u7
+        2 terms: 1*u9 1*u12
+        2 terms: 1*u4 1*u6
+   same exact rows as old: True
+
+== fey:feynman_I_12_5  (nrmse; Stage 1 1.13e-03; accept <= 2.25e-03)
+   fewest terms: chosen k=2 passes=True  [k=1:7.3e-01, k=2:7.0e-04P]
+   round: D=1 rounded=True  final test 7.14e-04 passes=True
+        2 terms: 1*u1 1*u2
+        2 terms: 1*u3 1*u4
+   old (snap): rounded=True D=1 test 9.30e-04
+        2 terms: 1*u1 1*u2
+        2 terms: 1*u3 1*u4
+   same exact rows as old: True
+
+== fey:feynman_I_15_10  (nrmse; Stage 1 3.72e-03; accept <= 7.44e-03)
+   fewest terms: chosen k=6 passes=True  [k=1:7.9e-01, k=2:4.3e-01, k=3:3.2e-01, k=4:4.4e-02, k=5:7.8e-03, k=6:4.9e-03P]
+   round: D=None rounded=False  final test 4.89e-03 passes=True
+      (normalized)   6 terms: -0.369*u1 +0.281*u2 +0.713*u3 -0.528*u4 +1*u5 +0.394*u6
+      (normalized)   4 terms: -0.19*u2 +0.714*u3 +1*u5 -0.267*u6
+      (normalized)   4 terms: +0.696*u1 +0.38*u3 +1*u4 +0.531*u5
+   old (snap): rounded=True D=1 test 6.63e-03
+        2 terms: 1*u2 1*u6
+        2 terms: 1*u3 1*u5
+        2 terms: 1*u1 1*u4
+   same exact rows as old: False
+
+== fey:feynman_I_18_14  (nrmse; Stage 1 7.46e-03; accept <= 1.49e-02)
+   fewest terms: chosen k=4 passes=True  [k=1:8.5e-01, k=2:6.5e-01, k=3:5.3e-01, k=4:4.0e-03P]
+   round: D=1 rounded=True  final test 6.85e-03 passes=True
+        2 terms: 1*u2 1*u3
+        4 terms: 1*u1 -2*u2 -2*u3 1*u7
+        4 terms: -1*u2 -1*u3 1*u4 1*u8
+        4 terms: 1*u2 1*u3 1*u5 1*u6
+   old (snap): rounded=True D=1 test 6.67e-03
+        2 terms: 1*u2 1*u3
+        2 terms: 1*u1 1*u7
+        2 terms: 1*u5 1*u6
+        2 terms: 1*u4 1*u8
+   same exact rows as old: True
+
+== fey:feynman_I_29_4  (nrmse; Stage 1 4.50e-03; accept <= 9.00e-03)
+   fewest terms: chosen k=2 passes=True  [k=1:7.4e-01, k=2:1.3e-03P]
+   round: D=None rounded=False  final test 1.30e-03 passes=True
+      (normalized)   2 terms: +1*u1 +0.702*u4
+      (normalized)   2 terms: +0.709*u2 +1*u3
+   old (snap): rounded=True D=1 test 3.11e-03
+        2 terms: 1*u1 1*u4
+        2 terms: 1*u2 1*u3
+   same exact rows as old: False
+
+== fey:feynman_I_34_14  (nrmse; Stage 1 3.70e-03; accept <= 7.40e-03)
+   fewest terms: chosen k=4 passes=True  [k=1:7.0e-01, k=2:1.2e-01, k=3:9.1e-02, k=4:1.9e-03P]
+   round: D=3 rounded=True  final test 5.55e-03 passes=True
+        2 terms: 1*u3 1*u5
+        4 terms: 1*u1 1*u2 -1/3*u3 -1/3*u5
+        2 terms: 1*u4 1*u6
+   old (snap): rounded=True D=1 test 5.06e-03
+        2 terms: 1*u4 1*u6
+        2 terms: 1*u1 1*u2
+        2 terms: 1*u3 1*u5
+   same exact rows as old: True
+
+== fey:feynman_I_39_1  (nrmse; Stage 1 3.85e-03; accept <= 7.70e-03)
+   fewest terms: chosen k=4 passes=True  [k=1:8.3e-01, k=2:5.2e-01, k=3:5.2e-01, k=4:2.6e-03P]
+   round: D=1 rounded=True  final test 6.54e-03 passes=True
+        4 terms: 1*u1 1*u2 1*u3 1*u4
+        4 terms: -1*u1 1*u2 1*u3 -1*u4
+   old (snap): rounded=True D=1 test 4.73e-03
+        2 terms: 1*u1 1*u4
+        2 terms: 1*u2 1*u3
+   same exact rows as old: True
+
+== fey:feynman_I_43_16  (nrmse; Stage 1 6.70e-03; accept <= 1.34e-02)
+   fewest terms: chosen k=2 passes=True  [k=1:7.9e-01, k=2:3.6e-03P]
+   round: D=1 rounded=True  final test 3.06e-03 passes=True
+        2 terms: 1*u3 1*u4
+        2 terms: 1*u1 1*u5
+        2 terms: 1*u2 1*u7
+        2 terms: 1*u6 1*u8
+   old (snap): rounded=True D=1 test 1.07e-02
+        2 terms: 1*u1 1*u5
+        2 terms: 1*u2 1*u7
+        2 terms: 1*u6 1*u8
+        2 terms: 1*u3 1*u4
+   same exact rows as old: True
+
+== fey:feynman_I_48_2  (nrmse; Stage 1 1.98e-03; accept <= 3.95e-03)
+   fewest terms: chosen k=4 passes=True  [k=1:8.3e-01, k=2:4.5e-01, k=3:5.4e-01, k=4:7.3e-04P]
+   round: D=1 rounded=True  final test 1.31e-03 passes=True
+        4 terms: 1*u1 1*u3 1*u5 1*u6
+        4 terms: 1*u1 2*u2 2*u4 1*u6
+        4 terms: -1*u1 1*u3 1*u5 -1*u6
+        4 terms: 1*u1 -3*u2 -3*u4 1*u6
+   old (snap): rounded=True D=1 test 2.35e-03
+        1 terms: 1*u2
+        2 terms: 1*u3 1*u5
+        2 terms: 1*u1 1*u6
+        1 terms: 1*u4
+   same exact rows as old: True
+
+== fey:feynman_I_9_18  (nrmse; Stage 1 3.64e-03; accept <= 7.27e-03)
+   fewest terms: chosen k=4 passes=False  [k=1:7.6e-01, k=2:4.2e-01, k=3:2.9e-01, k=4:1.5e-02]
+   round: D=None rounded=False  final test 1.48e-02 passes=False
+      (normalized)   2 terms: +0.709*u4 +1*u17
+      (normalized)   4 terms: +1*u1 +0.707*u2 -0.687*u9 -0.989*u14
+      (normalized)   4 terms: -0.998*u5 +0.706*u10 +1*u13 -0.705*u15
+      (normalized)   4 terms: -0.7*u3 +0.707*u11 +1*u12 -0.995*u16
+      (normalized)   2 terms: +1*u6 +0.691*u7
+      (normalized)   3 terms: -0.000209*u6 +1*u8 +0.728*u18
+   old (snap): rounded=True D=1 test 1.12e-02
+        2 terms: 1*u6 1*u7
+        2 terms: 1*u8 1*u18
+        2 terms: 1*u4 1*u17
+        4 terms: 1*u3 -1*u11 -1*u12 1*u16
+        4 terms: 1*u1 1*u2 -1*u9 -1*u14
+        4 terms: -1*u5 1*u10 1*u13 -1*u15
+   same exact rows as old: False
+
+== fey:feynman_test_13  (nrmse; Stage 1 1.82e-02; accept <= 3.63e-02)
+   fewest terms: chosen k=4 passes=True  [k=1:9.4e-01, k=2:7.7e-01, k=3:4.5e-01, k=4:8.9e-03P]
+   round: D=1 rounded=True  final test 2.71e-02 passes=True
+        4 terms: -1*u1 -1*u4 1*u6 1*u10
+        4 terms: 1*u1 1*u4 2*u6 2*u10
+        4 terms: -1*u2 -1*u3 1*u5 1*u8
+        4 terms: 1*u2 1*u3 1*u5 1*u8
+        4 terms: -1*u2 -1*u3 1*u7 1*u9
+   old (snap): rounded=True D=1 test 1.79e-02
+        2 terms: 1*u2 1*u3
+        2 terms: 1*u5 1*u8
+        2 terms: 1*u6 1*u10
+        2 terms: 1*u1 1*u4
+        2 terms: 1*u7 1*u9
+   same exact rows as old: True
+
+== fey:feynman_test_3  (nrmse; Stage 1 5.35e-03; accept <= 1.07e-02)
+   fewest terms: chosen k=6 passes=True  [k=1:7.7e-01, k=2:5.9e-01, k=3:5.6e-01, k=4:2.1e-01, k=5:1.6e-01, k=6:1.4e-03P, k=8:1.2e-03P]
+   round: D=1 rounded=True  final test 2.22e-03 passes=True
+        6 terms: 1*u1 2*u3 -1*u4 -1*u5 1*u6 2*u8
+        6 terms: 2*u1 1*u2 -2*u4 -2*u5 2*u6 1*u7
+        6 terms: -2*u1 1*u2 2*u4 2*u5 -2*u6 1*u7
+   old (snap): rounded=True D=1 test 4.25e-03
+        4 terms: 1*u1 -1*u4 -1*u5 1*u6
+        2 terms: 1*u2 1*u7
+        2 terms: 1*u3 1*u8
+   same exact rows as old: True
+
+== fey:feynman_test_8  (nrmse; Stage 1 4.13e-03; accept <= 8.26e-03)
+   fewest terms: chosen k=2 passes=True  [k=1:7.5e-01, k=2:3.5e-03P]
+   round: D=1 rounded=True  final test 5.06e-03 passes=True
+        2 terms: 1*u1 1*u6
+        2 terms: 1*u2 1*u5
+        2 terms: 1*u3 1*u8
+        2 terms: 1*u4 1*u7
+   old (snap): rounded=True D=1 test 8.43e-03
+        2 terms: 1*u2 1*u5
+        2 terms: 1*u1 1*u6
+        2 terms: 1*u3 1*u8
+        2 terms: 1*u4 1*u7
+   same exact rows as old: True
+
+== hill  (rmse; Stage 1 1.06e-03; accept <= 2.13e-03)
+   fewest terms: chosen k=1 passes=True  [k=1:1.8e-04P]
+   round: D=1 rounded=True  final test 2.17e-04 passes=True
+        1 terms: 1*I11
+   old (gated): test 5.50e-04
+      J1 = -1.58264*I11
+
+== rh2  (rmse; Stage 1 1.44e-03; accept <= 2.88e-03)
+   fewest terms: chosen k=1 passes=True  [k=1:2.2e-04P]
+   round: D=1 rounded=True  final test 1.87e-04 passes=True
+        1 terms: 1*I11
+   old (gated): test 2.16e-04
+      J1 = -1.19932*I11
+
+== rh3  (rmse; Stage 1 1.00e-03; accept <= 2.01e-03)
+   fewest terms: chosen k=1 passes=True  [k=1:1.4e-04P]
+   round: D=1 rounded=True  final test 5.30e-04 passes=True
+        1 terms: 1*I11
+   old (gated): test 1.68e-04
+      J1 = -1.57933*I11
+
+== sa:sa_d02_00  (nrmse; Stage 1 7.46e-03; accept <= 1.49e-02)
+   fewest terms: chosen k=3 passes=True  [k=1:6.5e-01, k=2:1.9e-01, k=3:5.2e-03P]
+   round: D=2 rounded=True  final test 5.29e-03 passes=True
+        3 terms: -7/2*x1*x1 1*x1*x2 -5/2*x2*x2
+   old (graded): rounded=False D=None test 7.46e-03
+      J1 = 3.04171 + 0.000118486*x1 - 0.000307971*x2 - 5.34886*x1*x1 + 1.54862*x1*x2 - 3.80138*x2*x2
+
+== sa:sa_d02_02  (nrmse; Stage 1 1.01e-02; accept <= 2.03e-02)
+   fewest terms: chosen k=3 passes=True  [k=1:5.5e-01, k=2:1.0e-01, k=3:6.2e-03P]
+   round: D=1 rounded=True  final test 1.48e-02 passes=True
+        3 terms: -7*x1*x1 1*x1*x2 -4*x2*x2
+   old (graded): rounded=False D=None test 1.01e-02
+      J1 = 2.77115 + 7.65709e-05*x1 - 0.000180217*x2 - 5.3691*x1*x1 + 0.782958*x1*x2 - 3.13292*x2*x2
+
+== sa:sa_d03_00  (nrmse; Stage 1 9.12e-03; accept <= 1.82e-02)
+   fewest terms: chosen k=5 passes=False  [k=1:7.8e-01, k=2:5.6e-01, k=3:1.9e-01, k=4:8.6e-02, k=5:5.4e-02]
+   round: D=None rounded=False  final test 5.42e-02 passes=False
+      (normalized)   5 terms: +0.883*x1*x1 +0.147*x1*x2 -0.336*x1*x3 +1*x2*x2 +0.907*x3*x3
+   old (graded): rounded=True D=graded test 3.86e-03
+      J1 = -1.91686 + 1.8191*x1*x1 + 0.256385*x1*x2 - 0.614946*x1*x3 + 2.02358*x2*x2 + 0.205309*x2*x3 + 1.84419*x3*x3
+
+== sa:sa_d03_01  (nrmse; Stage 1 6.44e-03; accept <= 1.29e-02)
+   fewest terms: chosen k=6 passes=True  [k=1:7.7e-01, k=2:5.2e-01, k=3:2.9e-01, k=4:2.0e-01, k=5:1.0e-01, k=6:2.1e-03P]
+   round: D=None rounded=False  final test 2.12e-03 passes=True
+      (normalized)   6 terms: +1*x1*x1 -0.334*x1*x2 -0.218*x1*x3 +0.688*x2*x2 -0.421*x2*x3 +0.957*x3*x3
+   old (graded): rounded=True D=graded test 1.59e-03
+      J1 = 1.80734 - 2.01397*x1*x1 + 0.616807*x1*x2 + 0.399176*x1*x3 - 1.43348*x2*x2 + 0.761861*x2*x3 - 1.94124*x3*x3
+
+== sa:sa_d04_00  (nrmse; Stage 1 4.13e-03; accept <= 8.25e-03)
+   fewest terms: chosen k=9 passes=False  [k=1:8.6e-01, k=2:7.0e-01, k=3:5.5e-01, k=4:3.6e-01, k=9:3.2e-02]
+   round: D=None rounded=False  final test 3.25e-02 passes=False
+      (normalized)   9 terms: +1*x1*x1 +0.362*x1*x3 -0.586*x1*x4 +0.875*x2*x2 +0.313*x2*x3 -0.433*x2*x4 +0.701*x3*x3 +0.31*x3*x4 +0.841*x4*x4
+   old (graded): rounded=True D=graded test 2.05e-03
+      J1 = 1.9232 - 1.66039*x1*x1 + 0.124438*x1*x2 - 0.518881*x1*x3 + 0.830192*x1*x4 - 1.45269*x2*x2 - 0.456646*x2*x3 + 0.622578*x2*x4 - 1.16231*x3*x3 - 0.456355*x3*x4 - 1.4009
+
+== sa:sa_d04_01  (nrmse; Stage 1 2.03e-03; accept <= 4.06e-03)
+   fewest terms: chosen k=8 passes=False  [k=1:8.1e-01, k=2:6.6e-01, k=3:5.0e-01, k=4:4.0e-01, k=8:4.5e-02]
+   round: D=None rounded=False  final test 4.49e-02 passes=False
+      (normalized)   8 terms: +1*x1*x1 +0.259*x1*x2 -0.673*x1*x4 +0.755*x2*x2 -0.35*x2*x4 +0.571*x3*x3 +0.208*x3*x4 +0.923*x4*x4
+   old (graded): rounded=True D=graded test 1.10e-03
+      J1 = 1.96818 - 1.80211*x1*x1 - 0.42247*x1*x2 - 0.149138*x1*x3 + 1.09371*x1*x4 - 1.39194*x2*x2 - 0.0247966*x2*x3 + 0.571638*x2*x4 - 1.04404*x3*x3 - 0.323171*x3*x4 - 1.6901
+
+== sa:sa_d06_00  (nrmse; Stage 1 3.75e-03; accept <= 7.50e-03)
+   fewest terms: chosen k=11 passes=False  [k=1:8.8e-01, k=2:7.7e-01, k=3:6.6e-01, k=4:5.9e-01, k=11:2.0e-01]
+   round: D=None rounded=False  final test 2.00e-01 passes=False
+      (normalized)  11 terms: +0.629*x1*x1 -0.414*x1*x2 +0.417*x1*x5 +0.813*x2*x2 -0.396*x2*x3 -0.426*x2*x4 +0.637*x3*x3 +1*x4*x4 -0.485*x4*x6 +0.908*x5*x5 +0.75*x6*x6
+   old (graded): rounded=True D=graded test 6.59e-04
+      J1 = -2.39577 + 0.943222*x1*x1 - 0.600282*x1*x2 + 0.300246*x1*x3 + 0.107223*x1*x4 + 0.557415*x1*x5 + 0.0641906*x1*x6 + 1.25428*x2*x2 - 0.535847*x2*x3 - 0.557346*x2*x4 - 0
+
+== sa:sa_d06_01  (nrmse; Stage 1 3.88e-03; accept <= 7.76e-03)
+   fewest terms: chosen k=8 passes=False  [k=1:8.8e-01, k=2:7.8e-01, k=3:6.6e-01, k=4:5.8e-01, k=8:1.9e-01]
+   round: D=None rounded=False  final test 1.91e-01 passes=False
+      (normalized)   8 terms: +0.997*x1*x1 +0.329*x1*x3 +0.752*x2*x2 +0.563*x2*x3 +1*x3*x3 +0.799*x4*x4 +0.706*x5*x5 +0.914*x6*x6
+   old (graded): rounded=True D=graded test 6.14e-04
+      J1 = 2.5319 - 1.43803*x1*x1 - 0.32157*x1*x2 - 0.442506*x1*x3 + 0.0401543*x1*x4 + 0.0202447*x1*x5 - 0.0803732*x1*x6 - 1.1263*x2*x2 - 0.764282*x2*x3 - 0.16107*x2*x4 + 0.322
+
+== sa:sa_d08_00  (nrmse; Stage 1 2.73e-03; accept <= 5.46e-03)
+   fewest terms: chosen k=8 passes=False  [k=1:9.0e-01, k=2:8.4e-01, k=3:7.5e-01, k=4:6.9e-01, k=8:4.2e-01]
+   round: D=None rounded=False  final test 4.19e-01 passes=False
+      (normalized)   8 terms: +0.86*x1*x1 +0.605*x2*x2 +1*x3*x3 +0.694*x4*x4 +0.734*x5*x5 +0.831*x6*x6 +0.587*x7*x7 +0.667*x8*x8
+   old (graded): rounded=True D=graded test 7.85e-04
+      J1 = -2.79665 + 1.20212*x1*x1 - 0.0909262*x1*x2 + 0.145659*x1*x3 + 0.018192*x1*x4 - 0.0546594*x1*x5 + 0.145796*x1*x6 - 0.200399*x1*x7 - 0.145731*x1*x8 + 0.856273*x2*x2 - 
+
+== sa:sa_d08_01  (nrmse; Stage 1 3.11e-03; accept <= 6.21e-03)
+   fewest terms: chosen k=8 passes=False  [k=1:9.3e-01, k=2:8.4e-01, k=3:7.8e-01, k=4:7.3e-01, k=8:4.0e-01]
+   round: D=None rounded=False  final test 4.03e-01 passes=False
+      (normalized)   8 terms: +0.883*x1*x1 +0.792*x2*x2 +0.875*x3*x3 +0.903*x4*x4 +0.873*x5*x5 +0.97*x6*x6 +0.649*x7*x7 +1*x8*x8
+   old (graded): rounded=True D=graded test 9.35e-04
+      J1 = 2.87533 - 1.12104*x1*x1 + 0.301545*x1*x2 + 0.0564551*x1*x3 - 0.113139*x1*x4 + 0.226026*x1*x5 - 0.0375888*x1*x6 + 0.188446*x1*x7 - 0.150791*x1*x8 - 0.998761*x2*x2 - 0
+
+== sa:sa_d10_00  (nrmse; Stage 1 1.57e-03; accept <= 3.14e-03)
+   fewest terms: chosen k=10 passes=False  [k=1:9.6e-01, k=2:8.9e-01, k=3:8.4e-01, k=4:7.7e-01, k=10:3.1e-01]
+   round: D=None rounded=False  final test 3.08e-01 passes=False
+      (normalized)  10 terms: +0.89*x1*x1 +0.923*x2*x2 +0.951*x3*x3 +0.904*x4*x4 +0.827*x5*x5 +0.914*x6*x6 +0.821*x7*x7 +0.827*x8*x8 +0.905*x9*x9 +1*x10*x10
+   old (graded): rounded=True D=graded test 1.14e-03
+      J1 = -3.40088 + 1.01061*x1*x1 + 0.0795281*x1*x2 - 0.286323*x1*x3 - 0.0954493*x1*x4 + 0.0795081*x1*x5 - 0.365979*x1*x6 + 0.143132*x1*x7 - 0.0317586*x1*x8 + 0.0160047*x1*x9
+
+== sa:sa_d10_01  (nrmse; Stage 1 1.25e-03; accept <= 2.51e-03)
+   fewest terms: chosen k=8 passes=False  [k=1:9.3e-01, k=2:8.4e-01, k=3:7.5e-01, k=4:7.1e-01, k=8:4.6e-01]
+   round: D=None rounded=False  final test 4.57e-01 passes=False
+      (normalized)   8 terms: +1*x2*x2 +0.963*x3*x3 +0.862*x4*x4 +0.574*x5*x5 +0.694*x7*x7 +0.766*x8*x8 +0.602*x9*x9 +0.727*x10*x10
+   old (graded): rounded=True D=graded test 9.46e-04
+      J1 = -3.21568 + 0.745482*x1*x1 + 0.203291*x1*x2 - 0.0677757*x1*x3 + 0.169475*x1*x4 + 0.0169513*x1*x5 + 0.0339516*x1*x6 - 0.18631*x1*x7 - 0.254181*x1*x8 + 0.1018*x1*x9 + 0
+
+== sa:sa_d12_00  (nrmse; Stage 1 2.31e-03; accept <= 4.62e-03)
+   fewest terms: chosen k=8 passes=False  [k=1:9.6e-01, k=2:9.3e-01, k=3:9.0e-01, k=4:8.3e-01, k=8:6.2e-01]
+   round: D=None rounded=False  final test 6.23e-01 passes=False
+      (normalized)   8 terms: +0.751*x1*x1 +0.725*x2*x2 +0.964*x3*x3 +0.937*x5*x5 +0.911*x6*x6 +0.917*x8*x8 +0.996*x9*x9 +1*x11*x11
+   old (graded): rounded=True D=graded test 1.37e-03
+      J1 = 3.45587 - 0.827258*x1*x1 - 0.0667821*x1*x2 - 0.293696*x1*x3 + 0.0801287*x1*x4 + 0.146845*x1*x5 - 0.280227*x1*x6 - 0.133415*x1*x7 - 0.160063*x1*x8 - 0.0667227*x1*x9 +
+
+== sa:sa_d12_01  (nrmse; Stage 1 1.54e-03; accept <= 3.08e-03)
+   fewest terms: chosen k=11 passes=False  [k=1:9.4e-01, k=2:8.7e-01, k=3:8.2e-01, k=4:7.8e-01, k=11:4.2e-01]
+   round: D=None rounded=False  final test 4.16e-01 passes=False
+      (normalized)  11 terms: +0.827*x1*x1 +0.828*x2*x2 +1*x3*x3 +0.855*x4*x4 +0.877*x5*x5 +0.747*x7*x7 +0.91*x8*x8 +0.807*x9*x9 +0.975*x10*x10 +0.899*x11*x11 +0.797*x12*x12
+   old (graded): rounded=True D=graded test 9.35e-04
+      J1 = 3.5092 - 0.86125*x1*x1 + 0.0366008*x1*x2 + 0.146629*x1*x3 + 0.0977764*x1*x4 + 0.219952*x1*x5 - 0.207634*x1*x6 - 0.0976442*x1*x7 - 0.0244033*x1*x8 + 0.0366304*x1*x9 -
+
+== vm100  (rmse; Stage 1 1.34e-03; accept <= 2.67e-03)
+   fewest terms: chosen k=1 passes=True  [k=1:1.0e-04P]
+   round: D=1 rounded=True  final test 1.05e-03 passes=True
+        1 terms: 1*I11
+   old (gated): test 2.22e-04
+      J1 = -0.0399949*I11
+
+== vm25  (rmse; Stage 1 1.53e-03; accept <= 3.06e-03)
+   fewest terms: chosen k=1 passes=True  [k=1:2.1e-04P]
+   round: D=None rounded=False  final test 2.06e-04 passes=True
+      (normalized)   1 terms: +1*I11
+   old (gated): test 1.53e-04
+      J1 = -0.162562*I11
+

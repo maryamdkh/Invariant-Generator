@@ -2641,3 +2641,14 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   (5400 rows), Python overhead dominates. Cancelled; rerun on CPU
   (-c 8, 2 days). Docs now say not to use GPUs for these runs. Feynman and
   set a sweeps were on CPU and unaffected.
+- S2 result (2026-12-09, all 78 jobs ok; report fixed for exact rows given
+  as strings): Hill ladder 5/5 pass, I11 alone (same as gated); CB2001
+  passes with pure-degree rows found by the gate (9 degree-2, 17 degree-3
+  terms), not rounded, test 1.4e-2 vs graded 4.5e-3; Feynman 21/22 pass,
+  19 rounded, all 19 span the same space as snap, but 9/19 use more terms
+  (198 vs 142; no RREF after rounding); I_29_4 and I_9_18 miss narrowly
+  after the refit with snap's rows, I_15_10 not sparse (k=6); set a 3/14
+  (dense true rows, L1 removes needed terms; graded 14/14). Interpretation
+  in `experiments/ANALYSIS.md`. Open: exact change of basis after rounding
+  (fewest total terms, no refit needed) and a fallback for dense rows (keep
+  Stage 1 rows when no k passes). Author decides.

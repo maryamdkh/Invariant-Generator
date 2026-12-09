@@ -94,10 +94,10 @@ symbolic recovery. The 4 tasks without a summary ran out of memory during scorin
 Supervisor: Stage 1 numbers may be tied to the [64, 64] decoder; prefers a
 utol main rule with a stronger decoder + L2. Author: too many data-specific
 rules (Feynman-only gate in Stage 1; gated / snap / graded in Stage 2).
-Two experiments: S1 (FEY-S1-DEC, cluster, scripts ready, steps in
+Two experiments: S1 (FEY-S1-DEC, Vera, steps in
 `cluster/README.md`, analysis `experiments/probes/s1_bigdec_replay.py`) and
-S2 (S2-GR, Mac, gate -> fewest terms -> round as one Stage 2 method,
-`experiments/probes/stage2_gate_round_probe.py`). Decide after both.
+S2 (S2-GR, done: works on Hill, CB2001, Feynman 21/22; fails on set a 3/14,
+see `experiments/ANALYSIS.md`). S1 running on Vera. Decide after both.
 
 ## Next steps (agreed)
 
