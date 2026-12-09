@@ -2625,3 +2625,7 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   epochs) ran end to end on hill, CB2001, one Feynman, one set a case.
   Risks: L1 is only an approximation of "fewest nonzeros"; set a rows are
   truly dense (all products), which the gate may break. Status: running.
+- S1 moved to Vera (CPU only, author's choice 2026-12-09): sweep sbatch
+  takes THREADS (default 1, unchanged); yield sweep trains n up to old n + 1
+  (enough for the knee; Hill Stage 1 is 50000 epochs, slow on CPU). Steps
+  in `cluster/README.md` ("S1 on Vera").
