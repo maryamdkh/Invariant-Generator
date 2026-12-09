@@ -7,7 +7,8 @@
 #   sbatch -A naiss2026-4-599-gpu -p gpu --gpus=1 \
 #       --array=1-$(wc -l < cluster/tasks_l1.txt)%40 cluster/stage1_sweep_array.sbatch
 # Optional environment: CONFIG, LEVEL (L1), RUN (fey_l1_s1), TASKS,
-# DATA_DIR (default data/feynman_redundant/$LEVEL; set a: data/synthetic/sa).
+# DATA_DIR (default data/feynman_redundant/$LEVEL; set a: data/synthetic/sa),
+# THREADS (torch CPU threads, default 1; e.g. 4 on Vera with -c 4).
 #SBATCH -J stage1-sweep
 #SBATCH -N 1
 #SBATCH -n 1
@@ -25,7 +26,7 @@ DATA_DIR="${DATA_DIR:-data/feynman_redundant/${LEVEL}}"
 ARCH="$(uname -m)"
 export UV_PROJECT_ENVIRONMENT="$PWD/.venv-$ARCH"
 PYTHON="${PYTHON:-$UV_PROJECT_ENVIRONMENT/bin/python}"  # Vera: PYTHON=cluster/vera/python
-export OMP_NUM_THREADS=1
+export OMP_NUM_THREADS="${THREADS:-1}"
 
 read -r EQUATION SEED < <(sed -n "${SLURM_ARRAY_TASK_ID}p" "$TASKS")
 OUT="results/feynman_benchmark/${RUN}/seed${SEED}/${EQUATION}"

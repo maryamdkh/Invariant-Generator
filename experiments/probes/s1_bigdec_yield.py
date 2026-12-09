@@ -4,7 +4,7 @@ bigger decoder ([256, 256, 256], L2 1e-6; configs/s1_bigdec/).
 Same unified Stage 1 rule as experiments/probes/unified_rule_yield.py
 (RESEARCH_LOG 114: NRMSE, 2x reference with floor 1e-3, knee 1.25 with the
 last-n check, gate off), but the sweep does not stop at the chosen n: it
-trains n = 1 .. old n + 2 so the curve can also be replayed with a plain utol
+trains n = 1 .. old n + 1 (the knee needs n + 1) so the curve can also be replayed with a plain utol
 rule. Stage 1 only (no Stage 2, no PySR). Compare with the [64, 64] curves in
 experiments/outputs/unified_rule_yield/<name>.json.
 
@@ -46,7 +46,7 @@ def main() -> None:
         config = u.unified(load_config(CONFIGS[name]), name)
         config.adaptive.results_subdir = f"stage1_bigdec/{name}"
         config.adaptive.stop_on_first_success = False
-        config.adaptive.n_max = OLD_N[name] + 2
+        config.adaptive.n_max = OLD_N[name] + 1
         config.train.device = "cuda" if torch.cuda.is_available() else "cpu"
         if os.environ.get("S1_SMOKE"):  # local smoke test only
             config.train.epochs = 20
