@@ -107,5 +107,6 @@ exit
 ```
 
 Submit with `IG_SIF=$HOME/containers/invariant-generator-gpu.sif PYTHON=cluster/vera/python`
-and `--gpus-per-node=A40:1`; `cluster/vera/python` adds `--nv` when the job
+and `--gpus-per-node=A40:1 -c 16` (Vera requires exactly 16 cores per A40);
+`cluster/vera/python` adds `--nv` when the job
 has a GPU (CPU jobs are unchanged).

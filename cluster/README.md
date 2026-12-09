@@ -147,7 +147,7 @@ On Vera:
     PYTHON=cluster/vera/python sbatch -A C3SE2026-1-12 -p vera -c 8 -t 2-00:00:00 --array=1-6 cluster/s1_bigdec_yield.sbatch
     # or yield on a GPU (needs the GPU image, cluster/vera/README.md section 8)
     IG_SIF=$HOME/containers/invariant-generator-gpu.sif PYTHON=cluster/vera/python \
-      sbatch -A C3SE2026-1-12 -p vera --gpus-per-node=A40:1 -c 4 -t 12:00:00 --array=1-6 cluster/s1_bigdec_yield.sbatch
+      sbatch -A C3SE2026-1-12 -p vera --gpus-per-node=A40:1 -c 16 -t 12:00:00 --array=1-6 cluster/s1_bigdec_yield.sbatch
 
 The Feynman and set a configs set device = "cpu" (the [64, 64] runs they are
 compared with also ran on CPU), so those sweeps gain nothing from a GPU.

@@ -3,6 +3,8 @@
 # ([256, 256, 256], L2 1e-6), one surface per array task.
 # Submit from the repository root:
 #   Arrhenius: sbatch -A naiss2026-4-599-gpu -p gpu --gpus=1 --array=1-6 cluster/s1_bigdec_yield.sbatch
+#   Vera GPU:   IG_SIF=$HOME/containers/invariant-generator-gpu.sif PYTHON=cluster/vera/python sbatch \
+#               -A C3SE2026-1-12 -p vera --gpus-per-node=A40:1 -c 16 -t 12:00:00 --array=1-6 cluster/s1_bigdec_yield.sbatch
 #   Vera (CPU): PYTHON=cluster/vera/python sbatch -A C3SE2026-1-12 -p vera -c 8 -t 2-00:00:00 \
 #               --array=1-6 cluster/s1_bigdec_yield.sbatch
 # Output: experiments/outputs/s1_bigdec_yield/<name>.json (+ results/stage1_bigdec/,
