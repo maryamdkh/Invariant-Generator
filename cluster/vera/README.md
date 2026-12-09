@@ -87,6 +87,10 @@ rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/f
 
 ## 8. GPU image (optional, for GPU jobs)
 
+Warning: our Stage 1 trainings are too small for a GPU. S1 yield on an A40
+used ~5% of it and Vera's monitor warned the jobs would be killed
+(2026-12-09). Use the GPU only for work that keeps it busy.
+
 The default image has the CPU build of torch. For GPU jobs build a second
 image with the CUDA torch pinned in uv.lock (~3 GB larger, one file):
 

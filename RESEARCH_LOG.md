@@ -2636,3 +2636,8 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   (CPU jobs unchanged). Only the S1 yield part benefits: the Feynman and
   set a configs set device = "cpu", as in the [64, 64] runs they are
   compared with.
+- S1 yield on Vera A40 GPUs (job 10927581): GPU utilization ~5%, memory
+  ~1%; Vera's monitor warned of termination. Cause: small full-batch MLP
+  (5400 rows), Python overhead dominates. Cancelled; rerun on CPU
+  (-c 8, 2 days). Docs now say not to use GPUs for these runs. Feynman and
+  set a sweeps were on CPU and unaffected.
