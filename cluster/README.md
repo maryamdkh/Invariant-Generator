@@ -143,7 +143,14 @@ On Vera:
       sbatch -A C3SE2026-1-12 -p vera -c 4 -t 12:00:00 --array=1-70%40 cluster/stage1_sweep_array.sbatch
     PYTHON=cluster/vera/python THREADS=4 CONFIG=configs/s1_bigdec/sa_bigdec.toml RUN=sa_s1_bigdec TASKS=cluster/tasks_s1_sa.txt DATA_DIR=data/synthetic/sa \
       sbatch -A C3SE2026-1-12 -p vera -c 4 -t 12:00:00 --array=1-70%40 cluster/stage1_sweep_array.sbatch
+    # yield, CPU image (slow: Hill Stage 1 is 50000 epochs per network)
     PYTHON=cluster/vera/python sbatch -A C3SE2026-1-12 -p vera -c 8 -t 2-00:00:00 --array=1-6 cluster/s1_bigdec_yield.sbatch
+    # or yield on a GPU (needs the GPU image, cluster/vera/README.md section 8)
+    IG_SIF=$HOME/containers/invariant-generator-gpu.sif PYTHON=cluster/vera/python \
+      sbatch -A C3SE2026-1-12 -p vera --gpus-per-node=A40:1 -c 4 -t 12:00:00 --array=1-6 cluster/s1_bigdec_yield.sbatch
+
+The Feynman and set a configs set device = "cpu" (the [64, 64] runs they are
+compared with also ran on CPU), so those sweeps gain nothing from a GPU.
 
 Results back to the Mac:
 

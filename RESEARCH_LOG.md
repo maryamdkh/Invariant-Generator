@@ -2629,3 +2629,10 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   takes THREADS (default 1, unchanged); yield sweep trains n up to old n + 1
   (enough for the knee; Hill Stage 1 is 50000 epochs, slow on CPU). Steps
   in `cluster/README.md` ("S1 on Vera").
+- Correction (author, 2026-12-09): Vera has GPU nodes (A40, A100, T4, H100);
+  our notes said CPU only. The Vera image has CPU torch, so GPU use needs a
+  second image: `cluster/vera/invariant-generator-gpu.def` (CUDA torch as in
+  uv.lock); `cluster/vera/python` adds `--nv` only when the job has a GPU
+  (CPU jobs unchanged). Only the S1 yield part benefits: the Feynman and
+  set a configs set device = "cpu", as in the [64, 64] runs they are
+  compared with.

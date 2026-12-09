@@ -9,8 +9,10 @@ normal git checkout (~600 files) and is read from `src/` at run time, so
 `pyproject.toml` or `uv.lock` change.
 
 Compute: departmental project `C3SE2026-1-12` (CSE, ends 2027-01-01, already
-over its allocation, so jobs run at low priority). Partition `vera`, CPU
-only (no `--gpus`).
+over its allocation, so jobs run at low priority). Partition `vera`. Vera
+also has GPU nodes (A40, A100, T4, H100; request with e.g.
+`--gpus-per-node=A40:1`), but the default image has CPU torch: GPU jobs need
+the GPU image (section 8).
 
 File budget per run: 2 files per task (summary + artifacts tar, as on
 Arrhenius) + 1 log per task, e.g. FEY-L2-B = 119 tasks ~ 360 files.
@@ -82,3 +84,28 @@ squeue -u $USER --start
 ```bash
 rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/fey_l2_b/ results/feynman_benchmark/fey_l2_b/
 ```
+
+## 8. GPU image (optional, for GPU jobs)
+
+The default image has the CPU build of torch. For GPU jobs build a second
+image with the CUDA torch pinned in uv.lock (~3 GB larger, one file):
+
+```bash
+cd ~/Invariant-Generator
+export APPTAINER_CACHEDIR=/tmp/$USER-apptainer-cache APPTAINER_TMPDIR=/tmp/$USER-apptainer-tmp
+mkdir -p $APPTAINER_CACHEDIR $APPTAINER_TMPDIR
+apptainer build ~/containers/invariant-generator-gpu.sif cluster/vera/invariant-generator-gpu.def
+```
+
+Check on a GPU node:
+
+```bash
+srun -A C3SE2026-1-12 -p vera --gpus-per-node=A40:1 -t 00:15:00 --pty bash
+cd ~/Invariant-Generator
+IG_SIF=~/containers/invariant-generator-gpu.sif cluster/vera/python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+exit
+```
+
+Submit with `IG_SIF=$HOME/containers/invariant-generator-gpu.sif PYTHON=cluster/vera/python`
+and `--gpus-per-node=A40:1`; `cluster/vera/python` adds `--nv` when the job
+has a GPU (CPU jobs are unchanged).

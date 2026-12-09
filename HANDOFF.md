@@ -54,7 +54,7 @@ Results are copied to the Mac with rsync (run on the Mac).
 ## Vera (C3SE), second cluster (RESEARCH_LOG 99)
 
 Project `C3SE2026-1-12` (departmental, over allocation, ends 2027-01-01),
-partition `vera`, CPU only. Home quota 60,000 files, so the runtime is one
+partition `vera` (CPU and GPU nodes; the default image has CPU torch, GPU image: `cluster/vera/invariant-generator-gpu.def`). Home quota 60,000 files, so the runtime is one
 Apptainer image (`cluster/vera/invariant-generator.def`) run through
 `cluster/vera/python`; submit the usual array scripts with
 `PYTHON=cluster/vera/python`. Steps: `cluster/vera/README.md`. Working:

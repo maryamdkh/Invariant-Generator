@@ -29,4 +29,10 @@ unset LD_PRELOAD
 # --writable-tmpfs: juliapkg writes a lock file (julia_env/lock.pid) on every
 # PySR import; the image is read-only, so give each run a throwaway in-memory
 # layer. Nothing persists; parallel array tasks each get their own.
-exec apptainer exec --writable-tmpfs --bind "$SCRATCH" --pwd "$PWD" "$SIF" /opt/venv/bin/python "$@"
+# GPU jobs (CUDA_VISIBLE_DEVICES set by Slurm): --nv exposes the GPU driver.
+# CPU jobs are unchanged. Use the GPU image (IG_SIF=...-gpu.sif) for CUDA torch.
+NV=()
+if [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
+    NV=(--nv)
+fi
+exec apptainer exec ${NV[@]+"${NV[@]}"} --writable-tmpfs --bind "$SCRATCH" --pwd "$PWD" "$SIF" /opt/venv/bin/python "$@"

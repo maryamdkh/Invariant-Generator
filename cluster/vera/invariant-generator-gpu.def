@@ -1,0 +1,66 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+# GPU variant of invariant-generator.def: identical except torch is the CUDA
+# build pinned in uv.lock (image ~3 GB larger). Run GPU jobs with
+# IG_SIF=$HOME/containers/invariant-generator-gpu.sif; cluster/vera/python adds
+# --nv when the job has a GPU.
+#   apptainer build ~/containers/invariant-generator-gpu.sif cluster/vera/invariant-generator-gpu.def
+#
+# Whole runtime (Python venv + Julia + precompiled PySR) in ONE file, so it
+# costs 1 file of the Vera home quota (60,000 files) instead of ~60,000.
+# Build from the repository root on Vera (see cluster/vera/README.md):
+#   apptainer build ~/containers/invariant-generator.sif cluster/vera/invariant-generator.def
+# The repository code is NOT inside the image: cluster/vera/python puts the
+# checkout's src/ on PYTHONPATH, so `git pull` updates code without a rebuild.
+# Rebuild only when pyproject.toml / uv.lock change.
+
+%files
+    pyproject.toml /opt/ig/pyproject.toml
+    uv.lock /opt/ig/uv.lock
+
+%post
+    set -eu
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends ca-certificates curl git
+    rm -rf /var/lib/apt/lists/*
+
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh
+    export UV_PYTHON_INSTALL_DIR=/opt/python
+    # Build scratch inside the image, NOT /tmp: Apptainer binds the host /tmp
+    # during builds, and on a shared login node /tmp/uv-cache may belong to
+    # another user (Permission denied).
+    mkdir -p /opt/build/tmp
+    export UV_CACHE_DIR=/opt/build/uv-cache
+    export TMPDIR=/opt/build/tmp
+    uv venv --python 3.12 /opt/venv
+
+    # Same pinned versions as uv.lock (extras symbolic + benchmarks),
+    # including the CUDA build of torch and its nvidia-* libraries (GPU image).
+    cd /opt/ig
+    uv export --frozen --no-hashes --no-dev --no-emit-project \
+        --extra symbolic --extra benchmarks -o /opt/build/req-all.txt
+    uv pip install --python /opt/venv/bin/python -r /opt/build/req-all.txt
+
+    # Julia + SymbolicRegression.jl, precompiled into a depot inside the image.
+    # Multi-target code so the same cache loads on Vera's Skylake, Icelake and
+    # Zen nodes without recompiling (cluster/vera/python sets the same target).
+    # Julia pinned to the Mac version (1.11.9). Unpinned, juliapkg installs the
+    # newest release (1.13.4 on 2026-12-02), where installing
+    # SymbolicRegression ~1.11 failed.
+    curl -fsSL https://julialang-s3.julialang.org/bin/linux/x64/1.11/julia-1.11.9-linux-x86_64.tar.gz | tar -xz -C /opt
+    export PYTHON_JULIAPKG_EXE=/opt/julia-1.11.9/bin/julia
+    export JULIA_DEPOT_PATH=/opt/julia_depot
+    export JULIA_CPU_TARGET="generic;skylake-avx512,clone_all;icelake-server,clone_all;znver3,clone_all"
+    /opt/venv/bin/python -c "import numpy as np; from pysr import PySRRegressor; X = np.random.default_rng(0).uniform(1, 2, size=(50, 2)); PySRRegressor(niterations=2, progress=False).fit(X, X[:, 0] * X[:, 1]); print('PySR ready')"
+
+    rm -rf /opt/build
+    chmod -R a+rX /opt
+
+%environment
+    # Same Julia at run time as at build time, or juliapkg tries to re-resolve.
+    export PYTHON_JULIAPKG_EXE=/opt/julia-1.11.9/bin/julia
+
+%labels
+    Description Invariant-Generator runtime (Python + PySR/Julia, CUDA torch) for C3SE Vera
