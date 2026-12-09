@@ -6,7 +6,8 @@
 #       --seeds 42 --output cluster/tasks_l1.txt
 #   sbatch -A naiss2026-4-599-gpu -p gpu --gpus=1 \
 #       --array=1-$(wc -l < cluster/tasks_l1.txt)%40 cluster/stage1_sweep_array.sbatch
-# Optional environment: CONFIG, LEVEL (L1), RUN (fey_l1_s1), TASKS.
+# Optional environment: CONFIG, LEVEL (L1), RUN (fey_l1_s1), TASKS,
+# DATA_DIR (default data/feynman_redundant/$LEVEL; set a: data/synthetic/sa).
 #SBATCH -J stage1-sweep
 #SBATCH -N 1
 #SBATCH -n 1
@@ -20,6 +21,7 @@ CONFIG="${CONFIG:-configs/feynman_redundant_linear.toml}"
 LEVEL="${LEVEL:-L1}"
 RUN="${RUN:-fey_l1_s1}"
 TASKS="${TASKS:-cluster/tasks_l1.txt}"
+DATA_DIR="${DATA_DIR:-data/feynman_redundant/${LEVEL}}"
 ARCH="$(uname -m)"
 export UV_PROJECT_ENVIRONMENT="$PWD/.venv-$ARCH"
 PYTHON="${PYTHON:-$UV_PROJECT_ENVIRONMENT/bin/python}"  # Vera: PYTHON=cluster/vera/python
@@ -32,8 +34,8 @@ echo "task ${SLURM_ARRAY_TASK_ID}: ${EQUATION} seed ${SEED} -> ${OUT} ($(hostnam
 
 "$PYTHON" experiments/probes/stage1_sweep.py \
     --config "$CONFIG" \
-    --manifest "data/feynman_redundant/${LEVEL}/manifest.json" \
-    --data-dir "data/feynman_redundant/${LEVEL}" \
+    --manifest "${DATA_DIR}/manifest.json" \
+    --data-dir "${DATA_DIR}" \
     --results-dir "$OUT" \
     --equations "$EQUATION" \
     --seed "$SEED"

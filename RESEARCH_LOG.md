@@ -2567,3 +2567,61 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   than Stage 1.
 - Reading: one rule covers 4 of 5 Hill-ladder datasets with the same row
   as gated. rh2 and CB2001 are where it is weaker. Decision: pending (author).
+
+## 120. Answering the supervisor: S1 (is Stage 1 tied to the [64, 64] decoder?) and S2 (one Stage 2 method?) (2026-12-09)
+
+- Context: supervisor's comments on the method email (2026-12-09): (1) the
+  rule numbers (2x, 1.25) were set with one network size, [64, 64], so the
+  method may not be general; (2) use a more capable decoder with L2 so it
+  can reach a user tolerance (utol), and make utol the main rule, the
+  relative rule an optional "auto-tolerance"; (3) contrast with the
+  GNN of Cranmer et al. 2020. Author's own concern: Stage 1 has a
+  Feynman-only gate (0.04) and Stage 2 has three methods (gated, snap,
+  graded), each weak on another family. Two experiments, decided with the
+  author; nothing in shared code changes, defaults untouched.
+- Found while preparing: the Hill ladder already uses decoder L2
+  (`lambda_param = 1e-6`); Feynman, set a and CB2001 use 0. All use
+  [64, 64].
+- S1 (cluster, author submits; ID FEY-S1-DEC): Stage 1 sweeps with only the
+  decoder changed to [256, 256, 256] + L2 1e-6 (`configs/s1_bigdec/`,
+  copies of the original configs, diff = those two lines):
+  Feynman L1 119 eqs (`fey_l1_s1_bigdec`, compare with `fey_l1_s1`), set a
+  70 problems with both decoders (`sa_s1`, `sa_s1_bigdec`; the old set a
+  runs stopped at the chosen n, so no full curves), yield 6 surfaces
+  Stage 1 only (`experiments/probes/s1_bigdec_yield.py`, compare with
+  `experiments/outputs/unified_rule_yield/`). Analysis
+  `experiments/probes/s1_bigdec_replay.py`: frozen rule correct n (also
+  factor 1.5 / 3 and knee 1.1 / 1.5), plain utol correct n, reference
+  error, ratio gap. Sanity run with the 64x64 curves in both columns:
+  Feynman L1 frozen rule (gate 0.04, target = lower reference) 98/119
+  correct n (dev 15/21); factor 1.5 / 3: 95 / 98; knee 1.1 / 1.5: 91 / 99;
+  utol 0.01 / 0.02: 63 / 84; ratio val(n)/reference median 0.63 with
+  enough variables vs 10.1 when one is missing.
+  Decision rule: same n with the bigger decoder -> the rule does not
+  depend on the network (answer to the supervisor with data); utol works
+  with the bigger decoder -> utol becomes the main rule (it also replaces
+  the Feynman-only gate); neither -> the supervisor is right and Stage 1
+  needs a new idea.
+- S2 (Mac, ID S2-GR, `experiments/probes/stage2_gate_round_probe.py`,
+  runner `stage2_gate_round_run.sh`): one Stage 2 method for all data,
+  Hill's gate settings everywhere: gate training (L1 0.1, gate 0.03,
+  10000 epochs, lr 5e-5) -> fewest terms per row (smallest k passing; no
+  cap at 4, search 1..4 then bisection) -> round each row to 1/D
+  (D in 1, 2, 3, 4, 6; no RREF) with the encoder frozen and the decoder
+  refit; keep real coefficients if no D passes. Acceptance everywhere:
+  <= max(2 x Stage 1 error, 1e-3) (Stage 1 error = max(train, val) of the
+  Stage 1 checkpoint; replaces Hill's absolute 0.01 and snap's "2x the
+  unrounded refit", which let rounding pass on CB2001). Why it could
+  work: Stage 1 fixes only the row space; sparsest rows in it are
+  RREF-like on Feynman, and on CB2001 the pure-degree rows (9 and 20
+  terms) are sparser than any mix (29), so graded's answer is the
+  sparsest one. Cases: Hill ladder 5, CB2001, 22 Feynman L1 equations
+  (every 5th of the 106 that the frozen rule reduces in `fey_l1_s1`),
+  14 set a problems (2 per size); current method rerun on the Feynman and
+  set a cases for comparison ("old": snap / graded). Outputs
+  `results/stage2_gate_round_probe/`, logs
+  `experiments/outputs/stage2_gate_round_logs/`, table
+  `experiments/outputs/stage2_gate_round_probe.txt`. Smoke test (50
+  epochs) ran end to end on hill, CB2001, one Feynman, one set a case.
+  Risks: L1 is only an approximation of "fewest nonzeros"; set a rows are
+  truly dense (all products), which the gate may break. Status: running.

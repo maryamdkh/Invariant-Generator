@@ -89,6 +89,16 @@ on Vera: rerun the task.
 SA-A done: 36/70 under 3.2e-4 (provisional), n never wrong, 11 false rejections, no
 symbolic recovery. The 4 tasks without a summary ran out of memory during scoring. SA-B done (entry 79): ours better on 52/52, median 605x, with the maxsize caveat. SA-D done (entry 80): sparse linear 21/70, exact on sqrt(q1), 0/49 on non-polynomial forms. SA-E done (entry 81): PySR on the fixed term list 8/70, ours better on 52/52, median 453x. SA-C done (entry 82): distillation 0/70, ours better on 49/49, median 603x. Next: maxsize check, SA-F.
 
+## Current open question (2026-12-09, RESEARCH_LOG 119-120)
+
+Supervisor: Stage 1 numbers may be tied to the [64, 64] decoder; prefers a
+utol main rule with a stronger decoder + L2. Author: too many data-specific
+rules (Feynman-only gate in Stage 1; gated / snap / graded in Stage 2).
+Two experiments: S1 (FEY-S1-DEC, cluster, scripts ready, steps in
+`cluster/README.md`, analysis `experiments/probes/s1_bigdec_replay.py`) and
+S2 (S2-GR, Mac, gate -> fewest terms -> round as one Stage 2 method,
+`experiments/probes/stage2_gate_round_probe.py`). Decide after both.
+
 ## Next steps (agreed)
 
 1. Done: LLM-SRBench 5 seeds (entry 32).

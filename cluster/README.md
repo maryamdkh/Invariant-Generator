@@ -99,3 +99,29 @@ PySR runs), roughly 2-3x the noiseless cost. Exact recovery (relative L2
 < 1e-6) is out of reach with noisy constants; score afterwards from each
 arm's `expanded_equation` (fresh-point R^2, symbolic check with constants
 rounded to fewer digits).
+
+## S1: Stage 1 with a bigger decoder (FEY-S1-DEC, RESEARCH_LOG 120)
+
+Stage 1 sweeps only (no PySR); the decoder is [256, 256, 256] + L2 1e-6
+(`configs/s1_bigdec/`). From the Mac, copy the gitignored data first (no-op if
+already there):
+
+    rsync -av data/synthetic/sa/ arrhenius:/nobackup/proj/disk/naiss2026-4-599/personal/maryam/projects/symbolic_regression/Invariant-Generator/data/synthetic/sa/
+    rsync -av data/yield_benchmarks/ arrhenius:/nobackup/proj/disk/naiss2026-4-599/personal/maryam/projects/symbolic_regression/Invariant-Generator/data/yield_benchmarks/
+
+On the cluster (repository root, after `git pull`):
+
+    CONFIG=configs/s1_bigdec/feynman_l1_bigdec.toml RUN=fey_l1_s1_bigdec TASKS=cluster/tasks_s1_l1.txt \
+      sbatch -A naiss2026-4-599-gpu -p gpu --gpus=1 -t 06:00:00 --array=1-119%40 cluster/stage1_sweep_array.sbatch
+    CONFIG=configs/unified_rule_sa.toml RUN=sa_s1 TASKS=cluster/tasks_s1_sa.txt DATA_DIR=data/synthetic/sa \
+      sbatch -A naiss2026-4-599-gpu -p gpu --gpus=1 -t 04:00:00 --array=1-70%40 cluster/stage1_sweep_array.sbatch
+    CONFIG=configs/s1_bigdec/sa_bigdec.toml RUN=sa_s1_bigdec TASKS=cluster/tasks_s1_sa.txt DATA_DIR=data/synthetic/sa \
+      sbatch -A naiss2026-4-599-gpu -p gpu --gpus=1 -t 06:00:00 --array=1-70%40 cluster/stage1_sweep_array.sbatch
+    sbatch -A naiss2026-4-599-gpu -p gpu --gpus=1 --array=1-6 cluster/s1_bigdec_yield.sbatch
+
+Back on the Mac when all are done:
+
+    R=arrhenius:/nobackup/proj/disk/naiss2026-4-599/personal/maryam/projects/symbolic_regression/Invariant-Generator
+    rsync -av $R/results/feynman_benchmark/fey_l1_s1_bigdec $R/results/feynman_benchmark/sa_s1 $R/results/feynman_benchmark/sa_s1_bigdec results/feynman_benchmark/
+    rsync -av $R/experiments/outputs/s1_bigdec_yield experiments/outputs/
+    uv run python experiments/probes/s1_bigdec_replay.py > experiments/outputs/s1_bigdec_replay.txt
