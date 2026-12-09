@@ -2513,3 +2513,42 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   6.6% that pass at r = 2.
 - Caveat: one seed; "enough" by gradient rank does not mean the network
   found the right combinations.
+
+## 119. One Stage 2 method? Snap replayed on the yield datasets (2026-12-09)
+
+- Goal: the author wants one Stage 2 method for all data (supervisor: too
+  many rules). Today: gated (Hill ladder: vm25, vm100, hill, rh2, rh3),
+  graded (CB2001, Yld2004, set a), snap (Feynman). Test whether snap can
+  replace gated and graded.
+- Done: `experiments/probes/stage2_snap_yield_probe.py` reruns Stage 2 from
+  the saved Stage 1 checkpoints with the saved Stage 2 configs, changing
+  only method = snap, rref basis, acceptance relative_to_dense (2x the
+  frozen refit of the unrounded rows, floor 1e-3). Variant `drop_const`
+  zeros inputs with normalizer std < 1e-6 before rounding (Hill I8-I10 are
+  constant on the data; in raw units they swamp the row). No shared code
+  changed. Outputs `results/stage2_snap_probe/`, table
+  `experiments/outputs/stage2_snap_yield_probe.txt`, logs
+  `experiments/outputs/stage2_snap_logs/` (files with a space in the name
+  are from a failed first launch, empty).
+- Hill ladder (old gated row J1 = c*I11 on all five; test RMSE):
+  hill: snap D=1 -> J1 = I11, 2.0e-4 (gated 5.5e-4). rh3: D=1 -> I11,
+  6.0e-4 (gated 1.7e-4). vm25: D=1 gives I11 at 4.7e-3 but fails the 2x
+  test (threshold 3.6e-3); accepted D=6 row I11 + (I4 - I5 - I6 + I7)/6,
+  4.2e-4. vm100: D=1 gives I11 at 2.5e-2, fails (dense frozen refit itself
+  8.8e-3 vs 1.1e-3 for Stage 1: the frozen refit does not converge in
+  10k epochs at lr 5e-5); accepted dense D=6 row. rh2: no denominator
+  passes; RREF pivots on I5 (largest raw entry), not I11, so rounding
+  makes long rows (D=1 divides by a 1e-5 entry). Raw variant on hill:
+  constants dominate, J1 = I8 + I9 - I10, test 0.33 (useless).
+- CB2001: snap D=4 passes but test NRMSE 3.3e-2 vs graded 4.5e-3 (7x
+  worse); dense frozen refit 2.9e-2: without graded's unit-spread row
+  scaling the refit MLP does badly. Yld2004: snap 7.1e-2 vs graded 1.3e-2;
+  irrelevant for the paper (gate -> no compression).
+- Reading: snap as implemented does not replace gated or graded. It
+  reproduces Hill's I11 on 2 of 5 ladder datasets (4 of 5 give I11 at D=1,
+  but two fail acceptance). Failure causes are fixable details, not the
+  idea: (1) pivot on raw magnitude (rh2), (2) constant inputs (needs
+  drop_const), (3) no row scaling before refit (CB2001), (4) refit too
+  short / acceptance relative to a poorly converged dense refit (vm25,
+  vm100). One seed; not a result.
+- Decision: pending (author).

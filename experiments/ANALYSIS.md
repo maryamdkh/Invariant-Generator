@@ -1012,3 +1012,19 @@ quadratic.
 - Contribution supported: r is not a tuned hyperparameter; it is any
   value inside a wide gap between two error populations, and 2 is in the
   middle of that gap.
+
+## One Stage 2 method: snap on the yield data (RESEARCH_LOG 119)
+
+- **Meaning.** Rounding the Stage 1 rows (snap) recovers the Hill invariant I11 directly on
+  hill and rh3, matching gated. On vm25 and vm100 the D=1 row is I11 too, but the refit
+  misses the 2x acceptance; on rh2 the basis choice (pivot on the largest raw coefficient)
+  breaks rounding; on CB2001 snap is 7x worse than graded.
+- **Why.** Gated retrains encoder and invariant tensor together while pushing small
+  coefficients to zero, so the remaining terms can absorb what the dropped ones did.
+  Snap freezes the rounded row and only refits, so it depends on a good basis, good
+  scaling and a converged refit.
+- **Honest notes.** Snap as coded is not yet one method for all data. The failures have
+  specific causes (constant inputs, pivot rule, row scaling, refit length); fixing them
+  would be new opt-in code and Hill reruns. One seed.
+- **Contribution supported.** None yet; this decides whether the paper can describe a
+  single Stage 2 procedure.

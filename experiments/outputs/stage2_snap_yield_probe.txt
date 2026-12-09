@@ -1,0 +1,84 @@
+Stage 2 snap replay on yield datasets (log 119)
+
+== vm25  (old method gated, metric rmse)
+   old: test 1.53e-04  rows:
+      J1 = -0.162562*I11
+   raw: not run
+   drop_const: snapped=True D=6 test 4.19e-04 dense-refit test 1.47e-03 threshold 3.56e-03
+      D=1: test 4.65e-03 passes=False residual 0.183
+      D=3: test 2.26e-02 passes=False residual 0.129
+      D=4: test 1.79e-02 passes=False residual 0.064
+      D=6: test 4.19e-04 passes=True residual 0.041
+      J1 = 0.166667*I4 - 0.166667*I5 - 0.166667*I6 + 0.166667*I7 + I11
+
+== vm100  (old method gated, metric rmse)
+   old: test 2.22e-04  rows:
+      J1 = -0.0399949*I11
+   raw: not run
+   drop_const: snapped=True D=6 test 1.11e-02 dense-refit test 8.82e-03 threshold 1.81e-02
+      D=1: test 2.53e-02 passes=False residual 0.172
+      D=3: test 1.92e-02 passes=False residual 0.125
+      D=4: test 8.30e-02 passes=False residual 0.091
+      D=6: test 1.11e-02 passes=True residual 0.039
+      J1 = -0.166667*I2 + I4 - 1.16667*I5 - 0.833333*I6 + I7 + 6.83333*I11
+
+== hill  (old method gated, metric rmse)
+   old: test 5.50e-04  rows:
+      J1 = -1.58264*I11
+   raw: snapped=True D=1 test 3.30e-01 dense-refit test 3.30e-01 threshold 6.68e-01
+      D=1: test 3.30e-01 passes=True residual 0.123
+      J1 = I8 + I9 - I10
+   drop_const: snapped=True D=1 test 2.02e-04 dense-refit test 8.70e-04 threshold 1.88e-03
+      D=1: test 2.02e-04 passes=True residual 0.176
+      J1 = I11
+
+== rh2  (old method gated, metric rmse)
+   old: test 2.16e-04  rows:
+      J1 = -1.19932*I11
+   raw: not run
+   drop_const: snapped=False D=None test 1.44e-03 dense-refit test 1.31e-03 threshold 2.63e-03
+      D=1: test 1.15e+00 passes=False residual 0.314
+      D=2: test 6.15e-03 passes=False residual 0.136
+      D=3: test 2.70e-03 passes=False residual 0.094
+      D=4: test 5.42e-03 passes=False residual 0.078
+      D=6: test 5.44e-03 passes=False residual 0.047
+      J1 = -8.62799e-06*I1 + 0.242997*I2 - 0.000947003*I3 - 0.667063*I4 + 2.03297*I5 + 0.405206*I6 - 0.747053*I7 + 3.90219e+07*I8 + 4.4504e+07*I9 - 4.74737e+07*I10 - 
+
+== rh3  (old method gated, metric rmse)
+   old: test 1.68e-04  rows:
+      J1 = -1.57933*I11
+   raw: not run
+   drop_const: snapped=True D=1 test 6.03e-04 dense-refit test 9.52e-04 threshold 2.19e-03
+      D=1: test 6.03e-04 passes=True residual 0.186
+      J1 = I11
+
+== cb2001  (old method graded, metric nrmse)
+   old: test 4.47e-03  rows:
+      J1 = 1.41853*sxx*sxx - 1.17801*sxx*syy - 1.65733*sxx*szz + 1.64451*syy*syy - 2.1089*syy*szz + 1.88372*szz*szz + 6.03865*syz*syz + 6.03697*sxz*sxz + 5.79759*sxy*
+      J2 = -0.808651*sxx*sxx*sxx + 2.31264*sxx*sxx*syy + 0.106718*sxx*sxx*szz - 0.433981*sxx*syy*syy - 3.7538*sxx*syy*szz + 1.78152*sxx*szz*szz + 0.843698*syy*syy*syy
+   raw: snapped=True D=4 test 3.31e-02 dense-refit test 2.92e-02 threshold 5.83e-02
+      D=1: test 4.75e-01 passes=False residual 0.349
+      D=2: test 9.08e-02 passes=False residual 0.211
+      D=3: test 8.45e-02 passes=False residual 0.139
+      D=4: test 3.31e-02 passes=True residual 0.091
+      J1 = 0.5*sxx*sxx*sxx - 1.25*sxx*sxx*syy + 0.25*sxx*syy*syy + 2*sxx*syy*szz - sxx*szz*szz - 0.5*syy*syy*syy + syy*syy*szz - 2*syy*szz*szz + szz*szz*szz - 5*syz*s
+      J2 = sxx*sxx - 0.75*sxx*syy - 1.25*sxx*szz + 1.25*syy*syy - 1.5*syy*szz + 1.25*szz*szz + 4.25*syz*syz + 4.25*sxz*sxz + 4*sxy*sxy
+   drop_const: not run
+
+== yld2004  (old method graded, metric nrmse)
+   old: test 1.33e-02  rows:
+      J1 = 3.32276*sxx*sxx - 7.84934*sxx*syy + 1.28688*sxx*szz + 1.3081*syy*syy + 4.88001*syy*szz - 3.14281*szz*szz + 0.284968*syz*syz + 2.56217*sxz*sxz + 9.34162*sxy
+      J2 = -2.05659*sxx*sxx + 0.668232*sxx*syy + 3.46522*sxx*szz - 4.00452*syy*syy + 7.249*syy*szz - 5.35605*szz*szz - 13.1214*syz*syz - 14.2813*sxz*sxz - 14.6172*sxy
+      J3 = 3.62994*sxx*sxx - 5.43182*sxx*syy - 1.79098*sxx*szz + 3.53504*syy*syy - 1.73784*syy*szz + 1.75269*szz*szz + 9.17718*syz*syz + 11.5619*sxz*sxz + 16.8163*sxy
+      J4 = -0.437181*sxx*sxx - 0.94784*sxx*syy + 1.77675*sxx*szz - 1.50267*syy*syy + 3.98921*syy*szz - 2.81509*szz*szz - 5.76498*syz*syz - 5.71825*sxz*sxz - 4.37503*s
+   raw: snapped=True D=4 test 7.11e-02 dense-refit test 4.00e-02 threshold 8.00e-02
+      D=1: test 1.17e-01 passes=False residual 0.413
+      D=2: test 8.94e-02 passes=False residual 0.222
+      D=3: test 1.89e-01 passes=False residual 0.146
+      D=4: test 7.11e-02 passes=True residual 0.112
+      J1 = -0.5*sxx*sxx*syy + 0.25*sxx*sxx*szz + sxx*syy*syy - 1.25*sxx*syy*szz + 0.25*sxx*szz*szz - 0.75*syy*syy*syy + syy*syy*szz - 0.25*syy*szz*szz - syz*syz*syy +
+      J2 = -0.25*sxx*sxx*sxx + 0.5*sxx*sxx*syy + 0.5*sxx*sxx*szz - 0.5*sxx*syy*syy - 0.5*sxx*szz*szz + 0.25*syy*syy*syy - 0.5*syy*syy*szz + 0.5*syy*szz*szz - 2.25*syz
+      J3 = 6*sxx*sxx - 10.5*sxx*syy - 1.5*sxx*szz + 5*syy*syy + 0.75*szz*szz + 11.75*syz*syz + 15.75*sxz*sxz + 25.25*sxy*sxy + 0.75*sxx*sxx*sxx - 2.5*sxx*sxx*syy + 0.
+      J4 = -7.25*sxx*sxx + 27.25*sxx*syy - 13.25*sxx*szz + 5*syy*syy - 36*syy*szz + 24.75*szz*szz + 31.25*syz*syz + 25.5*sxz*sxz + 0.25*sxx*sxx*sxx - 0.5*sxx*sxx*syy 
+   drop_const: not run
+
