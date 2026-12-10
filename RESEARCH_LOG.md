@@ -2688,3 +2688,13 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   is 3x less accurate. Not a rule problem. Keep [64, 64] for yield; bigger
   decoder only as a robustness check. Output
   `experiments/outputs/hill_structure_quality.txt`.
+- Positivity check (author's request): all Hill-ladder configs, including
+  `configs/s1_bigdec/`, use `[constraints.A_psd] mode = "hard"` and the same for
+  a (A = L L^T in Mandel form, a likewise), so both are positive semidefinite by
+  construction. Checked on all 70 Stage 1 checkpoints (both decoders): smallest
+  eigenvalue >= 0 in every one. The true M of hill and rh3 (and von Mises) has
+  exactly one zero eigenvalue (the hydrostatic direction: pressure does not
+  matter), so the right constraint is PSD (>= 0), not strictly positive.
+  Signature: restarts that found A have min/max eigenvalue ~1e-7 (the zero
+  direction is found); the wrong-A restarts (e_A ~0.19) have ~0.7-0.8, i.e.
+  an A that still responds to pressure.

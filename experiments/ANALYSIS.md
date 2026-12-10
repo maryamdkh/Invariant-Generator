@@ -1127,3 +1127,8 @@ and the true sigma^T M sigma (best scale factor) on 20000 random stresses; 0 = t
 - **Contribution supported.** Explains the S1 yield result: the bigger decoder hurts Hill
   through the structure tensor, not through the n rule. It supports keeping [64, 64] for
   the yield data.
+- **Positivity.** A and a are positive semidefinite by construction in every Hill run
+  (hard constraint), confirmed on all checkpoints. The true Hill tensor has one zero
+  eigenvalue (pressure does not change yielding), and the restarts that found A have it
+  (min/max eigenvalue ~1e-7). The wrong-A restarts do not (~0.7-0.8): they settle on an
+  A that still responds to pressure.
