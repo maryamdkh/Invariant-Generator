@@ -2804,3 +2804,27 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   (1) n > 1: equal rows start identical (decoder breaks the symmetry, but
   untested); (2) Feynman / set a effect; (3) interplay with restart 0's
   reference initialization. Author decides.
+
+## 125. BIGDEC-EQ: opt-in equal encoder start, Stage 1 rerun with the bigger decoder (2026-12-10)
+
+- Goal: check the fix of entry 124 inside the real Stage 1 (all n, 3
+  restarts, restart 0 from the reference network) on every data set.
+- Code (opt-in, shared): `model.py` `SparseInvariantEncoder.reset_parameters`
+  accepts `init = "equal"` (all weights 1/sqrt(d)) and `"equal_first"` (row 0
+  only, other rows Xavier). Xavier is drawn first in both, so later
+  parameters get the same random numbers as with `"random"` (same as the
+  probe of entry 124). Defaults unchanged; `hill_old_vs_new.py HEAD` prints
+  IDENTICAL.
+- Restart 0 keeps the reference initialization (it overrides the start);
+  restarts 1-2 use the equal start (checked in the smoke run configs).
+- Configs: `configs/s1_bigdec/feynman_l1_bigdec_equal.toml`,
+  `configs/s1_bigdec/sa_bigdec_equal.toml` (only init changed);
+  yield via `S1_ENC_INIT=equal experiments/probes/s1_bigdec_yield.py`
+  (outputs `experiments/outputs/s1_bigdec_yield_equal/`). Steps in
+  `cluster/README.md` (BIGDEC-EQ).
+- Open risk: with `"equal"` all rows start identical for n > 1 (decoder
+  weights differ per input, so gradients differ, but untested). cb2001
+  (needs n = 2) and Feynman n >= 2 test it; fallback `"equal_first"`.
+- Success: hill and rh3 pick n = 1 with the bigger decoder and A found in
+  the selected restart; other yield surfaces keep n; Feynman correct n
+  not below the bigger-decoder random-start result (105/119, set a 68/70).

@@ -173,3 +173,23 @@ Back to the Mac:
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/experiments/outputs/bigdec_l2 experiments/outputs/
     uv run python experiments/probes/bigdec_l2_probe.py --report
 
+
+## BIGDEC-EQ: bigger decoder + equal encoder start (RESEARCH_LOG 125, Vera CPU)
+
+Same as S1 on Vera (above), but with `encoder.init = "equal"`. Data is already
+on Vera from S1. Outputs go to new folders; the S1 results are not touched.
+
+On Vera:
+
+    cd ~/Invariant-Generator && git pull && mkdir -p cluster/logs
+    PYTHON=cluster/vera/python THREADS=4 CONFIG=configs/s1_bigdec/feynman_l1_bigdec_equal.toml RUN=fey_l1_s1_bigdec_equal TASKS=cluster/tasks_s1_l1.txt \
+      sbatch -A C3SE2026-1-12 -p vera -c 4 -t 12:00:00 --array=1-119%40 cluster/stage1_sweep_array.sbatch
+    PYTHON=cluster/vera/python THREADS=4 CONFIG=configs/s1_bigdec/sa_bigdec_equal.toml RUN=sa_s1_bigdec_equal TASKS=cluster/tasks_s1_sa.txt DATA_DIR=data/synthetic/sa \
+      sbatch -A C3SE2026-1-12 -p vera -c 4 -t 12:00:00 --array=1-70%40 cluster/stage1_sweep_array.sbatch
+    S1_ENC_INIT=equal PYTHON=cluster/vera/python sbatch -A C3SE2026-1-12 -p vera -c 8 -t 2-00:00:00 --array=1-6 cluster/s1_bigdec_yield.sbatch
+
+Results back to the Mac:
+
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/fey_l1_s1_bigdec_equal vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/sa_s1_bigdec_equal results/feynman_benchmark/
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/experiments/outputs/s1_bigdec_yield_equal experiments/outputs/
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/yield_benchmarks/stage1_bigdec_equal results/yield_benchmarks/

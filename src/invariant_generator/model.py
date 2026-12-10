@@ -89,8 +89,19 @@ class SparseInvariantEncoder(nn.Module):
                 self.linear.weight[:diag, :diag] = torch.eye(diag)
             elif init == "random":
                 nn.init.xavier_uniform_(self.linear.weight)
+            elif init in {"equal", "equal_first"}:
+                # Opt-in (RESEARCH_LOG 124): every input gets the same weight
+                # 1/sqrt(d), so no invariant starts near zero. Xavier is drawn
+                # first so the random stream of later parameters is unchanged.
+                # "equal": all rows; "equal_first": row 0 only, others Xavier.
+                nn.init.xavier_uniform_(self.linear.weight)
+                value = 1.0 / float(self.linear.weight.shape[1]) ** 0.5
+                rows = slice(None) if init == "equal" else slice(0, 1)
+                self.linear.weight[rows] = value
             else:
-                raise ValueError("encoder init must be 'identity' or 'random'.")
+                raise ValueError(
+                    "encoder init must be 'identity', 'random', 'equal' or 'equal_first'."
+                )
 
     def forward(self, invariants: torch.Tensor) -> torch.Tensor:
         return F.linear(invariants, self.weight)

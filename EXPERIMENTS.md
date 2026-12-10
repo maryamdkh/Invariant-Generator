@@ -258,6 +258,7 @@ Data `data/feynman_redundant/{L1,L2,L3}` (`scripts/prepare_redundant_feynman.py`
 | S2-GR | Hill ladder (5), CB2001, Feynman L1 dev (22), set a (14) | Stage 2 one method: gate -> fewest terms -> round, one setting, acceptance 2x Stage 1 (`experiments/probes/stage2_gate_round_probe.py`) | R | done: Hill 5/5, CB2001 1/1 (not rounded), Feynman 21/22, set a 3/14 | 1 (42) | | | 120 |
 | BIGDEC-L2 | hill, rh3, vm25 (Stage 1, n = 1) | Bigger decoder [256, 256, 256]: decoder L2 1e-6 / 1e-5 / 1e-4 / 1e-3 x 5 random starts; does a stronger L2 make it find A (e_A < 0.02)? (`experiments/probes/bigdec_l2_probe.py`) | R | done: L2 does not help (found 2-3/5 for every L2; the start decides) | 5 (42-46) | | | 123 |
 | BIGDEC-START | hill, rh3, vm25 (Stage 1, n = 1) | Bigger decoder: which part of the start decides finding A (swap A / decoder / encoder), and equal-weight encoder start (`experiments/probes/bigdec_start_probe.py`) | R | done: encoder start decides; equal weights 5/5 on all three and on hill [64, 64] | 5 (42-46) | | | 124 |
+| BIGDEC-EQ | yield (6), Feynman L1 (119), set a (70), Stage 1 | Bigger decoder + opt-in equal encoder start (`init = "equal"`), full Stage 1 sweep; compare with FEY-S1-DEC | R | ready (Vera) | 3 restarts | | | 125 |
 
 ### 6. Noise robustness
 

@@ -11,6 +11,9 @@ experiments/outputs/unified_rule_yield/<name>.json.
 Cluster (one surface per array task), see cluster/s1_bigdec_yield.sbatch:
     python experiments/probes/s1_bigdec_yield.py rh2
 Output: experiments/outputs/s1_bigdec_yield/<name>.json
+
+BIGDEC-EQ (RESEARCH_LOG 125): S1_ENC_INIT=equal sets encoder.init (opt-in
+equal start) and writes to s1_bigdec_yield_equal/ and stage1_bigdec_equal/.
 """
 from __future__ import annotations
 
@@ -35,7 +38,9 @@ CONFIGS = {
     "cb2001": "configs/s1_bigdec/cb2001_2090T3.toml",
 }
 OLD_N = {"vm25": 1, "vm100": 1, "hill": 1, "rh2": 1, "rh3": 1, "cb2001": 2}
-OUT = Path("experiments/outputs/s1_bigdec_yield")
+ENC_INIT = os.environ.get("S1_ENC_INIT", "")
+SUFFIX = f"_{ENC_INIT}" if ENC_INIT else ""
+OUT = Path(f"experiments/outputs/s1_bigdec_yield{SUFFIX}")
 
 
 def main() -> None:
@@ -44,13 +49,15 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for name in sys.argv[1:] or list(CONFIGS):
         config = u.unified(load_config(CONFIGS[name]), name)
-        config.adaptive.results_subdir = f"stage1_bigdec/{name}"
+        config.adaptive.results_subdir = f"stage1_bigdec{SUFFIX}/{name}"
+        if ENC_INIT:
+            config.encoder.init = ENC_INIT
         config.adaptive.stop_on_first_success = False
         config.adaptive.n_max = OLD_N[name] + 1
         config.train.device = "cuda" if torch.cuda.is_available() else "cpu"
         if os.environ.get("S1_SMOKE"):  # local smoke test only
             config.train.epochs = 20
-            config.adaptive.results_subdir = f"_smoke/stage1_bigdec/{name}"
+            config.adaptive.results_subdir = f"_smoke/stage1_bigdec{SUFFIX}/{name}"
         sweep = run_adaptive_sweep(config)
         summary = json.loads((Path(config.train.results_dir) / config.adaptive.results_subdir / "stage1"
                               / config.adaptive.summary_name).read_text())
@@ -60,6 +67,7 @@ def main() -> None:
             "config": CONFIGS[name],
             "hidden_dims": list(config.model.hidden_dims),
             "lambda_param": config.loss.lambda_param,
+            "encoder_init": config.encoder.init,
             "device": config.train.device,
             "old_n_64x64": OLD_N[name],
             "selected_n": sweep.selected_n,
