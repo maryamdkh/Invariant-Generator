@@ -2698,3 +2698,27 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   Signature: restarts that found A have min/max eigenvalue ~1e-7 (the zero
   direction is found); the wrong-A restarts (e_A ~0.19) have ~0.7-0.8, i.e.
   an A that still responds to pressure.
+
+## 122. Can Stage 1 training be made cheaper without hurting it? Replay on saved loss curves (2026-12-10)
+
+- Goal: author asked how to make Stage 1 faster without losing accuracy
+  (reviewers will see training time). No new runs: replayed the saved
+  per-50-epoch test MSE of the yield Stage 1 runs (`results/stage1_unify`,
+  [64, 64], Mac CPU; `results/stage1_bigdec`, A40).
+- Time: [64, 64] 14 ms per epoch on the Mac CPU (4-11 min per training,
+  ~45 min per surface sequential); bigger decoder 51 ms per epoch on the A40
+  (overhead-bound) and more epochs (35-50k vs 15-40k).
+- Correction to an earlier claim: good starts are not "done by 5000 epochs".
+  hill n=1 seed042 test MSE 2.0e-5 at 5k, 8.7e-7 at 20k (23x lower); the
+  4-decimal display hid this.
+- Looser early stopping (stop when no 1% / 5% relative improvement in 2500
+  epochs): steps 0.69 / 0.31 of now, nrmse ratio median 1.05 / 1.74, worst
+  1.64 / 17.0. Hurts accuracy; rejected.
+- Screening restarts at 5k epochs (finish only the best): steps 0.33 of now
+  ([64, 64]); best at 5k = best at end 9/10 ([64, 64]), 4/10 (bigger). The
+  [64, 64] miss is rh2 n=1: it would keep a start with val 0.0103 instead of
+  0.0047, above 2 x reference (0.0094), so the chosen n could change. Risky;
+  not adopted.
+- Safe options (no change to results): run the restarts in parallel (wall
+  time ~1/3), keep CPU. Per-step overhead (many tiny ops) is untested;
+  would need profiling.
