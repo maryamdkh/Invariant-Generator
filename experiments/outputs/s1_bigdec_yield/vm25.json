@@ -1,0 +1,30 @@
+{
+ "surface": "vm25",
+ "config": "configs/s1_bigdec/vm25.toml",
+ "hidden_dims": [
+  256,
+  256,
+  256
+ ],
+ "lambda_param": 1e-06,
+ "device": "cuda",
+ "old_n_64x64": 1,
+ "selected_n": 1,
+ "metric": "nrmse",
+ "reference": {
+  "train": 0.002597249951787065,
+  "val": 0.0024680132732004677
+ },
+ "runs": [
+  {
+   "n": 1,
+   "train": 0.003718566886408083,
+   "val": 0.0026255087882323994
+  },
+  {
+   "n": 2,
+   "train": 0.004333304199835179,
+   "val": 0.003910824316865421
+  }
+ ]
+}

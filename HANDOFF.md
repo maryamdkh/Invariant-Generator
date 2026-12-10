@@ -97,7 +97,9 @@ rules (Feynman-only gate in Stage 1; gated / snap / graded in Stage 2).
 Two experiments: S1 (FEY-S1-DEC, Vera, steps in
 `cluster/README.md`, analysis `experiments/probes/s1_bigdec_replay.py`) and
 S2 (S2-GR, done: works on Hill, CB2001, Feynman 21/22; fails on set a 3/14,
-see `experiments/ANALYSIS.md`). S1 running on Vera. Decide after both.
+see `experiments/ANALYSIS.md`). S1 done: rule not tied to [64, 64]
+(Feynman 98->105, set a 63->68 with the bigger decoder), utol worse; hill and
+rh3 train worse with the bigger decoder. Author decides.
 
 ## Next steps (agreed)
 

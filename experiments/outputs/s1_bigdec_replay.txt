@@ -1,0 +1,80 @@
+==============================================================================
+FEYNMAN L1 (correct n = n*)
+  curves: 64x64 119, bigdec 119, both 119
+
+  [64x64] reference val nrmse: median 0.0081, <= 0.01: 69/119, > 0.04: 12
+    rule frozen    : correct n 98/119 (dev 15/21), unknown 0
+    rule factor 1.5: correct n 95/119 (dev 15/21), unknown 0
+    rule factor 3  : correct n 98/119 (dev 15/21), unknown 0
+    rule knee 1.1  : correct n 91/119 (dev 11/21), unknown 1
+    rule knee 1.5  : correct n 99/119 (dev 14/21), unknown 0
+    utol 0.001      : correct n 0/119, no reduction 119, unknown 0
+    utol 0.003      : correct n 4/119, no reduction 115, unknown 0
+    utol 0.005      : correct n 28/119, no reduction 89, unknown 0
+    utol 0.01       : correct n 63/119, no reduction 50, unknown 1
+    utol 0.02       : correct n 84/119, no reduction 19, unknown 0
+    utol 0.04       : correct n 81/119, no reduction 12, unknown 0
+    ratio val(n)/reference: enough variables median 0.63 (n=353), missing median 10.10 (n=330)
+
+  [bigdec] reference val nrmse: median 0.0059, <= 0.01: 87/119, > 0.04: 10
+    rule frozen    : correct n 105/119 (dev 17/21), unknown 0
+    rule factor 1.5: correct n 105/119 (dev 17/21), unknown 0
+    rule factor 3  : correct n 104/119 (dev 16/21), unknown 0
+    rule knee 1.1  : correct n 94/119 (dev 17/21), unknown 0
+    rule knee 1.5  : correct n 105/119 (dev 15/21), unknown 0
+    utol 0.001      : correct n 4/119, no reduction 115, unknown 0
+    utol 0.003      : correct n 28/119, no reduction 91, unknown 0
+    utol 0.005      : correct n 50/119, no reduction 69, unknown 0
+    utol 0.01       : correct n 80/119, no reduction 32, unknown 0
+    utol 0.02       : correct n 88/119, no reduction 15, unknown 0
+    utol 0.04       : correct n 85/119, no reduction 10, unknown 0
+    ratio val(n)/reference: enough variables median 0.45 (n=353), missing median 14.24 (n=330)
+
+  frozen rule picks the same n with both decoders: 108/119
+==============================================================================
+SYNTHETIC SET A (correct n = true groups)
+  curves: 64x64 70, bigdec 70, both 70
+
+  [64x64] reference val nrmse: median 0.0082, <= 0.01: 42/70, > 0.04: 3
+    rule frozen    : correct n 63/70, unknown 3
+    rule factor 1.5: correct n 63/70, unknown 3
+    rule factor 3  : correct n 64/70, unknown 3
+    rule knee 1.1  : correct n 60/70, unknown 3
+    rule knee 1.5  : correct n 62/70, unknown 3
+    utol 0.001      : correct n 7/70, no reduction 70, unknown 0
+    utol 0.003      : correct n 7/70, no reduction 70, unknown 0
+    utol 0.005      : correct n 15/70, no reduction 62, unknown 0
+    utol 0.01       : correct n 35/70, no reduction 38, unknown 0
+    utol 0.02       : correct n 45/70, no reduction 17, unknown 0
+    utol 0.04       : correct n 45/70, no reduction 6, unknown 0
+    ratio val(n)/reference: enough variables median 0.26 (n=301), missing median 7.67 (n=39)
+
+  [bigdec] reference val nrmse: median 0.0067, <= 0.01: 46/70, > 0.04: 0
+    rule frozen    : correct n 68/70, unknown 0
+    rule factor 1.5: correct n 68/70, unknown 0
+    rule factor 3  : correct n 68/70, unknown 0
+    rule knee 1.1  : correct n 62/70, unknown 0
+    rule knee 1.5  : correct n 67/70, unknown 0
+    utol 0.001      : correct n 7/70, no reduction 70, unknown 0
+    utol 0.003      : correct n 16/70, no reduction 61, unknown 0
+    utol 0.005      : correct n 27/70, no reduction 50, unknown 0
+    utol 0.01       : correct n 44/70, no reduction 29, unknown 0
+    utol 0.02       : correct n 48/70, no reduction 14, unknown 0
+    utol 0.04       : correct n 48/70, no reduction 3, unknown 0
+    ratio val(n)/reference: enough variables median 0.19 (n=331), missing median 10.31 (n=42)
+
+  frozen rule picks the same n with both decoders: 61/70
+==============================================================================
+YIELD SURFACES (Stage 1, unified rule, gate off)
+  vm25: 64x64 n 1 ref 0.0025 curve [(1, 0.002), (2, 0.0031)]
+        bigdec n 1 ref 0.0025 curve [(1, 0.0026), (2, 0.0039)]
+  vm100: 64x64 n 1 ref 0.0028 curve [(1, 0.002), (2, 0.0039)]
+         bigdec n 1 ref 0.0031 curve [(1, 0.0015), (2, 0.0031)]
+  hill: 64x64 n 1 ref 0.0036 curve [(1, 0.003), (2, 0.0065)]
+        bigdec n None ref 0.0051 curve [(1, 0.0108), (2, 0.0067)]
+  rh2: 64x64 n 1 ref 0.0047 curve [(1, 0.0047), (2, 0.0049)]
+       bigdec n 1 ref 0.0041 curve [(1, 0.0055), (2, 0.0054)]
+  rh3: 64x64 n 1 ref 0.0040 curve [(1, 0.0032), (2, 0.0068)]
+       bigdec n 2 ref 0.0069 curve [(1, 0.0115), (2, 0.0068)]
+  cb2001: 64x64 n 2 ref 0.0234 curve [(1, 0.0693), (2, 0.008), (3, 0.0105)]
+          bigdec n 2 ref 0.0277 curve [(1, 0.0681), (2, 0.0032), (3, 0.0044)]

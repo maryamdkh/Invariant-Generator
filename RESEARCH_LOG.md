@@ -2652,3 +2652,16 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   in `experiments/ANALYSIS.md`. Open: exact change of basis after rounding
   (fewest total terms, no refit needed) and a fallback for dense rows (keep
   Stage 1 rows when no k passes). Author decides.
+- S1 result (2026-12-10; all Vera jobs COMPLETED: 10927418 Feynman 119,
+  10927419 sa_s1 70, 10927420 sa_s1_bigdec 70, 10927581 yield 6 on A40,
+  not cancelled, 0.6-4.5 h each). sa_s1 tasks d12_04..06 (and some log
+  targets) have no n curve: [64, 64] reference above the 0.04 gate, so the
+  sweep stopped by design. Replay (`experiments/outputs/s1_bigdec_replay.txt`):
+  frozen rule correct n Feynman 98 -> 105/119 (dev 15 -> 17/21), set a
+  63 -> 68/70; same n with both decoders 108/119 and 61/70; factor 1.5/3
+  with the bigger decoder 105/104 and 68/68. Best utol (0.02) 84 -> 88 and
+  45 -> 48. Yield: same n on vm25, vm100, rh2, cb2001; hill (no n) and rh3
+  (n = 2) differ because the bigger decoder trains worse at n = 1 (val
+  0.011 vs 0.003). Conclusion: the rule is not tied to [64, 64]; utol as
+  the main rule is worse on both families; the bigger decoder needs its own
+  training settings on Hill. Interpretation in `experiments/ANALYSIS.md`.

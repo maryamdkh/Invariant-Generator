@@ -1,0 +1,30 @@
+{
+ "surface": "hill",
+ "config": "configs/s1_bigdec/hill.toml",
+ "hidden_dims": [
+  256,
+  256,
+  256
+ ],
+ "lambda_param": 1e-06,
+ "device": "cuda",
+ "old_n_64x64": 1,
+ "selected_n": null,
+ "metric": "nrmse",
+ "reference": {
+  "train": 0.005238123211243969,
+  "val": 0.005058209166166609
+ },
+ "runs": [
+  {
+   "n": 1,
+   "train": 0.010262747645243533,
+   "val": 0.01075671705595823
+  },
+  {
+   "n": 2,
+   "train": 0.005983808078337376,
+   "val": 0.006695826553945633
+  }
+ ]
+}

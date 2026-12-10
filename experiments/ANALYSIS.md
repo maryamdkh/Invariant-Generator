@@ -1061,3 +1061,43 @@ gate settings), acceptance <= max(2 x Stage 1 error, 1e-3). One seed.
   Feynman (with an exact change of basis after rounding, still to add) but not for dense
   rows. Either set a needs a fallback (keep the Stage 1 rows when no k passes) or the
   paper states the few-terms prior as a limitation.
+
+## Is the Stage 1 rule tied to the [64, 64] decoder? (S1, FEY-S1-DEC, RESEARCH_LOG 120)
+
+Only the decoder changed: [256, 256, 256] + L2 1e-6 vs [64, 64]. Rule numbers unchanged.
+Table: `experiments/outputs/s1_bigdec_replay.txt`. One seed.
+
+| data | frozen rule, [64,64] | frozen rule, bigger | same n | best utol, [64,64] | best utol, bigger |
+|---|---|---|---|---|---|
+| Feynman L1 (119) | 98 | 105 | 108/119 | 84 (0.02) | 88 (0.02) |
+| set a (70) | 63 | 68 | 61/70 | 45 (0.02) | 48 (0.02) |
+| yield (6) | 6 | 4 | 4/6 | - | - |
+
+Factor 1.5 / 2 / 3 with the bigger decoder: 105 / 105 / 104 (Feynman), 68 / 68 / 68 (set a).
+
+- **Meaning.** The rule is not tied to [64, 64]: with the same numbers it is right more
+  often with a stronger decoder, and the factor can move from 1.5 to 3 without changing
+  the count. utol improves with the stronger decoder but stays well below the relative
+  rule (Feynman 88 vs 105, set a 48 vs 68). At 0.02 it still says "no reduction" on 15
+  Feynman and 14 set a problems.
+- **Why.** The relative rule compares each n with the same network without a bottleneck,
+  so a stronger decoder lowers both errors together. utol compares with a fixed number,
+  so any problem whose reference error is above that number can never be reduced, however
+  redundant its inputs are.
+- **Yield.** vm25, vm100, rh2 and CB2001 pick the same n. On hill and rh3 the bigger
+  decoder trains worse at n = 1 (val 0.011 vs 0.003 with [64, 64]) under Hill's unchanged
+  training settings (50000 epochs, same lr), so the rule correctly refuses n = 1 (hill: no
+  n; rh3: n = 2). This is an optimization problem of the bigger decoder, not a rule
+  problem. The yield runs used a Vera A40 GPU (the Mac runs used CPU), so float-level
+  differences apply. Each took 0.6-4.5 h vs about 45 min with [64, 64].
+- **Honest notes.**
+  - One seed.
+  - The Feynman gate 0.04 is still in the frozen rule. With the bigger decoder, 10/119
+    Feynman references (none on set a) are above 0.04.
+  - The utol values tested are the same grid on both data sets; the best one, 0.02, was
+    picked after the fact.
+- **Contribution supported.** An answer to the supervisor: the rule numbers are not
+  specific to one network size (Feynman and set a), and utol as the main rule loses about
+  17-20 correct n. The stronger decoder is not a free improvement: it needs its own
+  training settings on Hill. Recommended: keep [64, 64] (Hill unchanged) and report the
+  bigger decoder as a robustness check.

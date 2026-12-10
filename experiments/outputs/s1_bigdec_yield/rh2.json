@@ -1,0 +1,30 @@
+{
+ "surface": "rh2",
+ "config": "configs/s1_bigdec/rh2.toml",
+ "hidden_dims": [
+  256,
+  256,
+  256
+ ],
+ "lambda_param": 1e-06,
+ "device": "cuda",
+ "old_n_64x64": 1,
+ "selected_n": 1,
+ "metric": "nrmse",
+ "reference": {
+  "train": 0.0038307802494894376,
+  "val": 0.004128423329048798
+ },
+ "runs": [
+  {
+   "n": 1,
+   "train": 0.005179248204689858,
+   "val": 0.005482427628607116
+  },
+  {
+   "n": 2,
+   "train": 0.0054967064172368124,
+   "val": 0.005398348964673761
+  }
+ ]
+}
