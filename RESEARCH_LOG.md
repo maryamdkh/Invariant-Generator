@@ -2747,3 +2747,21 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Smoke test (30 epochs, hill 1e-4, vm25 1e-3): runs end to end, config
   values confirmed (L2, [256, 256, 256], seed, n = 1). Status: ready.
 
+- Result (2026-12-10, 60/60 done on Vera CPU, 40-55 min per training;
+  `experiments/outputs/bigdec_l2_report.txt`): found A (e_A < 0.02)
+  hill 2/5, 2/5, 2/5, 3/5 for L2 1e-6, 1e-5, 1e-4, 1e-3; rh3 2, 3, 3, 3;
+  vm25 2, 2, 2, 2. Success criterion (>= 4/5) not met. The outcome is set by
+  the start, not by L2: seed 44 always wrong A (e_A ~0.19, eig ratio ~0.7);
+  seed 45 never learns (val ~0.6); 42 and 43 always found (e_A ~0.008 and
+  ~0.017); 46 wrong on hill/vm25 except hill 1e-3, exact on rh3 (e_A 0.000,
+  zero eigenvalue found). Lowest val is always a found start (12/12 cells),
+  so selection by val works. Agreement among found A 0.02-0.04 (not 1%):
+  e_A ~0.008-0.017 starts keep a small pressure eigenvalue (ratio 0.02-0.09);
+  only the e_A 0.000 starts reach the exact zero.
+- Why L2 does nothing: in the hill timing run (L2 1e-6) the L2 term was
+  0.00036 against a data loss of ~300 at epoch 500, i.e. ||theta||^2 ~ 360;
+  even 1e-3 gives ~0.4, ~1000x smaller than the data loss in the early
+  phase when the start decides which A is reached. L2 large enough to act
+  early would stop the decoder from fitting at all.
+- Decision: decoder L2 is not the lever. Open: which part of the start
+  decides (A's random start or the decoder's).

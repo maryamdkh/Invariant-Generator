@@ -1,0 +1,81 @@
+BIGDEC-L2: bigger decoder, n = 1, 5 random starts per cell (RESEARCH_LOG 123)
+found = e_A < 0.02; agreement = largest difference between two found A (unit norm)
+Reference ([64, 64], 3 starts, S1): found 2/3 on hill, rh3, vm25; bigger decoder L2 1e-6: hill 1/3, rh3 1/3, vm25 2/3.
+
+surface L2     found  best val  median val  best e_A  agreement  lowest val is found  minutes 
+hill    1e-6   2/5    0.0063    0.0680      0.008     0.025      True                 49.7    
+hill    1e-5   2/5    0.0063    0.0683      0.008     0.024      True                 55.0    
+hill    1e-4   2/5    0.0060    0.0684      0.008     0.034      True                 45.9    
+hill    1e-3   3/5    0.0018    0.0118      0.000     0.037      True                 47.8    
+
+rh3     1e-6   2/5    0.0021    0.0129      0.000     0.022      True                 43.1    
+rh3     1e-5   3/5    0.0015    0.0120      0.000     0.043      True                 40.4    
+rh3     1e-4   3/5    0.0013    0.0109      0.000     0.038      True                 48.1    
+rh3     1e-3   3/5    0.0009    0.0112      0.000     0.040      True                 47.6    
+
+vm25    1e-6   2/5    0.0059    0.0594      0.008     0.029      True                 44.5    
+vm25    1e-5   2/5    0.0066    0.0596      0.008     0.030      True                 42.3    
+vm25    1e-4   2/5    0.0075    0.0589      0.010     0.028      True                 43.2    
+vm25    1e-3   2/5    0.0072    0.0599      0.009     0.026      True                 46.2    
+
+Per start (surface L2 seed: val, e_A, A min/max eigenvalue):
+  hill 1e-6 42: val 0.0063 e_A 0.008 eig 2.4e-02
+  hill 1e-6 43: val 0.0114 e_A 0.016 eig 4.4e-02
+  hill 1e-6 44: val 0.0683 e_A 0.188 eig 7.3e-01
+  hill 1e-6 45: val 0.6694 e_A 0.345 eig 2.8e-05
+  hill 1e-6 46: val 0.0680 e_A 0.194 eig 7.2e-01
+  hill 1e-5 42: val 0.0063 e_A 0.008 eig 2.4e-02
+  hill 1e-5 43: val 0.0111 e_A 0.015 eig 4.3e-02
+  hill 1e-5 44: val 0.0683 e_A 0.187 eig 7.4e-01
+  hill 1e-5 45: val 0.6718 e_A 0.351 eig 5.8e-05
+  hill 1e-5 46: val 0.0699 e_A 0.195 eig 8.0e-01
+  hill 1e-4 42: val 0.0060 e_A 0.008 eig 2.3e-02
+  hill 1e-4 43: val 0.0140 e_A 0.020 eig 5.8e-02
+  hill 1e-4 44: val 0.0684 e_A 0.187 eig 7.4e-01
+  hill 1e-4 45: val 0.6714 e_A 0.332 eig 8.0e-07
+  hill 1e-4 46: val 0.0698 e_A 0.195 eig 8.0e-01
+  hill 1e-3 42: val 0.0042 e_A 0.005 eig 1.6e-02
+  hill 1e-3 43: val 0.0118 e_A 0.017 eig 4.6e-02
+  hill 1e-3 44: val 0.0686 e_A 0.188 eig 7.3e-01
+  hill 1e-3 45: val 0.6722 e_A 0.352 eig 5.1e-05
+  hill 1e-3 46: val 0.0018 e_A 0.000 eig 5.2e-09
+  rh3 1e-6 42: val 0.0067 e_A 0.010 eig 2.8e-02
+  rh3 1e-6 43: val 0.0129 e_A 0.021 eig 6.5e-02
+  rh3 1e-6 44: val 0.0640 e_A 0.223 eig 7.4e-01
+  rh3 1e-6 45: val 0.5843 e_A 0.262 eig 4.0e-02
+  rh3 1e-6 46: val 0.0021 e_A 0.000 eig -3.4e-10
+  rh3 1e-5 42: val 0.0047 e_A 0.007 eig 1.8e-02
+  rh3 1e-5 43: val 0.0120 e_A 0.020 eig 5.9e-02
+  rh3 1e-5 44: val 0.0649 e_A 0.225 eig 7.3e-01
+  rh3 1e-5 45: val 0.6130 e_A 0.336 eig 8.1e-03
+  rh3 1e-5 46: val 0.0015 e_A 0.000 eig 3.1e-08
+  rh3 1e-4 42: val 0.0048 e_A 0.007 eig 1.9e-02
+  rh3 1e-4 43: val 0.0109 e_A 0.017 eig 5.2e-02
+  rh3 1e-4 44: val 0.0658 e_A 0.227 eig 7.2e-01
+  rh3 1e-4 45: val 0.5715 e_A 0.289 eig 5.7e-02
+  rh3 1e-4 46: val 0.0013 e_A 0.000 eig 9.8e-08
+  rh3 1e-3 42: val 0.0049 e_A 0.007 eig 1.9e-02
+  rh3 1e-3 43: val 0.0112 e_A 0.018 eig 5.4e-02
+  rh3 1e-3 44: val 0.0652 e_A 0.220 eig 7.5e-01
+  rh3 1e-3 45: val 0.6099 e_A 0.344 eig 1.7e-02
+  rh3 1e-3 46: val 0.0009 e_A 0.000 eig 1.1e-07
+  vm25 1e-6 42: val 0.0059 e_A 0.008 eig 4.0e-02
+  vm25 1e-6 43: val 0.0122 e_A 0.016 eig 9.1e-02
+  vm25 1e-6 44: val 0.0596 e_A 0.180 eig 7.9e-01
+  vm25 1e-6 45: val 0.6542 e_A 0.354 eig 1.5e-02
+  vm25 1e-6 46: val 0.0594 e_A 0.170 eig 8.5e-01
+  vm25 1e-5 42: val 0.0066 e_A 0.008 eig 4.5e-02
+  vm25 1e-5 43: val 0.0119 e_A 0.017 eig 9.2e-02
+  vm25 1e-5 44: val 0.0617 e_A 0.190 eig 7.4e-01
+  vm25 1e-5 45: val 0.6637 e_A 0.387 eig 6.8e-03
+  vm25 1e-5 46: val 0.0596 e_A 0.171 eig 8.4e-01
+  vm25 1e-4 42: val 0.0075 e_A 0.010 eig 5.2e-02
+  vm25 1e-4 43: val 0.0117 e_A 0.017 eig 9.0e-02
+  vm25 1e-4 44: val 0.0621 e_A 0.191 eig 7.4e-01
+  vm25 1e-4 45: val 0.6543 e_A 0.374 eig 3.6e-03
+  vm25 1e-4 46: val 0.0589 e_A 0.168 eig 8.6e-01
+  vm25 1e-3 42: val 0.0072 e_A 0.009 eig 5.0e-02
+  vm25 1e-3 43: val 0.0126 e_A 0.017 eig 9.5e-02
+  vm25 1e-3 44: val 0.0683 e_A 0.231 eig 5.9e-01
+  vm25 1e-3 45: val 0.6610 e_A 0.384 eig 1.1e-02
+  vm25 1e-3 46: val 0.0599 e_A 0.172 eig 8.4e-01
