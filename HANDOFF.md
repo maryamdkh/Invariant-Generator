@@ -100,6 +100,10 @@ S2 (S2-GR, done: works on Hill, CB2001, Feynman 21/22; fails on set a 3/14,
 see `experiments/ANALYSIS.md`). S1 done: rule not tied to [64, 64]
 (Feynman 98->105, set a 63->68 with the bigger decoder), utol worse; hill and
 rh3 train worse with the bigger decoder. Author decides.
+Bigger decoder + A (entries 121-124): decoder L2 does not help; the encoder's
+random start decides. Equal-weight encoder start finds A in 20/20 runs (hill,
+rh3, vm25 bigger; hill [64, 64]). Next: opt-in `init = "equal"`, test n > 1,
+Feynman, reference-init interplay.
 
 ## Next steps (agreed)
 

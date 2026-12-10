@@ -1,0 +1,24 @@
+{
+ "initial": {
+  "e_A": 0.48615621490047806,
+  "eig_ratio": 0.008045413082856959
+ },
+ "args": {
+  "surface": "hill",
+  "seed": 43,
+  "epochs": 2,
+  "l2": 1e-06,
+  "hidden": "256,256,256",
+  "a_seed": null,
+  "dec_seed": null,
+  "enc_seed": null,
+  "a_lr": 1.0,
+  "a_init": "random",
+  "tag": "init_43"
+ },
+ "val_nrmse": 1.4608500049969861,
+ "final": {
+  "e_A": 0.4724128847639115,
+  "eig_ratio": 0.0038828276107511525
+ }
+}

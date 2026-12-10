@@ -257,6 +257,7 @@ Data `data/feynman_redundant/{L1,L2,L3}` (`scripts/prepare_redundant_feynman.py`
 | FEY-S1-DEC | Feynman L1 (119), set a (70), yield (6) | Stage 1 only, decoder [256, 256, 256] + L2 1e-6 (`configs/s1_bigdec/`) vs [64, 64]; replay frozen rule and plain utol (`experiments/probes/s1_bigdec_replay.py`) | R | done: frozen rule Feynman 98->105/119, set a 63->68/70; utol best 88, 48; yield same n 4/6 (hill, rh3 train worse at n=1) | 1 (42) | | | 120 |
 | S2-GR | Hill ladder (5), CB2001, Feynman L1 dev (22), set a (14) | Stage 2 one method: gate -> fewest terms -> round, one setting, acceptance 2x Stage 1 (`experiments/probes/stage2_gate_round_probe.py`) | R | done: Hill 5/5, CB2001 1/1 (not rounded), Feynman 21/22, set a 3/14 | 1 (42) | | | 120 |
 | BIGDEC-L2 | hill, rh3, vm25 (Stage 1, n = 1) | Bigger decoder [256, 256, 256]: decoder L2 1e-6 / 1e-5 / 1e-4 / 1e-3 x 5 random starts; does a stronger L2 make it find A (e_A < 0.02)? (`experiments/probes/bigdec_l2_probe.py`) | R | done: L2 does not help (found 2-3/5 for every L2; the start decides) | 5 (42-46) | | | 123 |
+| BIGDEC-START | hill, rh3, vm25 (Stage 1, n = 1) | Bigger decoder: which part of the start decides finding A (swap A / decoder / encoder), and equal-weight encoder start (`experiments/probes/bigdec_start_probe.py`) | R | done: encoder start decides; equal weights 5/5 on all three and on hill [64, 64] | 5 (42-46) | | | 124 |
 
 ### 6. Noise robustness
 

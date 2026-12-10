@@ -1132,3 +1132,28 @@ and the true sigma^T M sigma (best scale factor) on 20000 random stresses; 0 = t
   eigenvalue (pressure does not change yielding), and the restarts that found A have it
   (min/max eigenvalue ~1e-7). The wrong-A restarts do not (~0.7-0.8): they settle on an
   A that still responds to pressure.
+
+## What decides whether the bigger decoder finds A? (RESEARCH_LOG 124)
+
+Probe `experiments/probes/bigdec_start_probe.py`, outputs `experiments/outputs/bigdec_start/`.
+
+| encoder start, 50000 epochs, 5 seeds | hill [256x3] | rh3 [256x3] | vm25 [256x3] | hill [64,64] |
+|---|---|---|---|---|
+| random (Xavier, BIGDEC-L2, L2 1e-6) | 2/5 | 2/5 | 2/5 | (2/3 in S1) |
+| equal weights 1/sqrt(13) | 5/5, e_A <= 0.003 | 5/5, <= 0.002 | 5/5, <= 0.002 | 5/5, <= 0.002 |
+
+- **Meaning.** Finding A is not luck in A or the decoder: swapping only the encoder's start
+  turns a failing seed into a found one and back. With an encoder start that weights all
+  invariants equally, every start finds the exact Hill tensor, including its zero
+  pressure eigenvalue, with both decoders, and val is lower (hill best 0.0008 vs 0.0063).
+- **Why.** A is learned only through the encoder weight on I11 (the gradient to A is
+  scaled by it). A random start can put that weight near zero; the bigger decoder then
+  fits through the other invariants first and A settles in a wrong, pressure-sensitive
+  solution. Equal weights give every invariant, including I11, a fair share at the start.
+  The sign matters too: equal size with random signs found A in 3/5 only.
+- **Honest notes.** 5 seeds per surface, n = 1 only, Mac CPU, no reference initialization.
+  Not yet tested: n > 1 (equal rows start identical), Feynman / set a, and the pipeline's
+  restart 0 that starts from the reference network.
+- **Contribution supported.** A simple, data-independent initialization makes the
+  structure tensors reproducible across starts (no extra stage or loss), which removes the
+  decoder-size sensitivity found in RESEARCH_LOG 121.
