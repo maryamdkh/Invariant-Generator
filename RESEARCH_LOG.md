@@ -2828,3 +2828,12 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Success: hill and rh3 pick n = 1 with the bigger decoder and A found in
   the selected restart; other yield surfaces keep n; Feynman correct n
   not below the bigger-decoder random-start result (105/119, set a 68/70).
+- Early local check (Mac, cb2001, `S1_ENC_INIT=equal`): val per restart
+  (seed 42 = reference init, 43-44 = equal start): n = 1 0.068 / 0.069 /
+  0.068; n = 2 0.046 / 0.0040 / 0.0048; n = 3 0.0028 / 0.0056 / 0.0068.
+  Reference 0.028. The two n = 2 rows do not stay identical (cosine between
+  rows after training 0.06 and 0.22), so the n > 1 risk did not happen.
+  Selected n = 3 (random-start bigger decoder: n = 2, curve 0.0032 /
+  0.0044): the knee 0.0040 <= 1.25 x 0.0028 fails narrowly, and the n = 3
+  best is the reference-init restart, not an equal-start one. One run; the
+  n = 2 vs 3 call on cb2001 sits on the knee margin. Wait for Vera.
