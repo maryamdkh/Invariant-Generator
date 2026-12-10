@@ -2665,3 +2665,26 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   0.011 vs 0.003). Conclusion: the rule is not tied to [64, 64]; utol as
   the main rule is worse on both families; the bigger decoder needs its own
   training settings on Hill. Interpretation in `experiments/ANALYSIS.md`.
+
+## 121. Did the bigger decoder fail on hill and rh3 because A was learned badly? (2026-12-10)
+
+- Goal: author's question: is the bigger decoder's worse n = 1 error on hill and
+  rh3 (S1, entry 120) caused by poor training of the structure tensors?
+- Done: `experiments/probes/hill_structure_quality.py` (read-only). For every
+  Stage 1 checkpoint (reference and n = 1 restarts) it compares
+  I11 = sigma:A:sigma with the true sigma^T M sigma (M from
+  data/hill_ladder_full/*.json) on 20000 random stresses (relative error after
+  the best scale, e_A), and the n = 1 output with sqrt of that (e_z). Bigger
+  decoder checkpoints copied from Vera (results/stage1_bigdec).
+- Numbers (n = 1, restarts 42/43/44, val / e_A):
+  hill [64, 64] 0.0030/0.005, 0.0083/0.011, 0.0707/0.184;
+  bigger 0.0676/0.188, 0.0108/0.015, 0.0680/0.187.
+  rh3 [64, 64] 0.0032/0.007, 0.0075/0.011, 0.0663/0.221;
+  bigger 0.0636/0.222, 0.0115/0.018, 0.0649/0.228.
+  vm25 / vm100 bigger best restart e_A 0.008 / 0.004 (found).
+  Reference e_A: hill 0.084 -> 0.368, rh3 0.123 -> 0.438.
+- Decision / meaning: yes, the error follows A. With the bigger decoder 2/3
+  restarts reach the same wrong A as the worst [64, 64] restart, and the best
+  is 3x less accurate. Not a rule problem. Keep [64, 64] for yield; bigger
+  decoder only as a robustness check. Output
+  `experiments/outputs/hill_structure_quality.txt`.

@@ -1101,3 +1101,29 @@ Factor 1.5 / 2 / 3 with the bigger decoder: 105 / 105 / 104 (Feynman), 68 / 68 /
   17-20 correct n. The stronger decoder is not a free improvement: it needs its own
   training settings on Hill. Recommended: keep [64, 64] (Hill unchanged) and report the
   bigger decoder as a robustness check.
+
+## Did the bigger decoder fail on Hill because A was learned badly? (RESEARCH_LOG 121)
+
+Check: `experiments/probes/hill_structure_quality.py`, output
+`experiments/outputs/hill_structure_quality.txt`. e_A = relative error between I11 = sigma:A:sigma
+and the true sigma^T M sigma (best scale factor) on 20000 random stresses; 0 = true Hill tensor.
+
+| surface, n = 1 | [64,64]: val / e_A per restart | [256,256,256]: val / e_A per restart |
+|---|---|---|
+| hill | 0.0030 / 0.005, 0.0083 / 0.011, 0.0707 / 0.184 | 0.0676 / 0.188, 0.0108 / 0.015, 0.0680 / 0.187 |
+| rh3 | 0.0032 / 0.007, 0.0075 / 0.011, 0.0663 / 0.221 | 0.0636 / 0.222, 0.0115 / 0.018, 0.0649 / 0.228 |
+
+- **Meaning.** Yes. The n = 1 error follows how well A was learned, with both decoders. With
+  the bigger decoder on hill and rh3, 2 of 3 restarts miss A (e_A ~0.19-0.23, the same
+  wrong solution the worst [64, 64] restart reaches), and the best restart's A is about 3x
+  less accurate (0.015 vs 0.005). On vm25 and vm100 the bigger decoder still finds A
+  (0.008, 0.004).
+- **Why.** A is trained together with the decoder. With the same learning rate and
+  epochs, the bigger decoder lands in the wrong-A solution more often. Without a
+  bottleneck, the bigger decoder fits well even with a poor A (reference e_A 0.37 on hill
+  vs 0.08), so a stronger decoder lowers the pressure on A to be right.
+- **Honest notes.** One seed set (42-44). Restarts are where A is found, so their number
+  matters: even [64, 64] misses A in 1 of 3 restarts.
+- **Contribution supported.** Explains the S1 yield result: the bigger decoder hurts Hill
+  through the structure tensor, not through the n rule. It supports keeping [64, 64] for
+  the yield data.

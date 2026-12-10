@@ -1,0 +1,47 @@
+Did Stage 1 learn the true A? e_A: I11 vs true quadratic form; e_z: n=1 output vs true f.
+Relative error after the best scale factor (0 = exact). val = Stage 1 validation nrmse.
+
+== results/stage1_unify
+  vm25   reference: val 0.0025  e_A 0.057
+  vm25   n=1 seed042: val 0.0020  e_A 0.000  e_z 0.000
+  vm25   n=1 seed043: val 0.0093  e_A 0.012  e_z 0.002
+  vm25   n=1 seed044: val 0.0611  e_A 0.171  e_z 0.013
+  vm100  reference: val 0.0028  e_A 0.055
+  vm100  n=1 seed042: val 0.0020  e_A 0.001  e_z 0.000
+  vm100  n=1 seed043: val 0.0098  e_A 0.013  e_z 0.002
+  vm100  n=1 seed044: val 0.0599  e_A 0.162  e_z 0.013
+  hill   reference: val 0.0036  e_A 0.084
+  hill   n=1 seed042: val 0.0030  e_A 0.005  e_z 0.001
+  hill   n=1 seed043: val 0.0083  e_A 0.011  e_z 0.002
+  hill   n=1 seed044: val 0.0707  e_A 0.184  e_z 0.014
+  rh3    reference: val 0.0040  e_A 0.123
+  rh3    n=1 seed042: val 0.0032  e_A 0.007  e_z 0.001
+  rh3    n=1 seed043: val 0.0075  e_A 0.011  e_z 0.002
+  rh3    n=1 seed044: val 0.0663  e_A 0.221  e_z 0.015
+  rh2    reference: val 0.0047  e_A 0.270
+  rh2    n=1 seed042: val 0.0103  e_A 0.329  e_z 0.003
+  rh2    n=1 seed043: val 0.0047  e_A 0.045  e_z 0.001
+  rh2    n=1 seed044: val 0.0214  e_A 0.268  e_z 0.006
+
+== results/stage1_bigdec
+  vm25   reference: val 0.0025  e_A 0.151
+  vm25   n=1 seed042: val 0.0026  e_A 0.008  e_z 0.001
+  vm25   n=1 seed043: val 0.0125  e_A 0.017  e_z 0.003
+  vm25   n=1 seed044: val 0.0619  e_A 0.193  e_z 0.014
+  vm100  reference: val 0.0031  e_A 0.176
+  vm100  n=1 seed042: val 0.0015  e_A 0.004  e_z 0.000
+  vm100  n=1 seed043: val 0.0114  e_A 0.016  e_z 0.003
+  vm100  n=1 seed044: val 0.0597  e_A 0.181  e_z 0.013
+  hill   reference: val 0.0051  e_A 0.368
+  hill   n=1 seed042: val 0.0676  e_A 0.188  e_z 0.013
+  hill   n=1 seed043: val 0.0108  e_A 0.015  e_z 0.002
+  hill   n=1 seed044: val 0.0680  e_A 0.187  e_z 0.013
+  rh3    reference: val 0.0069  e_A 0.438
+  rh3    n=1 seed042: val 0.0636  e_A 0.222  e_z 0.014
+  rh3    n=1 seed043: val 0.0115  e_A 0.018  e_z 0.003
+  rh3    n=1 seed044: val 0.0649  e_A 0.228  e_z 0.015
+  rh2    reference: val 0.0041  e_A 0.589
+  rh2    n=1 seed042: val 0.0170  e_A 0.338  e_z 0.004
+  rh2    n=1 seed043: val 0.0055  e_A 0.053  e_z 0.001
+  rh2    n=1 seed044: val 0.0231  e_A 0.301  e_z 0.006
+
