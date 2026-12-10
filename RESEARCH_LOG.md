@@ -2722,3 +2722,28 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Safe options (no change to results): run the restarts in parallel (wall
   time ~1/3), keep CPU. Per-step overhead (many tiny ops) is untested;
   would need profiling.
+
+## 123. BIGDEC-L2: can a stronger decoder L2 make the bigger decoder find A? (2026-12-10)
+
+- Goal (author): make the bigger decoder ([256, 256, 256], Knut's suggestion)
+  find the structure tensor A reliably, without a new stage or new loss
+  term. Entry 121: with L2 1e-6 it finds A in 1/3 starts on hill and rh3
+  (wrong A has e_A ~0.19 and no zero pressure eigenvalue).
+- Idea: decoder L2 (`loss.lambda_param`, already in the loss; 1e-6 was copied
+  from the [64, 64] Hill setup) limits how much the decoder can cover for a
+  wrong A. Config value only, no code change.
+- Design: n = 1, Stage 1 settings as S1 (unified, 50000 epochs), CPU;
+  hill, rh3 (failed) and vm25 (control); L2 1e-6 / 1e-5 / 1e-4 / 1e-3;
+  5 purely random starts (seeds 42-46, no reference initialization, so
+  the found fraction is clean). 60 trainings on Vera
+  (`cluster/bigdec_l2.sbatch`, tasks `cluster/tasks_bigdec_l2.txt`).
+  Per start: val nrmse, e_A, e_z, eigenvalues of A and a, A (Mandel) for
+  agreement. Report `experiments/outputs/bigdec_l2_report.txt`.
+- Timing (Mac CPU, 500 epochs): [64, 64] 14-15 ms/step, bigger decoder
+  21-26 ms/step (1-4 threads); the A40 run was 51 ms/step.
+- Success: some L2 with >= 4/5 found on hill and rh3 and val not worse. If
+  found, that L2 must be one value for all data: rerun the S1 check
+  (Feynman, set a) with it.
+- Smoke test (30 epochs, hill 1e-4, vm25 1e-3): runs end to end, config
+  values confirmed (L2, [256, 256, 256], seed, n = 1). Status: ready.
+

@@ -256,6 +256,7 @@ Data `data/feynman_redundant/{L1,L2,L3}` (`scripts/prepare_redundant_feynman.py`
 | FEY-S2 | Feynman original, L1, L2, L3 (4 x 119) | Stage 1 only (arm `stage1`, no PySR), frozen rule + reference restarts 3, every n trained (`configs/feynman_redundant_gate_ref3_sweep.toml`) | R | not run (local check negative, RESEARCH_LOG 112) | 1 (42) | | local Stage-1-only check on the 14 gated/problem equations: restarts lift the gate on 2 (L1 I_29_16 -> n=3 < d; L2 I_12_11 -> n=5 = d), expected gain <= 1; gating on the best fit seen instead: original 92, L1 91, L2 80 (no change) | 110, 111, 112 |
 | FEY-S1-DEC | Feynman L1 (119), set a (70), yield (6) | Stage 1 only, decoder [256, 256, 256] + L2 1e-6 (`configs/s1_bigdec/`) vs [64, 64]; replay frozen rule and plain utol (`experiments/probes/s1_bigdec_replay.py`) | R | done: frozen rule Feynman 98->105/119, set a 63->68/70; utol best 88, 48; yield same n 4/6 (hill, rh3 train worse at n=1) | 1 (42) | | | 120 |
 | S2-GR | Hill ladder (5), CB2001, Feynman L1 dev (22), set a (14) | Stage 2 one method: gate -> fewest terms -> round, one setting, acceptance 2x Stage 1 (`experiments/probes/stage2_gate_round_probe.py`) | R | done: Hill 5/5, CB2001 1/1 (not rounded), Feynman 21/22, set a 3/14 | 1 (42) | | | 120 |
+| BIGDEC-L2 | hill, rh3, vm25 (Stage 1, n = 1) | Bigger decoder [256, 256, 256]: decoder L2 1e-6 / 1e-5 / 1e-4 / 1e-3 x 5 random starts; does a stronger L2 make it find A (e_A < 0.02)? (`experiments/probes/bigdec_l2_probe.py`) | R | ready, not submitted (Vera CPU) | 5 (42-46) | | | 123 |
 
 ### 6. Noise robustness
 

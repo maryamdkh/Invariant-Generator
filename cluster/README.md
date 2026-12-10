@@ -154,3 +154,22 @@ Results back to the Mac:
 
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/fey_l1_s1_bigdec vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/sa_s1 vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/sa_s1_bigdec results/feynman_benchmark/
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/experiments/outputs/s1_bigdec_yield experiments/outputs/
+
+## BIGDEC-L2: decoder L2 for the bigger decoder (RESEARCH_LOG 123, Vera CPU)
+
+60 single Stage 1 trainings (3 surfaces x 4 L2 values x 5 starts), ~20-40 min
+each, all in parallel. CPU only: the bigger decoder is 2x faster on CPU
+(21-26 ms per step on the Mac) than on an A40 (51 ms).
+
+On Vera:
+
+    cd ~/Invariant-Generator && git pull && mkdir -p cluster/logs
+    PYTHON=cluster/vera/python sbatch -A C3SE2026-1-12 -p vera --array=1-60 cluster/bigdec_l2.sbatch
+
+Check: `squeue -u $USER`; finished = `ls experiments/outputs/bigdec_l2/*.json | wc -l` (60).
+
+Back to the Mac:
+
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/experiments/outputs/bigdec_l2 experiments/outputs/
+    uv run python experiments/probes/bigdec_l2_probe.py --report
+
