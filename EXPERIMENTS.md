@@ -259,6 +259,7 @@ Data `data/feynman_redundant/{L1,L2,L3}` (`scripts/prepare_redundant_feynman.py`
 | BIGDEC-L2 | hill, rh3, vm25 (Stage 1, n = 1) | Bigger decoder [256, 256, 256]: decoder L2 1e-6 / 1e-5 / 1e-4 / 1e-3 x 5 random starts; does a stronger L2 make it find A (e_A < 0.02)? (`experiments/probes/bigdec_l2_probe.py`) | R | done: L2 does not help (found 2-3/5 for every L2; the start decides) | 5 (42-46) | | | 123 |
 | BIGDEC-START | hill, rh3, vm25 (Stage 1, n = 1) | Bigger decoder: which part of the start decides finding A (swap A / decoder / encoder), and equal-weight encoder start (`experiments/probes/bigdec_start_probe.py`) | R | done: encoder start decides; equal weights 5/5 on all three and on hill [64, 64] | 5 (42-46) | | | 124 |
 | BIGDEC-EQ | yield (6), Feynman L1 (119), set a (70), Stage 1 | Bigger decoder + opt-in equal encoder start (`init = "equal"`), full Stage 1 sweep; compare with FEY-S1-DEC | R | done: yield 6/6 same n as [64, 64] (hill, rh3 fixed); Feynman 102/119 (random start 105), set a 66/70 (68) | 3 restarts | | | 125, 126 |
+| DEC-CMP | Feynman orig / L1 / L2 / L3, set a, 7 yield (Stage 1) | [64, 64] vs bigger decoder, both with equal start; and our n rule vs Knut's single utol on the same curves (`cluster/README.md` DEC-CMP) | R | ready (Vera) | 1 (42) | | | 128 |
 
 ### 6. Noise robustness
 

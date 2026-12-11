@@ -18,7 +18,7 @@
 #SBATCH -o cluster/logs/%x-%A_%a.out
 set -euo pipefail
 
-NAMES=(vm25 vm100 hill rh2 rh3 cb2001)
+NAMES=(vm25 vm100 hill rh2 rh3 cb2001 yld2004)
 NAME="${NAMES[$((SLURM_ARRAY_TASK_ID - 1))]}"
 ARCH="$(uname -m)"
 export UV_PROJECT_ENVIRONMENT="$PWD/.venv-$ARCH"

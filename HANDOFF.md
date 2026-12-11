@@ -106,8 +106,9 @@ rh3, vm25 bigger; hill [64, 64]). Next: opt-in `init = "equal"`, test n > 1,
 Feynman, reference-init interplay.
 BIGDEC-EQ done (entry 126): yield 6/6 same n as [64, 64]; Feynman 102/119,
 set a 66/70 (random start 105, 68; knee-margin flips).
-DECIDED (entry 127): final network = [256, 256, 256] + L2 1e-6 + equal encoder
-start, configs in `configs/final/`. All "ours" paper rows must be rerun.
+Entry 127 adopt WITHDRAWN (entry 128): bigger decoder vs [64, 64] is open
+(confound: start changed too). DEC-CMP (entry 128) runs [64, 64] + equal and
+the missing levels; also compares our n rule with Knut's utol.
 
 ## Next steps (agreed)
 

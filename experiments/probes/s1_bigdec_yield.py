@@ -14,12 +14,17 @@ Output: experiments/outputs/s1_bigdec_yield/<name>.json
 
 BIGDEC-EQ (RESEARCH_LOG 125): S1_ENC_INIT=equal sets encoder.init (opt-in
 equal start) and writes to s1_bigdec_yield_equal/ and stage1_bigdec_equal/.
+DEC-CMP (RESEARCH_LOG 128): S1_DECODER=small uses the original [64, 64]
+configs (SMALL) instead of configs/s1_bigdec/; outputs get "_small" before the
+init suffix (s1_bigdec_yield_small_equal/, stage1_bigdec_small_equal/).
+yld2004 added (old n 4, so n = 1..5).
 """
 from __future__ import annotations
 
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -36,10 +41,23 @@ CONFIGS = {
     "rh2": "configs/s1_bigdec/rh2.toml",
     "rh3": "configs/s1_bigdec/rh3.toml",
     "cb2001": "configs/s1_bigdec/cb2001_2090T3.toml",
+    "yld2004": "configs/s1_bigdec/yld2004_2090T3.toml",
 }
-OLD_N = {"vm25": 1, "vm100": 1, "hill": 1, "rh2": 1, "rh3": 1, "cb2001": 2}
+SMALL = {
+    "vm25": "configs/hill_ladder/vm25.toml",
+    "vm100": "configs/hill_ladder/vm100.toml",
+    "hill": "configs/hill_ladder/hill.toml",
+    "rh2": "configs/hill_ladder/rh2.toml",
+    "rh3": "configs/hill_ladder/rh3.toml",
+    "cb2001": "configs/cb/cb2001_2090T3.toml",
+    "yld2004": "configs/yld/yld2004_2090T3.toml",
+}
+OLD_N = {"vm25": 1, "vm100": 1, "hill": 1, "rh2": 1, "rh3": 1, "cb2001": 2, "yld2004": 4}
 ENC_INIT = os.environ.get("S1_ENC_INIT", "")
-SUFFIX = f"_{ENC_INIT}" if ENC_INIT else ""
+DECODER = os.environ.get("S1_DECODER", "big")
+assert DECODER in {"big", "small"}, DECODER
+SUFFIX = ("_small" if DECODER == "small" else "") + (f"_{ENC_INIT}" if ENC_INIT else "")
+TABLE = SMALL if DECODER == "small" else CONFIGS
 OUT = Path(f"experiments/outputs/s1_bigdec_yield{SUFFIX}")
 
 
@@ -48,7 +66,7 @@ def main() -> None:
 
     OUT.mkdir(parents=True, exist_ok=True)
     for name in sys.argv[1:] or list(CONFIGS):
-        config = u.unified(load_config(CONFIGS[name]), name)
+        config = u.unified(load_config(TABLE[name]), name)
         config.adaptive.results_subdir = f"stage1_bigdec{SUFFIX}/{name}"
         if ENC_INIT:
             config.encoder.init = ENC_INIT
@@ -58,16 +76,19 @@ def main() -> None:
         if os.environ.get("S1_SMOKE"):  # local smoke test only
             config.train.epochs = 20
             config.adaptive.results_subdir = f"_smoke/stage1_bigdec{SUFFIX}/{name}"
+        started = time.perf_counter()
         sweep = run_adaptive_sweep(config)
+        seconds = time.perf_counter() - started
         summary = json.loads((Path(config.train.results_dir) / config.adaptive.results_subdir / "stage1"
                               / config.adaptive.summary_name).read_text())
         ref = summary.get("reference", {})
         record = {
             "surface": name,
-            "config": CONFIGS[name],
+            "config": TABLE[name],
             "hidden_dims": list(config.model.hidden_dims),
             "lambda_param": config.loss.lambda_param,
             "encoder_init": config.encoder.init,
+            "seconds": seconds,
             "device": config.train.device,
             "old_n_64x64": OLD_N[name],
             "selected_n": sweep.selected_n,

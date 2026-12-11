@@ -194,3 +194,40 @@ Results back to the Mac:
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/experiments/outputs/s1_bigdec_yield_equal experiments/outputs/
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/yield_benchmarks/stage1_bigdec_equal results/yield_benchmarks/
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/stage1_bigdec_equal results/   # vm25, vm100, hill, rh2, rh3 checkpoints
+
+## DEC-CMP: [64, 64] vs bigger decoder, both with the equal start (RESEARCH_LOG 128, Vera CPU)
+
+Stage 1 sweeps only (no PySR). Already done: Feynman L1, set a and 6 yield
+surfaces with the bigger decoder + equal start (BIGDEC-EQ). New: [64, 64] +
+equal start everywhere, bigger + equal start on Feynman original / L2 / L3
+and Yld2004.
+
+From the Mac (data; skipped if already there):
+
+    rsync -av data/feynman_all/ vera2.c3se.chalmers.se:Invariant-Generator/data/feynman_all/
+    rsync -av data/feynman_redundant/ vera2.c3se.chalmers.se:Invariant-Generator/data/feynman_redundant/
+    rsync -av data/yield_benchmarks/ vera2.c3se.chalmers.se:Invariant-Generator/data/yield_benchmarks/
+
+On Vera (one sbatch per line; S = small [64, 64], B = bigger):
+
+    cd ~/Invariant-Generator && git pull && git log --oneline -1 && mkdir -p cluster/logs
+    export PYTHON=cluster/vera/python THREADS=4
+    S=configs/s1_bigdec/feynman_small_equal.toml; B=configs/s1_bigdec/feynman_l1_bigdec_equal.toml
+    CONFIG=$S RUN=fey_orig_s1_small_equal TASKS=cluster/tasks_fey.txt DATA_DIR=data/feynman_all sbatch -A C3SE2026-1-12 -p vera -c 4 -t 24:00:00 --array=1-119%40 cluster/stage1_sweep_array.sbatch
+    CONFIG=$B RUN=fey_orig_s1_bigdec_equal TASKS=cluster/tasks_fey.txt DATA_DIR=data/feynman_all sbatch -A C3SE2026-1-12 -p vera -c 4 -t 24:00:00 --array=1-119%40 cluster/stage1_sweep_array.sbatch
+    CONFIG=$S RUN=fey_l1_s1_small_equal TASKS=cluster/tasks_s1_l1.txt LEVEL=L1 sbatch -A C3SE2026-1-12 -p vera -c 4 -t 24:00:00 --array=1-119%40 cluster/stage1_sweep_array.sbatch
+    CONFIG=$S RUN=fey_l2_s1_small_equal TASKS=cluster/tasks_l2.txt LEVEL=L2 sbatch -A C3SE2026-1-12 -p vera -c 4 -t 24:00:00 --array=1-119%40 cluster/stage1_sweep_array.sbatch
+    CONFIG=$B RUN=fey_l2_s1_bigdec_equal TASKS=cluster/tasks_l2.txt LEVEL=L2 sbatch -A C3SE2026-1-12 -p vera -c 4 -t 24:00:00 --array=1-119%40 cluster/stage1_sweep_array.sbatch
+    CONFIG=$S RUN=fey_l3_s1_small_equal TASKS=cluster/tasks_l3.txt LEVEL=L3 sbatch -A C3SE2026-1-12 -p vera -c 4 -t 24:00:00 --array=1-119%40 cluster/stage1_sweep_array.sbatch
+    CONFIG=$B RUN=fey_l3_s1_bigdec_equal TASKS=cluster/tasks_l3.txt LEVEL=L3 sbatch -A C3SE2026-1-12 -p vera -c 4 -t 24:00:00 --array=1-119%40 cluster/stage1_sweep_array.sbatch
+    CONFIG=configs/s1_bigdec/sa_small_equal.toml RUN=sa_s1_small_equal TASKS=cluster/tasks_s1_sa.txt DATA_DIR=data/synthetic/sa sbatch -A C3SE2026-1-12 -p vera -c 4 -t 24:00:00 --array=1-70%40 cluster/stage1_sweep_array.sbatch
+    S1_DECODER=small S1_ENC_INIT=equal sbatch -A C3SE2026-1-12 -p vera -c 8 -t 2-00:00:00 --array=1-7 cluster/s1_bigdec_yield.sbatch
+    S1_ENC_INIT=equal sbatch -A C3SE2026-1-12 -p vera -c 8 -t 2-00:00:00 --array=7 cluster/s1_bigdec_yield.sbatch
+
+Results back to the Mac:
+
+    V=vera2.c3se.chalmers.se:Invariant-Generator
+    rsync -av $V/results/feynman_benchmark/fey_orig_s1_small_equal $V/results/feynman_benchmark/fey_orig_s1_bigdec_equal $V/results/feynman_benchmark/fey_l1_s1_small_equal $V/results/feynman_benchmark/fey_l2_s1_small_equal $V/results/feynman_benchmark/fey_l2_s1_bigdec_equal $V/results/feynman_benchmark/fey_l3_s1_small_equal $V/results/feynman_benchmark/fey_l3_s1_bigdec_equal $V/results/feynman_benchmark/sa_s1_small_equal results/feynman_benchmark/
+    rsync -av $V/experiments/outputs/s1_bigdec_yield_small_equal $V/experiments/outputs/s1_bigdec_yield_equal experiments/outputs/
+    rsync -av $V/results/stage1_bigdec_small_equal $V/results/stage1_bigdec_equal results/
+    rsync -av $V/results/yield_benchmarks/stage1_bigdec_small_equal $V/results/yield_benchmarks/stage1_bigdec_equal results/yield_benchmarks/

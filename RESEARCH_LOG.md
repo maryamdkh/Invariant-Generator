@@ -2899,3 +2899,50 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   (HILL ladder A rows, CB/YLD-A, SA-A, FEY-A and FEY-L1/L2/L3-A); baselines
   (PySR alone, distillation, sparse linear, library) are unaffected.
   Untested so far with the new network: Feynman original, L2, L3, Yld2004.
+
+## 128. DEC-CMP: does the bigger decoder help? And our n rule vs Knut's single utol (2026-12-11)
+
+- Author: answer honestly, without favouring either decoder, whether the
+  bigger decoder does any good; and compare our n rule with Knut's single
+  utol rule on the new results. Single seed (seeds are a separate question).
+  Entry 127's "adopt" is withdrawn as a decision: decoder size is open until
+  this is done (configs/final/ stays as files only).
+- Confound found: bigger + equal start was compared with [64, 64] + random
+  start, so decoder and start changed together. The missing cell is
+  [64, 64] + equal start.
+- Design (Stage 1 sweeps, every n, both targets for Feynman; Vera CPU;
+  steps in `cluster/README.md` DEC-CMP):
+  | data | [64,64] random | [64,64] equal | bigger random | bigger equal |
+  |---|---|---|---|---|
+  | Feynman original | pipeline only | NEW | - | NEW |
+  | Feynman L1 | done (fey_l1_s1) | NEW | done | done |
+  | Feynman L2, L3 | pipeline only | NEW | - | NEW |
+  | set a | done (sa_s1) | NEW | done | done |
+  | yield 6 + Yld2004 | done (unified_rule_yield) | NEW | 6 done | 6 done, Yld2004 NEW |
+  New configs: `configs/s1_bigdec/feynman_small_equal.toml`,
+  `sa_small_equal.toml` (only init changed from the [64, 64] configs, so
+  [64, 64] keeps its L2 = 0 on Feynman / set a / CB / Yld, 1e-6 on the Hill
+  ladder), `configs/s1_bigdec/yld2004_2090T3.toml` (bigger decoder).
+  `s1_bigdec_yield.py`: `S1_DECODER=small` (original configs), yld2004,
+  wall time per surface. Feynman sweeps record seconds per target.
+- Correct n (fixed before the runs): Feynman L1, L2, L3: n* of
+  `fey_l1_s1_analysis.json` (same groups at every level); original inputs:
+  n* if n* < d else no reduction; set a: true groups (no reduction if = d);
+  yield: the [64, 64] n (vm, hill, rh: 1; cb2001: 2; yld2004: 4) plus A
+  found (e_A < 0.02) in the selected restart.
+- Question 1, decoder (fixed before the runs): compare [64, 64] + equal with
+  bigger + equal. Stage 1 score = correct n per dataset; then Stage 2 only
+  (no PySR) on both, and PySR only on equations whose PySR input (snapped
+  rows) differs between the two. The bigger decoder "does good" only if it
+  recovers more equations, weighed against its training time (seconds
+  recorded).
+- Question 2, rule (fixed before the runs): on the same saved curves, per
+  decoder / start cell, replay (a) our frozen rule (2x reference, floor
+  1e-3, knee 1.25 with last-n check, gate 0.04 on Feynman only) and (b)
+  Knut's rule: smallest n with train and val NRMSE <= utol, no reduction if
+  none (as in `s1_bigdec_replay.py` utol_rule). utol value: one number for
+  all data, chosen on the 21 L1 dev equations (the set that fixed 1.25),
+  then frozen; also report each dataset's best utol in hindsight (upper
+  bound for utol) and how much the best value differs between datasets.
+  Then PySR on equations where the two rules give different PySR inputs.
+- Status: ready for Vera.
