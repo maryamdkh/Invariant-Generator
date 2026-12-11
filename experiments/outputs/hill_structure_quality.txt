@@ -45,3 +45,25 @@ Relative error after the best scale factor (0 = exact). val = Stage 1 validation
   rh2    n=1 seed043: val 0.0055  e_A 0.053  e_z 0.001
   rh2    n=1 seed044: val 0.0231  e_A 0.301  e_z 0.006
 
+== results/stage1_bigdec_equal
+  vm25   reference: val 0.0033  e_A 0.164
+  vm25   n=1 seed042: val 0.0012  e_A 0.003  e_z 0.000
+  vm25   n=1 seed043: val 0.0012  e_A 0.000  e_z 0.000
+  vm25   n=1 seed044: val 0.0007  e_A 0.000  e_z 0.000
+  vm100  reference: val 0.0025  e_A 0.151
+  vm100  n=1 seed042: val 0.0012  e_A 0.003  e_z 0.000
+  vm100  n=1 seed043: val 0.0012  e_A 0.000  e_z 0.000
+  vm100  n=1 seed044: val 0.0011  e_A 0.001  e_z 0.000
+  hill   reference: val 0.0054  e_A 0.332
+  hill   n=1 seed042: val 0.0681  e_A 0.190  e_z 0.013
+  hill   n=1 seed043: val 0.0010  e_A 0.000  e_z 0.000
+  hill   n=1 seed044: val 0.0012  e_A 0.000  e_z 0.000
+  rh3    reference: val 0.0070  e_A 0.439
+  rh3    n=1 seed042: val 0.0634  e_A 0.221  e_z 0.014
+  rh3    n=1 seed043: val 0.0005  e_A 0.000  e_z 0.000
+  rh3    n=1 seed044: val 0.0010  e_A 0.000  e_z 0.000
+  rh2    reference: val 0.0044  e_A 0.589
+  rh2    n=1 seed042: val 0.0173  e_A 0.340  e_z 0.004
+  rh2    n=1 seed043: val 0.0073  e_A 0.049  e_z 0.002
+  rh2    n=1 seed044: val 0.0073  e_A 0.051  e_z 0.002
+

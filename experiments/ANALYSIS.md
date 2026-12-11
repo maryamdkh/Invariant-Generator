@@ -1179,5 +1179,9 @@ Replay `experiments/outputs/s1_bigdec_equal_replay.txt`; frozen rule, 3 restarts
 - **Honest notes.** One seed. Differences of 2-3 on Feynman / set a are within what we treat as
   noise; claiming "no cost" would need more seeds. A of the selected hill / rh3 restarts still to
   be measured (checkpoints not yet copied); the val values match the found-A runs.
+- **A check.** Every equal-start restart finds the exact Hill tensor (e_A 0.000-0.001 on hill,
+  rh3, vm25, vm100); Stage 1 selects one of them. The only misses are restart 0, started from the
+  reference network (e_A 0.19-0.22 on hill and rh3), which loses on val. rh2 (plane stress)
+  stays at e_A ~0.05 with every setting, a limit of the 2D data.
 - **Contribution supported.** One network setting (bigger decoder + equal encoder start) works
   for yield, Feynman and set a with the frozen rule, answering the decoder-size question.

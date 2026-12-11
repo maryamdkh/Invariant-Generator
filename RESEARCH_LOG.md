@@ -2869,3 +2869,13 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   `results/stage1_bigdec_equal/` on Vera were not in the rsync list; fixed
   in `cluster/README.md`). val 0.0010 / 0.0005 matches the found-A runs of
   entry 124.
+- A check (2026-12-11, `hill_structure_quality.py` on stage1_unify,
+  stage1_bigdec, stage1_bigdec_equal; `experiments/outputs/hill_structure_quality.txt`),
+  e_A at n = 1 per restart (42 = reference init, 43-44 = equal start):
+  vm25 0.003 / 0.000 / 0.000; vm100 0.003 / 0.000 / 0.001;
+  hill 0.190 / 0.000 / 0.000; rh3 0.221 / 0.000 / 0.000;
+  rh2 0.340 / 0.049 / 0.051. Selected restarts: hill 43, rh3 43 (exact A).
+  Every equal-start restart finds A; the only misses are restart 0 from the
+  reference network (wrong-A basin on hill and rh3), which selection by val
+  drops. rh2 (plane stress) never gets below e_A ~0.045 with any decoder or
+  start (best [64, 64] 0.045), so that floor is the data, not the start.
