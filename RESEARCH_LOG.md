@@ -2837,3 +2837,35 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   0.0044): the knee 0.0040 <= 1.25 x 0.0028 fails narrowly, and the n = 3
   best is the reference-init restart, not an equal-start one. One run; the
   n = 2 vs 3 call on cb2001 sits on the knee margin. Wait for Vera.
+
+## 126. BIGDEC-EQ result: bigger decoder + equal encoder start, full Stage 1 (2026-12-11)
+
+- Ran on Vera CPU at a163dc5 (a first submission ran on old code fdb0a48:
+  sweeps failed on missing configs, yield reran the random start; that
+  rerun was moved to ~/vera_backup on Vera, not used). Replay:
+  `experiments/probes/s1_bigdec_replay.py` (now with a "bigeq" column),
+  output `experiments/outputs/s1_bigdec_equal_replay.txt`.
+- Yield (frozen rule, gate off), selected n and val at that n:
+  vm25 1 (0.0007; random start 0.0026), vm100 1 (0.0011; 0.0015),
+  hill 1 (0.0010; random start picked no n, n = 1 val 0.0108),
+  rh2 1 (0.0073; 0.0055), rh3 1 (0.0005; random start picked n = 2,
+  n = 1 val 0.0115), cb2001 2 (0.0021; 0.0032). All six now match the
+  [64, 64] choice, with lower n = 1 error than [64, 64] on vm25, vm100,
+  hill, rh3 (0.0020, 0.0020, 0.0030, 0.0032). (The local cb2001 run of
+  entry 125 picked n = 3 on the knee margin; Vera picks n = 2.)
+- Feynman L1 frozen rule correct n: [64, 64] 98, bigger 105, bigger+equal
+  102/119 (dev 15, 17, 16/21). Set a: 63, 68, 66/70. bigger vs bigger+equal
+  same n in 112/119 and 68/70. The changes are on the knee margin: e.g.
+  I_16_6 val(3)/val(4) = 0.0028/0.0022 = 1.27 > 1.25 -> n = 4 (want 3);
+  I_12_2 0.0041/0.0032; sa_d08_03 0.0032/0.0020. One clear training miss:
+  III_4_33 n = 4 best of 3 restarts 0.0103 vs 0.0012. Newly correct 2,
+  newly wrong 5 (Feynman), 0 / 2 (set a). Curves at small n are nearly the
+  same because restart 0 (reference initialization) is often the best.
+  utol 0.02: 89/119 and 48/70 (same as random start).
+- Meaning: the equal start fixes the yield problem completely and is
+  neutral-to-slightly-worse on Feynman / set a (-3 and -2, single seed,
+  knee-margin flips; project rule: +-2 is noise). Still above [64, 64].
+- Missing: A quality of the selected hill / rh3 restarts (checkpoints in
+  `results/stage1_bigdec_equal/` on Vera were not in the rsync list; fixed
+  in `cluster/README.md`). val 0.0010 / 0.0005 matches the found-A runs of
+  entry 124.

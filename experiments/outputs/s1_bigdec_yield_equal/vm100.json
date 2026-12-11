@@ -1,0 +1,31 @@
+{
+ "surface": "vm100",
+ "config": "configs/s1_bigdec/vm100.toml",
+ "hidden_dims": [
+  256,
+  256,
+  256
+ ],
+ "lambda_param": 1e-06,
+ "encoder_init": "equal",
+ "device": "cpu",
+ "old_n_64x64": 1,
+ "selected_n": 1,
+ "metric": "nrmse",
+ "reference": {
+  "train": 0.0026106054971420925,
+  "val": 0.002518984966463807
+ },
+ "runs": [
+  {
+   "n": 1,
+   "train": 0.0011072510169441263,
+   "val": 0.0011290252588088336
+  },
+  {
+   "n": 2,
+   "train": 0.004270841115476712,
+   "val": 0.003868584622654805
+  }
+ ]
+}

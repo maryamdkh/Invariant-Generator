@@ -1,0 +1,31 @@
+{
+ "surface": "hill",
+ "config": "configs/s1_bigdec/hill.toml",
+ "hidden_dims": [
+  256,
+  256,
+  256
+ ],
+ "lambda_param": 1e-06,
+ "encoder_init": "equal",
+ "device": "cpu",
+ "old_n_64x64": 1,
+ "selected_n": 1,
+ "metric": "nrmse",
+ "reference": {
+  "train": 0.005381661026121366,
+  "val": 0.0053925611351376915
+ },
+ "runs": [
+  {
+   "n": 1,
+   "train": 0.0010681084932934557,
+   "val": 0.0010327835046372118
+  },
+  {
+   "n": 2,
+   "train": 0.015333191250680046,
+   "val": 0.015810782378110087
+  }
+ ]
+}

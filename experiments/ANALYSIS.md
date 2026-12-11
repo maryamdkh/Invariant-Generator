@@ -1157,3 +1157,27 @@ Probe `experiments/probes/bigdec_start_probe.py`, outputs `experiments/outputs/b
 - **Contribution supported.** A simple, data-independent initialization makes the
   structure tensors reproducible across starts (no extra stage or loss), which removes the
   decoder-size sensitivity found in RESEARCH_LOG 121.
+
+## Does the equal encoder start fix the bigger decoder inside the full Stage 1? (RESEARCH_LOG 126)
+
+Replay `experiments/outputs/s1_bigdec_equal_replay.txt`; frozen rule, 3 restarts (restart 0 from the reference).
+
+| data | [64, 64] | [256x3] random start | [256x3] equal start |
+|---|---|---|---|
+| yield: n same as [64, 64] | - | 4/6 (hill no n, rh3 n = 2) | **6/6** |
+| hill / rh3 val at n = 1 | 0.0030 / 0.0032 | 0.0108 / 0.0115 | **0.0010 / 0.0005** |
+| Feynman L1 correct n | 98/119 | 105/119 | 102/119 |
+| set a correct n | 63/70 | 68/70 | 66/70 |
+
+- **Meaning.** With the equal start the bigger decoder no longer breaks the yield surfaces: every
+  surface gets the same n as with [64, 64], and the n = 1 fit on hill and rh3 is 3-6x better
+  than [64, 64]. On Feynman and set a the bigger decoder stays better than [64, 64]; the equal
+  start costs 3 and 2 equations against the random start.
+- **Why.** The yield gain is the mechanism of entry 124 (no invariant, in particular I11, starts
+  with a near-zero weight). On Feynman the changed picks sit on the knee margin (ratio 1.26-1.6
+  vs threshold 1.25) with one clear training miss; they are not a systematic failure.
+- **Honest notes.** One seed. Differences of 2-3 on Feynman / set a are within what we treat as
+  noise; claiming "no cost" would need more seeds. A of the selected hill / rh3 restarts still to
+  be measured (checkpoints not yet copied); the val values match the found-A runs.
+- **Contribution supported.** One network setting (bigger decoder + equal encoder start) works
+  for yield, Feynman and set a with the frozen rule, answering the decoder-size question.

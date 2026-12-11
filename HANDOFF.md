@@ -104,6 +104,8 @@ Bigger decoder + A (entries 121-124): decoder L2 does not help; the encoder's
 random start decides. Equal-weight encoder start finds A in 20/20 runs (hill,
 rh3, vm25 bigger; hill [64, 64]). Next: opt-in `init = "equal"`, test n > 1,
 Feynman, reference-init interplay.
+BIGDEC-EQ done (entry 126): yield 6/6 same n as [64, 64]; Feynman 102/119,
+set a 66/70 (random start 105, 68; knee-margin flips). Author decides.
 
 ## Next steps (agreed)
 

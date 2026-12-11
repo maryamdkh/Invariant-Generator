@@ -193,3 +193,4 @@ Results back to the Mac:
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/fey_l1_s1_bigdec_equal vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/sa_s1_bigdec_equal results/feynman_benchmark/
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/experiments/outputs/s1_bigdec_yield_equal experiments/outputs/
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/yield_benchmarks/stage1_bigdec_equal results/yield_benchmarks/
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/stage1_bigdec_equal results/   # vm25, vm100, hill, rh2, rh3 checkpoints

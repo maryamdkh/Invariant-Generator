@@ -16,6 +16,10 @@ error, and the error-ratio gap (val(n)/reference for sizes with enough
 variables vs sizes missing one).
 
     uv run python experiments/probes/s1_bigdec_replay.py > experiments/outputs/s1_bigdec_replay.txt
+
+BIGDEC-EQ (RESEARCH_LOG 126): a third decoder column "bigeq" (bigger decoder +
+equal encoder start, *_equal runs) is added when those results exist:
+    uv run python experiments/probes/s1_bigdec_replay.py > experiments/outputs/s1_bigdec_equal_replay.txt
 """
 from __future__ import annotations
 
@@ -29,8 +33,8 @@ import stage1_rule_replay as r  # noqa: E402
 
 ROOT = Path("results/feynman_benchmark")
 RUNS = {
-    "fey": {"64x64": "fey_l1_s1", "bigdec": "fey_l1_s1_bigdec"},
-    "sa": {"64x64": "sa_s1", "bigdec": "sa_s1_bigdec"},
+    "fey": {"64x64": "fey_l1_s1", "bigdec": "fey_l1_s1_bigdec", "bigeq": "fey_l1_s1_bigdec_equal"},
+    "sa": {"64x64": "sa_s1", "bigdec": "sa_s1_bigdec", "bigeq": "sa_s1_bigdec_equal"},
 }
 UTOLS = [1e-3, 3e-3, 5e-3, 1e-2, 2e-2, 4e-2]
 FROZEN = dict(factor=2.0, floor=1e-3, knee=1.25, last_check=True)
@@ -112,11 +116,12 @@ def section(kind: str, gate, say) -> None:
     say("=" * 78)
     say({"fey": "FEYNMAN L1 (correct n = n*)", "sa": "SYNTHETIC SET A (correct n = true groups)"}[kind])
     data = {dec: load(kind, dec) for dec in RUNS[kind]}
-    common = sorted(set(data["64x64"]) & set(data["bigdec"]))
-    say(f"  curves: 64x64 {len(data['64x64'])}, bigdec {len(data['bigdec'])}, both {len(common)}")
+    data = {dec: v for dec, v in data.items() if v}
+    common = sorted(set.intersection(*(set(v) for v in data.values())))
+    say(f"  curves: {', '.join(f'{dec} {len(v)}' for dec, v in data.items())}, all {len(common)}")
     if not common:
         return
-    for dec in RUNS[kind]:
+    for dec in data:
         sub = {eq: data[dec][eq] for eq in common}
         m = next(iter(sub.values()))["s1"]["metric"]
         refs = [d["s1"]["reference"]["test_metrics"][m] for d in sub.values()]
@@ -139,9 +144,19 @@ def section(kind: str, gate, say) -> None:
         say(f"    ratio val(n)/reference: enough variables median {med(enough)} (n={len(enough)}), "
             f"missing median {med(missing)} (n={len(missing)})")
     rule = dict(FROZEN, gate=gate)
-    same = sum(r.replay(data["64x64"][eq]["s1"], data["64x64"][eq]["inputs"] - 1, **rule)
-               == r.replay(data["bigdec"][eq]["s1"], data["bigdec"][eq]["inputs"] - 1, **rule) for eq in common)
-    say(f"\n  frozen rule picks the same n with both decoders: {same}/{len(common)}")
+    pick = {dec: {eq: r.replay(data[dec][eq]["s1"], data[dec][eq]["inputs"] - 1, **rule) for eq in common}
+            for dec in data}
+    decs = list(data)
+    for i, a in enumerate(decs):
+        for b in decs[i + 1:]:
+            same = sum(pick[a][eq] == pick[b][eq] for eq in common)
+            say(f"\n  frozen rule picks the same n, {a} vs {b}: {same}/{len(common)}")
+    if "bigeq" in pick and "bigdec" in pick:
+        won = [eq for eq in common if pick["bigeq"][eq] == data["bigeq"][eq]["want"] != pick["bigdec"][eq]]
+        lost = [eq for eq in common if pick["bigdec"][eq] == data["bigdec"][eq]["want"] != pick["bigeq"][eq]]
+        say(f"  bigeq vs bigdec: newly correct {len(won)} {won}")
+        say(f"                   newly wrong   {len(lost)} "
+            f"{[(eq, data['bigeq'][eq]['want'], pick['bigdec'][eq], pick['bigeq'][eq]) for eq in lost]}")
 
 
 def yield_section(say) -> None:
@@ -158,6 +173,11 @@ def yield_section(say) -> None:
             f"{[(n, round(v, 4)) for n, v in old['curve']]}")
         say(f"  {' ' * len(name)}  bigdec n {new['selected_n']} ref {new['reference']['val']:.4f} curve "
             f"{[(x['n'], round(x['val'], 4)) for x in new['runs']]}")
+        eq_p = Path(f"experiments/outputs/s1_bigdec_yield_equal/{name}.json")
+        if eq_p.exists():
+            e = json.loads(eq_p.read_text())
+            say(f"  {' ' * len(name)}  bigeq  n {e['selected_n']} ref {e['reference']['val']:.4f} curve "
+                f"{[(x['n'], round(x['val'], 4)) for x in e['runs']]}")
 
 
 def main() -> None:
