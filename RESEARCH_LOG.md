@@ -2879,3 +2879,23 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   reference network (wrong-A basin on hill and rh3), which selection by val
   drops. rh2 (plane stress) never gets below e_A ~0.045 with any decoder or
   start (best [64, 64] 0.045), so that floor is the data, not the start.
+
+## 127. Decision: bigger decoder + equal encoder start is the single network setting (2026-12-11)
+
+- Author decision after entry 126: adopt [256, 256, 256], decoder L2 1e-6,
+  `encoder.init = "equal"` for all data (yield, Feynman, set a), without
+  more seeds first. Stage 1 rule numbers unchanged.
+- No shared-code default changed: old configs (incl. the Hill ladder and
+  `configs/adaptive_encoder_rotated_hill.toml`) are untouched, so earlier
+  results stay reproducible. New configs:
+  `configs/final/feynman.toml` (= feynman_redundant_linear_knee_signed_gate
+  + network), `configs/final/sa.toml` (= unified_rule_sa + network),
+  `configs/final/yield/{vm25,vm100,hill,rh2,rh3,cb2001,yld2004}.toml`
+  (= hill_ladder / cb / yld configs + network + the unified Stage 1 rule
+  written into [adaptive]; checked equal to `unified_rule_yield.unified()`
+  field by field; device cpu; outputs under results_subdir `final/`).
+- `experiments/STAGE1_RULE.md` section 4 updated.
+- Consequence: every "ours" paper row must be rerun with the final configs
+  (HILL ladder A rows, CB/YLD-A, SA-A, FEY-A and FEY-L1/L2/L3-A); baselines
+  (PySR alone, distillation, sparse linear, library) are unaffected.
+  Untested so far with the new network: Feynman original, L2, L3, Yld2004.

@@ -191,7 +191,8 @@ level). Probe `experiments/probes/r_justification.py`.
 | Restarts per n | 3 (restart 0 reference-initialized) | same | same |
 | Stage 1 target | log y / y / log(-y) by reference | y | log y / y / log(-y) by reference |
 | Fit gate 0.04 | **on** | off | off |
-| MLP | [64, 64] | [64, 64] | [64, 64] |
+| MLP (final, 2026-12-11) | [256, 256, 256], L2 1e-6, encoder init equal | same | same |
+| MLP (results up to entry 126) | [64, 64] | [64, 64] | [64, 64] |
 
 Config keys (all opt-in in `src/invariant_generator/config.py`,
 `AdaptiveSweepConfig`; defaults reproduce the old behaviour, Hill check
@@ -205,6 +206,19 @@ Unified rule on set a: `configs/unified_rule_sa.toml` (as run, gate on;
 gate-off reruns of the 4 gated problems in
 `results/feynman_benchmark/unify_sa_nogate/`). Unified rule on yield
 surfaces: applied in memory by `experiments/probes/unified_rule_yield.py`.
+
+### Final network (author decision 2026-12-11, RESEARCH_LOG 124-127)
+
+Decoder [256, 256, 256] with decoder L2 1e-6, and the encoder starts with
+all weights equal (1/sqrt(d), `encoder.init = "equal"`) instead of random.
+Why: with a random start the bigger decoder misses the Hill structure
+tensor in 2-3 of 5 starts (the encoder weight on I11 can start near zero);
+with the equal start every start finds it (20/20, entry 124), and the full
+Stage 1 gives the same n as [64, 64] on all 6 yield surfaces with the exact
+Hill tensor in the selected restart (entry 126). Feynman L1 correct n 102/119
+([64, 64] 98), set a 66/70 (63). Rule numbers unchanged.
+Configs: `configs/final/feynman.toml`, `configs/final/sa.toml`,
+`configs/final/yield/<surface>.toml` (unified rule written into the config).
 
 ## 5. Results of the unified rule
 
