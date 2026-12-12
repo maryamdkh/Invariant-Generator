@@ -1183,5 +1183,62 @@ Replay `experiments/outputs/s1_bigdec_equal_replay.txt`; frozen rule, 3 restarts
   rh3, vm25, vm100); Stage 1 selects one of them. The only misses are restart 0, started from the
   reference network (e_A 0.19-0.22 on hill and rh3), which loses on val. rh2 (plane stress)
   stays at e_A ~0.05 with every setting, a limit of the 2D data.
-- **Contribution supported.** One network setting (bigger decoder + equal encoder start) works
-  for yield, Feynman and set a with the frozen rule, answering the decoder-size question.
+- **Contribution supported.** Bigger decoder + equal encoder start works for yield, Feynman L1
+  and set a with the frozen rule. (Superseded for the decoder question by DEC-CMP below: this
+  table changed decoder and start together.)
+
+## DEC-CMP: does the bigger decoder help, and our n rule vs Knut's single utol (RESEARCH_LOG 129)
+
+Replay `experiments/outputs/dec_cmp_replay.txt` (probe `experiments/probes/dec_cmp_replay.py`), Stage 1
+only, one seed, saved curves. Correct n fixed in advance (entry 128). Both decoders with the equal start.
+
+| data | N | ours [64,64] | ours bigger | utol@dev [64,64] | utol@dev bigger | utol best-in-hindsight [64,64] / bigger |
+|---|---|---|---|---|---|---|
+| Feynman original | 119 | 114 | 118 | 95 | 103 | 111 / 113 |
+| Feynman L1 | 119 | 98 | 102 | 83 | 89 | 84 / 89 |
+| Feynman L2 | 119 | 91 | 92 | 73 | 70 | 75 / 75 |
+| Feynman L3 | 119 | 98 | 99 | 74 | 76 | 77 / 81 |
+| set a | 70 | 62 | 66 | 43 | 48 | 46 / 48 |
+| yield (7) | 7 | 7 | 6 (yld2004 3 vs 4) | 6 | 5 | 6 / 6 |
+| **total** | 553 | **470** | **483** | 374 | 391 | 399 / 412 |
+| Stage 1 CPU hours (Feynman + set a) | | 146 | 291 | | | |
+
+**Q1, decoder.**
+- **Meaning.** With the start held fixed, the bigger decoder gets 13 more correct n of 553 (2.4%) at
+  2.0x the training time. The gain comes from Feynman original (+4), L1 (+4) and set a (+4); L2
+  (+1) and L3 (+1) are a tie. Picks differ on 61 cases, in both directions (bigger only correct 37,
+  [64, 64] only correct 24).
+- **Why.** The bigger decoder fits better (median reference val: original 0.0025 vs 0.0043, L1 0.0059
+  vs 0.0080). On the original inputs the [64, 64] misses are training misses at n = n* (e.g. test_3
+  n = 3 val 0.10 vs reference 0.003); the bigger decoder reaches the reference there. On L2 / L3
+  the flips are knee-margin cases both ways, so they cancel.
+- **A.** The equal start, not the decoder, decides A: [64, 64] + equal finds the exact Hill tensor on
+  every restart of vm25, vm100, hill, rh3 (e_A 0.000-0.006, even restart 0); bigger + equal also
+  (except its restart 0). rh2 stays ~0.04-0.05 for both. `experiments/outputs/hill_structure_quality.txt`.
+- **Honest notes.** One seed; 61 flips with net +13 is a small, not a decisive, effect. Stage 1 only:
+  whether the 37 / 24 differing cases change what PySR recovers is not yet measured. yld2004's
+  "correct n" (4) was defined as the [64, 64] answer, so that row is biased toward [64, 64]; the
+  bigger decoder picks 3 with a reference val twice as good (0.028 vs 0.058), so yld2004 is open
+  until Stage 2 / PySR. Yield timing exists only for yld2004 (1.0 h vs 1.8 h).
+- **Contribution supported.** The method does not depend on the bigger decoder: [64, 64] + equal start
+  gives the same yield result and nearly the same Feynman result. The bigger decoder is a small,
+  costly improvement in Stage 1, worth keeping only if PySR confirms it.
+
+**Q2, our rule vs Knut's single utol** (smallest n with train and val NRMSE <= utol, no reduction if none).
+- **Meaning.** Our rule beats the single utol on every dataset and both decoders: 470 vs 374 ([64, 64])
+  and 483 vs 391 (bigger) correct n of 553. It beats even utol with the best value chosen per
+  dataset in hindsight (399 / 412), which no real user could pick.
+- **Why.** The best utol moves with the dataset: 0.0025-0.006 on original Feynman, 0.02 on L1 and set
+  a, 0.03-0.05 on L2 / L3, 0.03-0.06 on yield; no single value fits all. A fixed absolute tolerance
+  ignores how well the data can be fitted at all; our threshold is relative to the reference. With
+  utol 0.02 the original inputs get reduced when they should not (15-22 cases) and the redundant
+  levels either stop too early (n too small, 14-21) or never reduce (reference above utol, 15-32).
+  On the 21 L1 dev equations utol reaches 10/21, our rule 15-17/21.
+- **Knut's point that a bigger decoder helps utol.** Partly true: +17 correct n (374 -> 391). The gap to
+  our rule stays at ~92.
+- **Honest notes.** utol grid 10 per decade (0.001-0.1); one seed; the dev set is the one that set our
+  knee 1.25, which is the fairest choice available but was also used to set our rule. PySR on the
+  cases where the two rules give different inputs not yet run; with gaps of 15-25 per dataset it
+  is a confirmation step, not the evidence.
+- **Contribution supported.** A relative, reference-based n rule with a knee is needed; a single
+  absolute error tolerance does not transfer across datasets, even with a stronger decoder.

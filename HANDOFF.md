@@ -109,6 +109,11 @@ set a 66/70 (random start 105, 68; knee-margin flips).
 Entry 127 adopt WITHDRAWN (entry 128): bigger decoder vs [64, 64] is open
 (confound: start changed too). DEC-CMP (entry 128) runs [64, 64] + equal and
 the missing levels; also compares our n rule with Knut's utol.
+DEC-CMP Stage 1 done (entry 129): our rule beats Knut's single utol on every
+dataset (470 / 483 vs 374 / 391 correct n of 553; even best-in-hindsight utol
+399 / 412). Bigger decoder +13 / 553 at 2x time, flips both ways; [64, 64] +
+equal finds A too. Decoder still open: next is Stage 2 + PySR on the 61
+differing cases and yld2004 (bigger picks 3, [64, 64] 4).
 
 ## Next steps (agreed)
 

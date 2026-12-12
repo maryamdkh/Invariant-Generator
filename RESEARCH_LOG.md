@@ -2946,3 +2946,29 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   bound for utol) and how much the best value differs between datasets.
   Then PySR on equations where the two rules give different PySR inputs.
 - Status: ready for Vera.
+
+## 129. DEC-CMP result: decoder and rule (2026-12-12)
+
+- Done: all DEC-CMP Stage 1 sweeps on Vera (jobs 10942318, 10942366-10942382, all COMPLETED),
+  copied to the Mac. New probe `experiments/probes/dec_cmp_replay.py` replays both rules on the
+  saved curves (uses each target's n_max; n >= inputs counts as no reduction, only I_6_2a);
+  output `experiments/outputs/dec_cmp_replay.txt`. A check rerun with
+  `results/stage1_bigdec_small_equal` (`experiments/outputs/hill_structure_quality.txt`).
+  Check: L1 frozen-rule numbers reproduce entry 126 (98 / 105 / 102).
+- Q1 (equal start both): correct n [64, 64] vs bigger: original 114/118, L1 98/102, L2 91/92,
+  L3 98/99 (of 119), set a 62/66 (of 70), yield 7/6 of 7 (yld2004: bigger picks 3, "correct" 4 is
+  the [64, 64] answer). Total 470 vs 483 of 553; picks differ on 61 (bigger-only correct 37,
+  [64, 64]-only 24). Stage 1 CPU hours Feynman + set a: 146 vs 291 (2.0x).
+  A: [64, 64] + equal finds the exact tensor on all restarts of vm25/vm100/hill/rh3 (e_A <= 0.006);
+  rh2 0.04 (as before).
+- Q2: utol chosen on 21 L1 dev: 0.032 ([64, 64]), 0.020 (bigger); dev 10/21 vs ours 16/21.
+  ours vs utol@dev: 470 vs 374 ([64, 64]), 483 vs 391 (bigger). Best utol in hindsight per dataset:
+  399 / 412, still below ours on every dataset. Best utol range per dataset 0.0025 (orig) to 0.063
+  (yield); no common value.
+- Decision (by entry 128 criteria): Q2 answered at Stage 1: our rule, by 15-25 correct n per dataset.
+  Q1 not decided: +13 / 553 at 2x time, flips both ways, Stage 1 only. Next (planned in 128):
+  Stage 2 on both decoders for the 61 differing cases + yld2004, PySR where the snapped rows differ.
+  The method claim does not need the bigger decoder ([64, 64] + equal start gives the same yield
+  result).
+- Paths: `experiments/outputs/dec_cmp_replay.txt`, `experiments/ANALYSIS.md` (DEC-CMP section).
+

@@ -1,0 +1,31 @@
+{
+ "surface": "hill",
+ "config": "configs/hill_ladder/hill.toml",
+ "hidden_dims": [
+  64,
+  64
+ ],
+ "lambda_param": 1e-06,
+ "encoder_init": "equal",
+ "seconds": 8450.863766531926,
+ "device": "cpu",
+ "old_n_64x64": 1,
+ "selected_n": 1,
+ "metric": "nrmse",
+ "reference": {
+  "train": 0.0036348219217718952,
+  "val": 0.0046343425578300596
+ },
+ "runs": [
+  {
+   "n": 1,
+   "train": 0.0013791427674357307,
+   "val": 0.0013219130839052498
+  },
+  {
+   "n": 2,
+   "train": 0.005405791990672555,
+   "val": 0.006084387914875829
+  }
+ ]
+}

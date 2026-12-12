@@ -1,0 +1,31 @@
+{
+ "surface": "vm100",
+ "config": "configs/hill_ladder/vm100.toml",
+ "hidden_dims": [
+  64,
+  64
+ ],
+ "lambda_param": 1e-06,
+ "encoder_init": "equal",
+ "seconds": 7304.282868776005,
+ "device": "cpu",
+ "old_n_64x64": 1,
+ "selected_n": 1,
+ "metric": "nrmse",
+ "reference": {
+  "train": 0.002934369858828029,
+  "val": 0.002709070359205297
+ },
+ "runs": [
+  {
+   "n": 1,
+   "train": 0.001113533347313465,
+   "val": 0.0010587820734176807
+  },
+  {
+   "n": 2,
+   "train": 0.003797494003860716,
+   "val": 0.0036166065766448786
+  }
+ ]
+}

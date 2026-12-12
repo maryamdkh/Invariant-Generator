@@ -1,0 +1,111 @@
+======================================================================================
+utol chosen on the 21 L1 dev equations (per decoder cell, then frozen)
+  64 rand  : utol 0.015849 (dev 10/21, tied over 0.015849); our rule on dev 15/21
+  64 equal : utol 0.031623 (dev 10/21, tied over 0.031623); our rule on dev 16/21
+  big rand : utol 0.039811 (dev 10/21, tied over 0.039811); our rule on dev 17/21
+  big equal: utol 0.019953 (dev 10/21, tied over 0.019953); our rule on dev 16/21
+
+======================================================================================
+Correct n per dataset.  ours = frozen rule;  utol@dev = Knut, utol from L1 dev;
+utol best = Knut with the best utol for this dataset in hindsight (upper bound)
+  dataset      cell         N  ours  utol@dev  utol best  best utol range   hours
+  Feynman orig 64 equal   119   114        95        111  0.003981..0.005012   15.4
+  Feynman orig big equal  119   118       103        113  0.002512..0.00631   28.3
+  Feynman L1   64 rand    119    98        77         84  0.019953          33.3
+  Feynman L1   64 equal   119    98        83         84  0.019953          34.9
+  Feynman L1   big rand   119   105        85         88  0.019953..0.025119   64.7
+  Feynman L1   big equal  119   102        89         89  0.019953          75.3
+  Feynman L2   64 equal   119    91        73         75  0.050119          36.7
+  Feynman L2   big equal  119    92        70         75  0.039811          67.5
+  Feynman L3   64 equal   119    98        74         77  0.039811          38.8
+  Feynman L3   big equal  119    99        76         81  0.025119..0.031623   68.4
+  set a        64 rand     70    63        41         45  0.012589..0.063096   17.9
+  set a        64 equal    70    62        43         46  0.019953          20.4
+  set a        big rand    70    68        48         48  0.019953..0.063096   42.7
+  set a        big equal   70    66        48         48  0.019953..0.063096   51.1
+  yield        64 equal     7     7         6          6  0.025119..0.063096   13.6
+  yield        big rand     6     4         6          6  0.031623..0.063096    0.0
+  yield        big equal    7     6         5          6  0.031623..0.063096    1.8
+
+  best-utol spread across datasets (equal-start cells):
+    64 equal : Feynman orig 0.003981..0.005012, Feynman L1 0.019953, Feynman L2 0.050119, Feynman L3 0.039811, set a 0.019953, yield 0.025119..0.063096  -> one utol fits all: NO
+    big equal: Feynman orig 0.002512..0.00631, Feynman L1 0.019953, Feynman L2 0.039811, Feynman L3 0.025119..0.031623, set a 0.019953..0.063096, yield 0.031623..0.063096  -> one utol fits all: NO
+
+======================================================================================
+Q1 detail: [64,64]+equal (S) vs bigger+equal (B), our rule
+  Feynman orig: same n 113/119
+    only bigger correct (5) [eq, want, 64 picked]: [('II_2_42', 4, None), ('I_8_14', 2, 3), ('test_2', 5, None), ('test_3', 3, None), ('test_4', 4, None)]
+    only [64,64] correct (1) [eq, want, big picked]: [('test_12', None, 4)]
+    median reference val: 64 0.0043, big 0.0025
+  Feynman L1: same n 106/119
+    only bigger correct (8) [eq, want, 64 picked]: [('III_9_52', 5, None), ('II_3_24', 2, 3), ('I_25_13', 2, None), ('I_26_2', 2, 3), ('I_29_16', 3, None), ('I_39_11', 3, 4), ('I_48_2', 3, 4), ('I_6_2', 2, 3)]
+    only [64,64] correct (4) [eq, want, big picked]: [('III_4_33', 4, 5), ('II_36_38', 8, 6), ('I_12_2', 4, 5), ('I_13_12', 5, 6)]
+    median reference val: 64 0.0080, big 0.0059
+  Feynman L2: same n 98/119
+    only bigger correct (11) [eq, want, 64 picked]: [('III_10_19', 4, 5), ('II_11_3', 5, 6), ('I_12_11', 5, None), ('I_15_3x', 4, 6), ('I_16_6', 3, 4), ('I_18_12', 3, None), ('I_26_2', 2, None), ('I_29_16', 3, None), ('I_47_23', 3, 4), ('I_9_18', 6, 7), ('test_7', 5, 4)]
+    only [64,64] correct (10) [eq, want, big picked]: [('II_24_17', 3, 4), ('II_35_18', 5, 6), ('II_36_38', 8, None), ('II_8_7', 3, 4), ('I_11_19', 6, 7), ('I_13_12', 5, None), ('I_15_10', 3, 4), ('I_44_4', 5, None), ('I_48_2', 3, 4), ('test_1', 7, 6)]
+    median reference val: 64 0.0134, big 0.0119
+  Feynman L3: same n 109/119
+    only bigger correct (5) [eq, want, 64 picked]: [('III_10_19', 4, 5), ('II_15_4', 3, 4), ('II_6_15b', 4, None), ('I_29_16', 3, None), ('I_9_18', 6, 7)]
+    only [64,64] correct (4) [eq, want, big picked]: [('III_4_33', 4, 3), ('I_13_12', 5, None), ('I_14_4', 2, 3), ('I_32_5', 4, 5)]
+    median reference val: 64 0.0116, big 0.0101
+  set a: same n 58/70
+    only bigger correct (8) [eq, want, 64 picked]: [('sa_d02_01', 1, None), ('sa_d02_08', None, 1), ('sa_d03_02', 1, None), ('sa_d04_04', 2, 3), ('sa_d04_06', 2, 3), ('sa_d12_04', 2, 'unknown'), ('sa_d12_05', 2, 'unknown'), ('sa_d12_06', 2, 'unknown')]
+    only [64,64] correct (4) [eq, want, big picked]: [('sa_d02_09', None, 1), ('sa_d03_00', 1, 2), ('sa_d06_04', 2, 3), ('sa_d08_03', 2, 3)]
+    median reference val: 64 0.0082, big 0.0067
+  yield: same n 6/7
+    only bigger correct (0) [eq, want, 64 picked]: []
+    only [64,64] correct (1) [eq, want, big picked]: [('yld2004', 4, 3)]
+    median reference val: 64 0.0045, big 0.0054
+
+======================================================================================
+Q2 detail: where our rule and utol@dev disagree (equal-start cells)
+  64 equal Feynman orig: picks differ 26/119; only ours correct 22, only utol correct 3
+    only utol [eq, want, ours picked]: [('II_2_42', 4, None), ('I_8_14', 2, 3), ('test_2', 5, None)]
+  64 equal Feynman L1: picks differ 26/119; only ours correct 19, only utol correct 4
+    only utol [eq, want, ours picked]: [('II_3_24', 2, 3), ('I_25_13', 2, None), ('I_39_11', 3, 4), ('I_6_2', 2, 3)]
+  64 equal Feynman L2: picks differ 26/119; only ours correct 20, only utol correct 2
+    only utol [eq, want, ours picked]: [('I_16_6', 3, 4), ('I_47_23', 3, 4)]
+  64 equal Feynman L3: picks differ 27/119; only ours correct 25, only utol correct 1
+    only utol [eq, want, ours picked]: [('II_15_4', 3, 4)]
+  64 equal set a: picks differ 30/70; only ours correct 23, only utol correct 4
+    only utol [eq, want, ours picked]: [('sa_d02_01', 1, None), ('sa_d03_02', 1, None), ('sa_d04_04', 2, 3), ('sa_d04_06', 2, 3)]
+  64 equal yield: picks differ 1/7; only ours correct 1, only utol correct 0
+    only ours [eq, want, utol picked]: [('yld2004', 4, None)]
+    only utol [eq, want, ours picked]: []
+  big equal Feynman orig: picks differ 15/119; only ours correct 15, only utol correct 0
+    only utol [eq, want, ours picked]: []
+  big equal Feynman L1: picks differ 22/119; only ours correct 16, only utol correct 3
+    only utol [eq, want, ours picked]: [('II_36_38', 8, 6), ('I_12_2', 4, 5), ('I_16_6', 3, 4)]
+  big equal Feynman L2: picks differ 30/119; only ours correct 25, only utol correct 3
+    only utol [eq, want, ours picked]: [('II_24_17', 3, 4), ('II_8_7', 3, 4), ('I_15_10', 3, 4)]
+  big equal Feynman L3: picks differ 28/119; only ours correct 25, only utol correct 2
+    only utol [eq, want, ours picked]: [('I_14_4', 2, 3), ('I_32_5', 4, 5)]
+  big equal set a: picks differ 24/70; only ours correct 21, only utol correct 3
+    only utol [eq, want, ours picked]: [('sa_d03_00', 1, 2), ('sa_d06_04', 2, 3), ('sa_d08_03', 2, 3)]
+  big equal yield: picks differ 2/7; only ours correct 1, only utol correct 0
+    only ours [eq, want, utol picked]: [('cb2001', 2, None)]
+    only utol [eq, want, ours picked]: []
+
+======================================================================================
+yield curves (val per n) and picks
+  64 equal  vm25     want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0029 curve [(1, 0.0012), (2, 0.0038)] | 2.4 h
+  64 equal  vm100    want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0027 curve [(1, 0.0011), (2, 0.0036)] | 2.0 h
+  64 equal  hill     want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0046 curve [(1, 0.0013), (2, 0.0061)] | 2.3 h
+  64 equal  rh2      want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0045 curve [(1, 0.0057), (2, 0.0059)] | 2.2 h
+  64 equal  rh3      want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0036 curve [(1, 0.0014), (2, 0.0068)] | 2.8 h
+  64 equal  cb2001   want 2 | probe 2 ours 2 utol@dev 2 | ref 0.0224 curve [(1, 0.0694), (2, 0.0077), (3, 0.0092)] | 0.7 h
+  64 equal  yld2004  want 4 | probe 4 ours 4 utol@dev None | ref 0.0579 curve [(1, 0.0966), (2, 0.0469), (3, 0.0256), (4, 0.013), (5, 0.0148)] | 1.0 h
+  big rand  vm25     want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0025 curve [(1, 0.0026), (2, 0.0039)] | 0.0 h
+  big rand  vm100    want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0031 curve [(1, 0.0015), (2, 0.0031)] | 0.0 h
+  big rand  hill     want 1 | probe None ours None utol@dev 1 | ref 0.0051 curve [(1, 0.0108), (2, 0.0067)] | 0.0 h
+  big rand  rh2      want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0041 curve [(1, 0.0055), (2, 0.0054)] | 0.0 h
+  big rand  rh3      want 1 | probe 2 ours 2 utol@dev 1 | ref 0.0069 curve [(1, 0.0115), (2, 0.0068)] | 0.0 h
+  big rand  cb2001   want 2 | probe 2 ours 2 utol@dev 2 | ref 0.0277 curve [(1, 0.0681), (2, 0.0032), (3, 0.0044)] | 0.0 h
+  big equal vm25     want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0033 curve [(1, 0.0007), (2, 0.0024)] | 0.0 h
+  big equal vm100    want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0025 curve [(1, 0.0011), (2, 0.0039)] | 0.0 h
+  big equal hill     want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0054 curve [(1, 0.001), (2, 0.0158)] | 0.0 h
+  big equal rh2      want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0044 curve [(1, 0.0073), (2, 0.0062)] | 0.0 h
+  big equal rh3      want 1 | probe 1 ours 1 utol@dev 1 | ref 0.0070 curve [(1, 0.0005), (2, 0.0136)] | 0.0 h
+  big equal cb2001   want 2 | probe 2 ours 2 utol@dev None | ref 0.0277 curve [(1, 0.0687), (2, 0.0021), (3, 0.003)] | 0.0 h
+  big equal yld2004  want 4 | probe 3 ours 3 utol@dev None | ref 0.0279 curve [(1, 0.0959), (2, 0.0445), (3, 0.0093), (4, 0.0085), (5, 0.0063)] | 1.8 h

@@ -207,7 +207,13 @@ gate-off reruns of the 4 gated problems in
 `results/feynman_benchmark/unify_sa_nogate/`). Unified rule on yield
 surfaces: applied in memory by `experiments/probes/unified_rule_yield.py`.
 
-### Final network (author decision 2026-12-11, RESEARCH_LOG 124-127)
+### Network (decoder size OPEN; 127 adopt withdrawn in 128, results in 129)
+
+Status 2026-12-12 (DEC-CMP, entry 129): the equal encoder start is what finds
+the Hill tensor, with either decoder. With the equal start, the bigger
+decoder gives 483 vs 470 correct n of 553 ([64, 64]) at 2x Stage 1 time;
+decision waits for Stage 2 / PySR on the differing cases. The text below is
+the withdrawn 2026-12-11 proposal, kept for the record.
 
 Decoder [256, 256, 256] with decoder L2 1e-6, and the encoder starts with
 all weights equal (1/sqrt(d), `encoder.init = "equal"`) instead of random.
