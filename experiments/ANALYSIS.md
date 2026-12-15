@@ -1242,3 +1242,22 @@ only, one seed, saved curves. Correct n fixed in advance (entry 128). Both decod
   is a confirmation step, not the evidence.
 - **Contribution supported.** A relative, reference-based n rule with a knee is needed; a single
   absolute error tolerance does not transfer across datasets, even with a stronger decoder.
+
+## VARCHECK: right variables, not only right n (RESEARCH_LOG 130)
+
+Hill ladder (`experiments/outputs/varcheck_yield.txt`; Stage 2 from the DEC-CMP equal-start Stage 1 models):
+
+| surface | [64,64] terms / e_A after Stage 1 -> Stage 2 | bigger terms / e_A after Stage 1 -> Stage 2 |
+|---|---|---|
+| vm25, vm100, hill, rh3 | I11 / 0.000-0.001 -> 0.000 | I11 / 0.000-0.001 -> 0.000 |
+| rh2 | I11 / 0.041 -> 0.000 | I11 / 0.051 -> 0.000 |
+
+- **Meaning.** On every Hill-ladder surface and with both decoders, Stages 1-2 find the true variable,
+  not just n = 1: one invariant, I11 = sigma:A:sigma, with A the true tensor up to scale.
+- **Why.** The equal start lets Stage 1 learn A (entry 124); Stage 2's gated sparsification removes
+  every other invariant and its refit sharpens A. On rh2 (plane stress) Stage 1 leaves A ~5% off;
+  the Stage 2 refit removes that error, so the rh2 limit reported in entry 126 was a Stage 1 limit only.
+- **Honest notes.** One seed; e_A on 20000 random stresses. Decoder size does not matter here.
+- **Contribution supported.** The yield result is a recovered variable, not only a recovered dimension.
+  Feynman / set a pending (Vera).
+

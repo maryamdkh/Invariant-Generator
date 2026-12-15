@@ -2997,5 +2997,10 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   (`experiments/probes/varcheck_yield.py`, Stage 2 from the saved Stage 1
   checkpoints, on the Mac): Stage 2 keeps I11 only and e_A < 0.02.
   CB2001 not included (author's list: Hill ladder); Yld2004 excluded.
-- Status: Hill ladder running on the Mac; Feynman / set a ready for Vera.
+- Status: Feynman / set a ready for Vera.
+- Hill ladder result (Mac, `experiments/outputs/varcheck_yield.txt`): 10/10 right
+  variables. Both decoders, all of vm25, vm100, hill, rh2, rh3: Stage 2 keeps
+  I11 only and e_A = 0.000. rh2: e_A after Stage 1 0.041 ([64, 64]) / 0.051
+  (bigger), after Stage 2 0.000; the earlier "rh2 stays ~0.05" was a Stage 1
+  measurement, Stage 2 fixes it. Stage 2 val 0.0012-0.0035, 8-12 min each.
 

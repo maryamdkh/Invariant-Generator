@@ -1,0 +1,12 @@
+VARCHECK yield (Hill ladder): Stage 2 variable vs the true one (I11 only, e_A < 0.02)
+
+  S vm25   n 1 terms [['I11']] e_A stage1 0.000 stage2 0.000 val 0.0019 right True (9 min)
+  S vm100  n 1 terms [['I11']] e_A stage1 0.000 stage2 0.000 val 0.0013 right True (8 min)
+  S hill   n 1 terms [['I11']] e_A stage1 0.000 stage2 0.000 val 0.0035 right True (9 min)
+  S rh2    n 1 terms [['I11']] e_A stage1 0.041 stage2 0.000 val 0.0012 right True (9 min)
+  S rh3    n 1 terms [['I11']] e_A stage1 0.000 stage2 0.000 val 0.0020 right True (8 min)
+  B vm25   n 1 terms [['I11']] e_A stage1 0.000 stage2 0.000 val 0.0022 right True (12 min)
+  B vm100  n 1 terms [['I11']] e_A stage1 0.001 stage2 0.000 val 0.0021 right True (11 min)
+  B hill   n 1 terms [['I11']] e_A stage1 0.000 stage2 0.000 val 0.0034 right True (12 min)
+  B rh2    n 1 terms [['I11']] e_A stage1 0.051 stage2 0.000 val 0.0032 right True (12 min)
+  B rh3    n 1 terms [['I11']] e_A stage1 0.000 stage2 0.000 val 0.0018 right True (12 min)

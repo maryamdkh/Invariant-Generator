@@ -1,0 +1,18 @@
+{
+ "cell": "B",
+ "surface": "vm25",
+ "n": 1,
+ "stage1_checkpoint": "results/stage1_bigdec_equal/vm25/stage1/n01/seed044/checkpoint_best.pt",
+ "stage2_checkpoint": "results/stage1_bigdec_equal/vm25/stage2_sparse/checkpoint_best.pt",
+ "terms": [
+  [
+   "I11"
+  ]
+ ],
+ "e_A": 1.0662828907255532e-05,
+ "e_z": 5.489576804250518e-06,
+ "e_A_stage1": 0.00047569073508703456,
+ "stage2_val": 0.002178594052126873,
+ "stage2_seconds": 706.83974283305,
+ "right": true
+}

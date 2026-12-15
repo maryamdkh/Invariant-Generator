@@ -1,0 +1,18 @@
+{
+ "cell": "B",
+ "surface": "hill",
+ "n": 1,
+ "stage1_checkpoint": "results/stage1_bigdec_equal/hill/stage1/n01/seed043/checkpoint_best.pt",
+ "stage2_checkpoint": "results/stage1_bigdec_equal/hill/stage2_sparse/checkpoint_best.pt",
+ "terms": [
+  [
+   "I11"
+  ]
+ ],
+ "e_A": 2.250941547530849e-05,
+ "e_z": 1.1477669908817804e-05,
+ "e_A_stage1": 8.77842285994211e-05,
+ "stage2_val": 0.0033884346599253696,
+ "stage2_seconds": 691.4513576661702,
+ "right": true
+}
