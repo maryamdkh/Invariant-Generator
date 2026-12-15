@@ -2972,3 +2972,30 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   result).
 - Paths: `experiments/outputs/dec_cmp_replay.txt`, `experiments/ANALYSIS.md` (DEC-CMP section).
 
+## 130. VARCHECK: right variables, not only right n (2026-12-15)
+
+- Author: "correct n" only counts variables; before any claim we must know
+  WHICH variables Stages 1-2 found. Do it for every DEC-CMP experiment except
+  Yld2004: both decoders ([64, 64] and bigger, equal start), Hill ladder, set a,
+  Feynman original / L1 / L2 / L3; for both n rules (ours, utol).
+- Why new runs: the Feynman / set a sweeps kept only the curves (models
+  deleted), so Stage 2 needs the Stage 1 model at the picked n.
+  `experiments/probes/varcheck_fey.py` retrains Stage 1 at each picked n only
+  (same config, seed, target, reference, restarts; gate off so the n is always
+  trained), runs Stage 2 (snap / graded, config unchanged) and saves dense and
+  Stage 2 rows. Local check (feynman_I_12_1, L2, [64, 64]): rerun val 0.0008445
+  vs sweep 0.0008445; Stage 2 rows = exactly u1+u2+u5 and u3+u4+u6 (mu, Nn).
+  Vera: `cluster/varcheck_array.sbatch`, `cluster/varcheck_submit.sh`
+  (10 arrays, 1092 tasks), steps in `cluster/README.md` VARCHECK.
+- True variables (fixed before the runs), scored by
+  `experiments/probes/varcheck_score.py` on the Mac:
+  Feynman (rows linear in the inputs): true space T = span of the formula's
+  input gradients on 400 rows (dim = n*); right variables = right n and Stage 2
+  row space equal to T (sin of largest principal angle < 1e-3; < 0.05 =
+  approximate). set a: T = span of the true quadratic forms over the features
+  [x_i, x_i x_j]. No reduction wanted and none made = right. Hill ladder
+  (`experiments/probes/varcheck_yield.py`, Stage 2 from the saved Stage 1
+  checkpoints, on the Mac): Stage 2 keeps I11 only and e_A < 0.02.
+  CB2001 not included (author's list: Hill ladder); Yld2004 excluded.
+- Status: Hill ladder running on the Mac; Feynman / set a ready for Vera.
+

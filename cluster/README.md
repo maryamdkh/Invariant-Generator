@@ -231,3 +231,18 @@ Results back to the Mac:
     rsync -av $V/experiments/outputs/s1_bigdec_yield_small_equal $V/experiments/outputs/s1_bigdec_yield_equal experiments/outputs/
     rsync -av $V/results/stage1_bigdec_small_equal $V/results/stage1_bigdec_equal results/
     rsync -av $V/results/yield_benchmarks/stage1_bigdec_small_equal $V/results/yield_benchmarks/stage1_bigdec_equal results/yield_benchmarks/
+
+## VARCHECK: which variables Stages 1-2 find (RESEARCH_LOG 130, Vera CPU)
+
+Needs the DEC-CMP sweeps on Vera (results/feynman_benchmark/*_s1_small_equal,
+*_s1_bigdec_equal) and the data folders (already there). No PySR.
+
+On Vera:
+
+    cd ~/Invariant-Generator && git pull && git log --oneline -1
+    bash cluster/varcheck_submit.sh
+
+Results back to the Mac:
+
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/varcheck/ results/varcheck/
+

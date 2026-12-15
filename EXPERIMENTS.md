@@ -260,6 +260,7 @@ Data `data/feynman_redundant/{L1,L2,L3}` (`scripts/prepare_redundant_feynman.py`
 | BIGDEC-START | hill, rh3, vm25 (Stage 1, n = 1) | Bigger decoder: which part of the start decides finding A (swap A / decoder / encoder), and equal-weight encoder start (`experiments/probes/bigdec_start_probe.py`) | R | done: encoder start decides; equal weights 5/5 on all three and on hill [64, 64] | 5 (42-46) | | | 124 |
 | BIGDEC-EQ | yield (6), Feynman L1 (119), set a (70), Stage 1 | Bigger decoder + opt-in equal encoder start (`init = "equal"`), full Stage 1 sweep; compare with FEY-S1-DEC | R | done: yield 6/6 same n as [64, 64] (hill, rh3 fixed); Feynman 102/119 (random start 105), set a 66/70 (68) | 3 restarts | | | 125, 126 |
 | DEC-CMP | Feynman orig / L1 / L2 / L3, set a, 7 yield (Stage 1) | [64, 64] vs bigger decoder, both with equal start; and our n rule vs Knut's single utol on the same curves (`cluster/README.md` DEC-CMP) | R | done (Stage 1): rule answered (ours 470/483 vs utol 374/391 of 553); decoder +13/553 at 2x time, PySR step open | 1 (42) | | | 128, 129 |
+| VARCHECK | Feynman orig / L1 / L2 / L3, set a, Hill ladder (Stages 1-2, no PySR) | which variables Stages 1-2 find (not only n), both decoders (equal start), both rules; true space from formula gradients / true forms / I11 + e_A | R | ready (Vera); Hill ladder on Mac | 1 (42) | | | 130 |
 
 ### 6. Noise robustness
 

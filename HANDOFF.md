@@ -114,6 +114,9 @@ dataset (470 / 483 vs 374 / 391 correct n of 553; even best-in-hindsight utol
 399 / 412). Bigger decoder +13 / 553 at 2x time, flips both ways; [64, 64] +
 equal finds A too. Decoder still open: next is Stage 2 + PySR on the 61
 differing cases and yld2004 (bigger picks 3, [64, 64] 4).
+VARCHECK (entry 130, author priority): before any claim, check WHICH
+variables Stages 1-2 find, all DEC-CMP experiments except Yld2004, both
+decoders and rules. Feynman / set a on Vera, Hill ladder on the Mac.
 
 ## Next steps (agreed)
 
