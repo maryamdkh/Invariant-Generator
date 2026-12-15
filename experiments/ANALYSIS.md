@@ -1259,5 +1259,30 @@ Hill ladder (`experiments/outputs/varcheck_yield.txt`; Stage 2 from the DEC-CMP 
   the Stage 2 refit removes that error, so the rh2 limit reported in entry 126 was a Stage 1 limit only.
 - **Honest notes.** One seed; e_A on 20000 random stresses. Decoder size does not matter here.
 - **Contribution supported.** The yield result is a recovered variable, not only a recovered dimension.
-  Feynman / set a pending (Vera).
+
+Feynman and set a (`experiments/outputs/varcheck_score.txt`; Stage 1 retrained at each picked n, then
+Stage 2). Right variables / right n:
+
+| dataset | [64,64] ours | [64,64] utol | bigger ours | bigger utol |
+|---|---|---|---|---|
+| Feynman orig (119) | 114 / 114 | 95 / 95 | 118 / 118 | 103 / 103 |
+| Feynman L1 (119) | 98 / 98 | 83 / 83 | 102 / 102 | 89 / 89 |
+| Feynman L2 (119) | 91 / 91 | 73 / 73 | 92 / 92 | 70 / 70 |
+| Feynman L3 (119) | 98 / 98 | 74 / 74 | 99 / 99 | 76 / 76 |
+| set a (70) | 29 / 62 | 27 / 43 | 37 / 66 | 35 / 48 |
+
+- **Meaning.** On Feynman, a right n is always the right variables: the Stage 2 rows span exactly the
+  formula's own variable space (e.g. I_12_1 L2: u1+u2+u5 and u3+u4+u6). No case anywhere has the
+  right n but wrong variables. On set a, right n gives the true quadratic forms up to ~1% coefficient
+  error (sin 0.001-0.018); about half are exact.
+- **Why.** Feynman variables are products of powers with small integer exponents, so Stage 2 snapping
+  lands exactly; in 9 cases Stage 2 turns inexact Stage 1 rows into exact ones. Set a forms have
+  coefficients in hundredths (e.g. 111/100), which graded snapping cannot hit exactly, so the rows stay
+  at the Stage 1 accuracy; sqrt(q1) + q2 is the hardest form.
+- **Honest notes.** One seed. "Approximate" on set a is a judgement (sin < 0.05); counted strictly
+  (exact only) set a scores roughly half of right n. Stage 1 was retrained for VARCHECK, but it reproduced
+  the sweep (0 / 959 runs off by > 1%). Yld2004 and CB2001 not included.
+- **Contribution supported.** "Correct n" in DEC-CMP can be read as "correct variables" (exact on
+  Feynman, near-exact on set a), so the rule comparison is fair: ours beats utol in every cell (+78 and
+  +75 of 546 right variables). Decoder: bigger +18 of 546 at 2x time; still open until PySR.
 

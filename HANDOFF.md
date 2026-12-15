@@ -116,7 +116,11 @@ equal finds A too. Decoder still open: next is Stage 2 + PySR on the 61
 differing cases and yld2004 (bigger picks 3, [64, 64] 4).
 VARCHECK (entry 130, author priority): before any claim, check WHICH
 variables Stages 1-2 find, all DEC-CMP experiments except Yld2004, both
-decoders and rules. Feynman / set a on Vera, Hill ladder on the Mac.
+decoders and rules. DONE: no case has right n but wrong variables. Hill
+ladder 10/10 I11 exact; Feynman right n = exact variables always; set a
+right n = true forms up to ~1% (half exact). Ours > utol in every cell
+(430 / 448 vs 352 / 373 right variables of 546). Next: PySR on differing
+cases (decoder), Yld2004.
 
 ## Next steps (agreed)
 

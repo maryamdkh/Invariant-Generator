@@ -1,0 +1,119 @@
+VARCHECK: right variables (ok_none + ok_exact) vs right n only. Equal start; ours / utol per cell.
+dataset           cell     rule     N  right n  right var  ok_exact ok_none ok_approx wrong_var wrong_n | Stage 1 rows right (of right n)
+Feynman original  [64,64]  ours   119      114        114         5     109         0         0       5 | 5/5
+Feynman original  [64,64]  utol   119       95         95         8      87         0         0      24 | 8/8
+Feynman original  bigger   ours   119      118        118        10     108         0         0       1 | 10/10
+Feynman original  bigger   utol   119      103        103         9      94         0         0      16 | 9/9
+Feynman L1        [64,64]  ours   119       98         98        98       0         0         0      21 | 96/98
+Feynman L1        [64,64]  utol   119       83         83        83       0         0         0      36 | 83/83
+Feynman L1        bigger   ours   119      102        102       102       0         0         0      17 | 102/102
+Feynman L1        bigger   utol   119       89         89        89       0         0         0      30 | 89/89
+Feynman L2        [64,64]  ours   119       91         91        91       0         0         0      28 | 89/91
+Feynman L2        [64,64]  utol   119       73         73        73       0         0         0      46 | 73/73
+Feynman L2        bigger   ours   119       92         92        92       0         0         0      27 | 92/92
+Feynman L2        bigger   utol   119       70         70        70       0         0         0      49 | 70/70
+Feynman L3        [64,64]  ours   119       98         98        98       0         0         0      21 | 94/98
+Feynman L3        [64,64]  utol   119       74         74        74       0         0         0      45 | 74/74
+Feynman L3        bigger   ours   119       99         99        99       0         0         0      20 | 98/99
+Feynman L3        bigger   utol   119       76         76        76       0         0         0      43 | 76/76
+set a             [64,64]  ours    70       62         29        23       6        33         0       8 | 56/56
+set a             [64,64]  utol    70       43         27        24       3        16         0      27 | 40/40
+set a             bigger   ours    70       66         37        31       6        29         0       4 | 60/60
+set a             bigger   utol    70       48         35        30       5        13         0      22 | 43/43
+Hill ladder       [64,64]  both     5        5          5  hill [['I11']] e_A 0.000, rh2 [['I11']] e_A 0.000, rh3 [['I11']] e_A 0.000, vm100 [['I11']] e_A 0.000, vm25 [['I11']] e_A 0.000
+Hill ladder       bigger   both     5        5          5  hill [['I11']] e_A 0.000, rh2 [['I11']] e_A 0.000, rh3 [['I11']] e_A 0.000, vm100 [['I11']] e_A 0.000, vm25 [['I11']] e_A 0.000
+
+Stage 1 rerun vs saved sweep val: median rel diff 0.00e+00, > 1%: 0/959
+
+Right n but not exactly the right variables:
+  set a             [64,64]  ours  sa_d03_05    ok_approx n 2 sin stage1 0.002 stage2 0.001 snapped True 
+  set a             [64,64]  ours  sa_d03_06    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             [64,64]  ours  sa_d03_07    ok_approx n 2 sin stage1 0.007 stage2 0.007 snapped True 
+  set a             [64,64]  ours  sa_d03_08    ok_approx n 2 sin stage1 0.006 stage2 0.006 snapped True 
+  set a             [64,64]  ours  sa_d03_09    ok_approx n 2 sin stage1 0.011 stage2 0.011 snapped False 
+  set a             [64,64]  ours  sa_d04_03    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             [64,64]  ours  sa_d04_07    ok_approx n 2 sin stage1 0.006 stage2 0.006 snapped True 
+  set a             [64,64]  ours  sa_d04_08    ok_approx n 2 sin stage1 0.009 stage2 0.009 snapped True 
+  set a             [64,64]  ours  sa_d04_09    ok_approx n 2 sin stage1 0.014 stage2 0.013 snapped True 
+  set a             [64,64]  ours  sa_d06_03    ok_approx n 2 sin stage1 0.003 stage2 0.002 snapped True 
+  set a             [64,64]  ours  sa_d06_04    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             [64,64]  ours  sa_d06_06    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             [64,64]  ours  sa_d06_07    ok_approx n 2 sin stage1 0.010 stage2 0.009 snapped True 
+  set a             [64,64]  ours  sa_d06_08    ok_approx n 2 sin stage1 0.006 stage2 0.005 snapped True 
+  set a             [64,64]  ours  sa_d06_09    ok_approx n 2 sin stage1 0.008 stage2 0.008 snapped True 
+  set a             [64,64]  ours  sa_d08_03    ok_approx n 2 sin stage1 0.003 stage2 0.003 snapped True 
+  set a             [64,64]  ours  sa_d08_04    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             [64,64]  ours  sa_d08_05    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             [64,64]  ours  sa_d08_06    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             [64,64]  ours  sa_d08_07    ok_approx n 2 sin stage1 0.009 stage2 0.008 snapped True 
+  set a             [64,64]  ours  sa_d08_08    ok_approx n 2 sin stage1 0.010 stage2 0.010 snapped True 
+  set a             [64,64]  ours  sa_d08_09    ok_approx n 2 sin stage1 0.016 stage2 0.015 snapped True 
+  set a             [64,64]  ours  sa_d10_03    ok_approx n 2 sin stage1 0.005 stage2 0.005 snapped True 
+  set a             [64,64]  ours  sa_d10_04    ok_approx n 2 sin stage1 0.004 stage2 0.004 snapped False 
+  set a             [64,64]  ours  sa_d10_05    ok_approx n 2 sin stage1 0.003 stage2 0.002 snapped True 
+  set a             [64,64]  ours  sa_d10_06    ok_approx n 2 sin stage1 0.004 stage2 0.004 snapped True 
+  set a             [64,64]  ours  sa_d10_07    ok_approx n 2 sin stage1 0.011 stage2 0.011 snapped True 
+  set a             [64,64]  ours  sa_d10_08    ok_approx n 2 sin stage1 0.009 stage2 0.009 snapped True 
+  set a             [64,64]  ours  sa_d10_09    ok_approx n 2 sin stage1 0.012 stage2 0.011 snapped True 
+  set a             [64,64]  ours  sa_d12_03    ok_approx n 2 sin stage1 0.004 stage2 0.004 snapped True 
+  set a             [64,64]  ours  sa_d12_07    ok_approx n 2 sin stage1 0.017 stage2 0.016 snapped True 
+  set a             [64,64]  ours  sa_d12_08    ok_approx n 2 sin stage1 0.018 stage2 0.018 snapped True 
+  set a             [64,64]  ours  sa_d12_09    ok_approx n 2 sin stage1 0.013 stage2 0.013 snapped True 
+  set a             [64,64]  utol  sa_d03_02    ok_approx n 1 sin stage1 0.002 stage2 0.002 snapped False 
+  set a             [64,64]  utol  sa_d03_05    ok_approx n 2 sin stage1 0.002 stage2 0.001 snapped True 
+  set a             [64,64]  utol  sa_d03_06    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             [64,64]  utol  sa_d04_03    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             [64,64]  utol  sa_d04_06    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             [64,64]  utol  sa_d06_03    ok_approx n 2 sin stage1 0.003 stage2 0.002 snapped True 
+  set a             [64,64]  utol  sa_d06_04    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             [64,64]  utol  sa_d06_06    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             [64,64]  utol  sa_d08_03    ok_approx n 2 sin stage1 0.003 stage2 0.003 snapped True 
+  set a             [64,64]  utol  sa_d08_04    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             [64,64]  utol  sa_d08_05    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             [64,64]  utol  sa_d08_06    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             [64,64]  utol  sa_d10_03    ok_approx n 2 sin stage1 0.005 stage2 0.005 snapped True 
+  set a             [64,64]  utol  sa_d10_04    ok_approx n 2 sin stage1 0.004 stage2 0.004 snapped False 
+  set a             [64,64]  utol  sa_d10_05    ok_approx n 2 sin stage1 0.003 stage2 0.002 snapped True 
+  set a             [64,64]  utol  sa_d10_06    ok_approx n 2 sin stage1 0.004 stage2 0.004 snapped True 
+  set a             bigger   ours  sa_d03_07    ok_approx n 2 sin stage1 0.005 stage2 0.005 snapped True 
+  set a             bigger   ours  sa_d03_08    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             bigger   ours  sa_d03_09    ok_approx n 2 sin stage1 0.010 stage2 0.010 snapped True 
+  set a             bigger   ours  sa_d04_07    ok_approx n 2 sin stage1 0.004 stage2 0.004 snapped True 
+  set a             bigger   ours  sa_d04_08    ok_approx n 2 sin stage1 0.008 stage2 0.008 snapped True 
+  set a             bigger   ours  sa_d04_09    ok_approx n 2 sin stage1 0.006 stage2 0.005 snapped True 
+  set a             bigger   ours  sa_d06_07    ok_approx n 2 sin stage1 0.007 stage2 0.007 snapped True 
+  set a             bigger   ours  sa_d06_08    ok_approx n 2 sin stage1 0.005 stage2 0.005 snapped True 
+  set a             bigger   ours  sa_d06_09    ok_approx n 2 sin stage1 0.006 stage2 0.005 snapped True 
+  set a             bigger   ours  sa_d08_04    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             bigger   ours  sa_d08_05    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             bigger   ours  sa_d08_06    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             bigger   ours  sa_d08_07    ok_approx n 2 sin stage1 0.007 stage2 0.006 snapped True 
+  set a             bigger   ours  sa_d08_08    ok_approx n 2 sin stage1 0.008 stage2 0.007 snapped True 
+  set a             bigger   ours  sa_d08_09    ok_approx n 2 sin stage1 0.013 stage2 0.012 snapped True 
+  set a             bigger   ours  sa_d10_03    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             bigger   ours  sa_d10_04    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             bigger   ours  sa_d10_05    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             bigger   ours  sa_d10_06    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             bigger   ours  sa_d10_07    ok_approx n 2 sin stage1 0.008 stage2 0.008 snapped True 
+  set a             bigger   ours  sa_d10_08    ok_approx n 2 sin stage1 0.005 stage2 0.005 snapped True 
+  set a             bigger   ours  sa_d10_09    ok_approx n 2 sin stage1 0.007 stage2 0.007 snapped True 
+  set a             bigger   ours  sa_d12_03    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             bigger   ours  sa_d12_04    ok_approx n 2 sin stage1 0.003 stage2 0.002 snapped True 
+  set a             bigger   ours  sa_d12_05    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             bigger   ours  sa_d12_06    ok_approx n 2 sin stage1 0.003 stage2 0.002 snapped True 
+  set a             bigger   ours  sa_d12_07    ok_approx n 2 sin stage1 0.007 stage2 0.007 snapped True 
+  set a             bigger   ours  sa_d12_08    ok_approx n 2 sin stage1 0.013 stage2 0.013 snapped True 
+  set a             bigger   ours  sa_d12_09    ok_approx n 2 sin stage1 0.010 stage2 0.009 snapped True 
+  set a             bigger   utol  sa_d03_07    ok_approx n 2 sin stage1 0.005 stage2 0.005 snapped True 
+  set a             bigger   utol  sa_d03_08    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             bigger   utol  sa_d03_09    ok_approx n 2 sin stage1 0.010 stage2 0.010 snapped True 
+  set a             bigger   utol  sa_d04_07    ok_approx n 2 sin stage1 0.004 stage2 0.004 snapped True 
+  set a             bigger   utol  sa_d04_08    ok_approx n 2 sin stage1 0.008 stage2 0.008 snapped True 
+  set a             bigger   utol  sa_d04_09    ok_approx n 2 sin stage1 0.006 stage2 0.005 snapped True 
+  set a             bigger   utol  sa_d06_08    ok_approx n 2 sin stage1 0.005 stage2 0.005 snapped True 
+  set a             bigger   utol  sa_d08_03    ok_approx n 2 sin stage1 0.003 stage2 0.003 snapped True 
+  set a             bigger   utol  sa_d08_04    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             bigger   utol  sa_d08_05    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             bigger   utol  sa_d08_06    ok_approx n 2 sin stage1 0.001 stage2 0.001 snapped True 
+  set a             bigger   utol  sa_d10_04    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 
+  set a             bigger   utol  sa_d10_05    ok_approx n 2 sin stage1 0.002 stage2 0.002 snapped True 

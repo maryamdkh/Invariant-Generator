@@ -3004,3 +3004,32 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   (bigger), after Stage 2 0.000; the earlier "rh2 stays ~0.05" was a Stage 1
   measurement, Stage 2 fixes it. Stage 2 val 0.0012-0.0035, 8-12 min each.
 
+- Feynman / set a result (Vera jobs, 1092/1092 files; scored on the Mac,
+  `experiments/outputs/varcheck_score.txt`). Right variables (exact or
+  no reduction) / right n, per cell and rule:
+
+  | dataset | [64,64] ours | [64,64] utol | bigger ours | bigger utol |
+  |---|---|---|---|---|
+  | Feynman orig (119) | 114 / 114 | 95 / 95 | 118 / 118 | 103 / 103 |
+  | Feynman L1 (119) | 98 / 98 | 83 / 83 | 102 / 102 | 89 / 89 |
+  | Feynman L2 (119) | 91 / 91 | 73 / 73 | 92 / 92 | 70 / 70 |
+  | Feynman L3 (119) | 98 / 98 | 74 / 74 | 99 / 99 | 76 / 76 |
+  | set a (70) | 29 / 62 | 27 / 43 | 37 / 66 | 35 / 48 |
+  | total (546) | 430 / 463 | 352 / 368 | 448 / 477 | 373 / 386 |
+
+  - Feynman: every right-n case has exactly the right variables (sin < 1e-3),
+    all levels, both decoders, both rules. Stage 2 repairs Stage 1 in 9
+    cases (Stage 1 rows not exact, Stage 2 exact: [64,64] L1 2, L2 2, L3 4;
+    bigger L3 1).
+  - set a: no wrong variables either. Every right-n case is the true form
+    space up to sin 0.001-0.018 ("approximate"); about half are exact. The
+    true forms have coefficients in hundredths (e.g. 111/100), which graded
+    snapping does not reach; worst on sqrt(q1) + q2 (_07-_09). The 6
+    no-reduction cases are d = 2 with 2 groups.
+  - Reproducibility: Stage 1 rerun val vs saved sweep val differs > 1% in
+    0 / 959 runs.
+- Decision: "correct n" equals "correct variables" on Feynman; on set a it
+  means right forms with ~1% coefficient error. The DEC-CMP ranking stands
+  unchanged: ours > utol in every cell (+78 [64,64], +75 bigger, of 546);
+  bigger vs [64,64] +18 at 2x time. Decoder choice still waits for
+  PySR on the differing cases (entry 128 plan); Yld2004 later.
