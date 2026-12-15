@@ -246,3 +246,18 @@ Results back to the Mac:
 
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/varcheck/ results/varcheck/
 
+
+## PYSR-DIFF: PySR where decoders or rules differ (RESEARCH_LOG 131, Vera CPU)
+
+Needs the VARCHECK results (`results/varcheck/`) and data already on Vera.
+Task list `cluster/tasks_pysrdiff.txt` (566 lines) is committed.
+
+On Vera:
+
+    cd ~/Invariant-Generator && git pull
+    PYTHON=cluster/vera/python sbatch -A C3SE2026-1-12 -p vera \
+      --array=1-$(wc -l < cluster/tasks_pysrdiff.txt)%40 cluster/pysrdiff_array.sbatch
+
+Back on the Mac:
+
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/pysrdiff/ results/pysrdiff/

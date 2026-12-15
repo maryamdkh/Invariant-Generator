@@ -121,6 +121,8 @@ ladder 10/10 I11 exact; Feynman right n = exact variables always; set a
 right n = true forms up to ~1% (half exact). Ours > utol in every cell
 (430 / 448 vs 352 / 373 right variables of 546). Next: PySR on differing
 cases (decoder), Yld2004.
+PYSR-DIFF (entry 131): that PySR step, 566 tasks, ready for Vera
+(`cluster/pysrdiff_array.sbatch`).
 
 ## Next steps (agreed)
 

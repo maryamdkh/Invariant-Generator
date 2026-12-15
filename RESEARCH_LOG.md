@@ -3033,3 +3033,28 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   unchanged: ours > utol in every cell (+78 [64,64], +75 bigger, of 546);
   bigger vs [64,64] +18 at 2x time. Decoder choice still waits for
   PySR on the differing cases (entry 128 plan); Yld2004 later.
+
+## 131. PYSR-DIFF: PySR where decoders or n rules give different inputs (2026-12-15)
+
+- Author: give the Vera code for the next step planned in entry 128: PySR
+  only on equations whose PySR input differs, for Q1 (decoder: [64, 64] vs
+  bigger, both equal start, our rule) and Q2 (rule: ours vs utol, per decoder).
+- Same input = both "no reduction", or same n and same Stage 2 row space
+  (sin < 1e-3, VARCHECK rows). Differing equations: Q1 orig 6, L1 14, L2 22,
+  L3 10, set a 43 (graded rows differ slightly between decoders); Q2 per
+  decoder ([64,64] / bigger) orig 26 / 15, L1 26 / 22, L2 26 / 30,
+  L3 27 / 28, set a 27 / 24.
+- `experiments/probes/pysr_diff.py --make-tasks` -> `cluster/tasks_pysrdiff.txt`,
+  566 distinct PySR inputs (86 PySR alone, the same for both decoders, run
+  once). Per task: Stage 1 retrained at n (as VARCHECK), Stage 2, Stage 3
+  exactly as `run_pipeline` (config budget: Feynman 1 h, 8 threads; set a
+  15 min, 10 threads; same stop condition); n = none -> `run_pysr_baseline`.
+  Seed 42. Result: `results/pysrdiff/<level>/<eq>/<cell>_n<n>/result.json`
+  (recovery, equation, Stage 2 rows, sin vs VARCHECK rows).
+- Mac check (L1 feynman_III_4_33, [64, 64], n 2, PySR cut to 1.2 min):
+  Stage 1 val 0.02160 vs 0.02165 on Vera (hardware), rows sin 8e-4; pipeline
+  runs end to end. Smoke outputs moved to `results/_smoke/pysrdiff`.
+- Vera: `cluster/pysrdiff_array.sbatch`, steps in `cluster/README.md` PYSR-DIFF.
+- Scoring (next): per question and dataset, recovered equations on each side,
+  counted only over the differing equations; one seed, so differences of
+  +-2 are noise.
