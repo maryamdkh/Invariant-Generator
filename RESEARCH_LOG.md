@@ -3064,3 +3064,4 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   `cluster/vera/python` sets JULIA_NUM_GC_THREADS=1 (GC only, results
   unchanged; tasks not yet started pick it up via git pull); `pysr_diff.py`
   clears a stale work folder before a rerun. Failed tasks resubmitted by id.
+- Scoring script: `experiments/probes/pysr_diff_score.py` (recovery = numerical, symbolic next to it; only differing equations; counts comparisons with a missing result). Tested on the partial copy (294 / 566 results); numbers wait for the full run.
