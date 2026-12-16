@@ -3058,3 +3058,9 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Scoring (next): per question and dataset, recovered equations on each side,
   counted only over the differing equations; one seed, so differences of
   +-2 are noise.
+- Vera run (array 10976621): 21 of the first ~355 tasks FAILED with a Julia
+  segfault in the parallel garbage collector (`gc_mark_loop_parallel`,
+  signal 11) after PySR had run 3-65 min; random, both arms. Fix:
+  `cluster/vera/python` sets JULIA_NUM_GC_THREADS=1 (GC only, results
+  unchanged; tasks not yet started pick it up via git pull); `pysr_diff.py`
+  clears a stale work folder before a rerun. Failed tasks resubmitted by id.

@@ -123,6 +123,7 @@ def run(args: argparse.Namespace) -> None:
               "picked_by": {f"{c}_{r}": varcheck(c, args.level, args.equation)["picks"].get(r)
                             for c in "SB" for r in ("ours", "utol")},
               "pysr_timeout_hours": base.symbolic.timeout_hours}
+    shutil.rmtree(work, ignore_errors=True)  # a rerun after a crash starts clean
     started = time.perf_counter()
     if args.n == "none":
         config = problem_config(base, entry, results_dir=work)

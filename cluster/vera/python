@@ -21,6 +21,10 @@ export APPTAINERENV_PYTHONPATH="$REPO/src"
 export APPTAINERENV_JULIA_DEPOT_PATH="$SCRATCH/julia_depot:/opt/julia_depot"
 export APPTAINERENV_JULIA_CPU_TARGET="generic;skylake-avx512,clone_all;icelake-server,clone_all;znver3,clone_all"
 export APPTAINERENV_PYTHON_JULIAPKG_OFFLINE=yes
+# Julia 1.11 parallel GC segfaults under PySR multithreading on Vera
+# (gc_mark_loop_parallel, signal 11; PYSR-DIFF, RESEARCH_LOG 131). One GC
+# thread avoids it; results are unchanged.
+export APPTAINERENV_JULIA_NUM_GC_THREADS=1
 export APPTAINERENV_PYTHON_JULIAPKG_EXE=/opt/julia-1.11.9/bin/julia
 # The Arrhenius scripts may preload a libstdc++ from a venv that does not
 # exist here; the image has a recent one, so never pass LD_PRELOAD inside.
