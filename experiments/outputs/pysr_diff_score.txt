@@ -1,0 +1,148 @@
+PYSR-DIFF scoring (RESEARCH_LOG 131): recovered equations where decoders or n rules differ.
+Recovered = numerical (sym = symbolic). Counted only over equations whose PySR input differs.
+question                     dataset           differ |          A          B | A rec B rec both A only B only | A sym B sym | missing
+Q1 decoder (our rule)        Feynman original       6 |    [64,64]     bigger |     3     3    3      0      0 |     3     3 | 0
+Q1 decoder (our rule)        Feynman L1            14 |    [64,64]     bigger |     7     7    5      2      2 |     5     6 | 0
+Q1 decoder (our rule)        Feynman L2            22 |    [64,64]     bigger |    12     9    4      8      5 |     7     6 | 0
+Q1 decoder (our rule)        Feynman L3            10 |    [64,64]     bigger |     4     6    4      0      2 |     3     4 | 0
+Q1 decoder (our rule)        set a                 43 |    [64,64]     bigger |     2     0    0      2      0 |     0     0 | 0
+Q1 decoder (our rule)        total                 95 |    [64,64]     bigger |    28    25   16     12      9 |    18    19 | 0
+Q2 rule [64,64]              Feynman original      26 |       ours       utol |    18     2    2     16      0 |    10     2 | 0
+Q2 rule [64,64]              Feynman L1            26 |       ours       utol |    14     3    3     11      0 |     7     3 | 0
+Q2 rule [64,64]              Feynman L2            26 |       ours       utol |    13     1    0     13      1 |     6     1 | 0
+Q2 rule [64,64]              Feynman L3            27 |       ours       utol |    16     5    5     11      0 |     6     5 | 0
+Q2 rule [64,64]              set a                 27 |       ours       utol |     2     0    0      2      0 |     0     0 | 0
+Q2 rule [64,64]              total                132 |       ours       utol |    63    11   10     53      1 |    29    11 | 0
+Q2 rule bigger               Feynman original      15 |       ours       utol |    10     0    0     10      0 |     5     0 | 0
+Q2 rule bigger               Feynman L1            22 |       ours       utol |    12     2    1     11      1 |     8     2 | 0
+Q2 rule bigger               Feynman L2            30 |       ours       utol |    20     7    6     14      1 |    11     4 | 0
+Q2 rule bigger               Feynman L3            28 |       ours       utol |    17     6    6     11      0 |    13     6 | 0
+Q2 rule bigger               set a                 24 |       ours       utol |     0     0    0      0      0 |     0     0 | 0
+Q2 rule bigger               total                119 |       ours       utol |    59    15   13     46      2 |    37    12 | 0
+
+Comparisons with a missing result: 0
+
+Equations recovered by one side only:
+  Q1 decoder (our rule)    L1   feynman_III_4_33       A only: A n=4 B n=5
+  Q1 decoder (our rule)    L1   feynman_II_36_38       A only: A n=8 B n=6
+  Q1 decoder (our rule)    L1   feynman_I_29_16        B only: A n=None B n=3
+  Q1 decoder (our rule)    L1   feynman_I_48_2         B only: A n=4 B n=3
+  Q1 decoder (our rule)    L2   feynman_II_11_3        B only: A n=6 B n=5
+  Q1 decoder (our rule)    L2   feynman_II_24_17       B only: A n=3 B n=4
+  Q1 decoder (our rule)    L2   feynman_II_35_18       A only: A n=5 B n=6
+  Q1 decoder (our rule)    L2   feynman_II_36_38       A only: A n=8 B n=None
+  Q1 decoder (our rule)    L2   feynman_II_8_7         A only: A n=3 B n=4
+  Q1 decoder (our rule)    L2   feynman_I_13_12        A only: A n=5 B n=None
+  Q1 decoder (our rule)    L2   feynman_I_29_16        B only: A n=None B n=3
+  Q1 decoder (our rule)    L2   feynman_I_34_8         A only: A n=5 B n=5
+  Q1 decoder (our rule)    L2   feynman_I_44_4         A only: A n=5 B n=None
+  Q1 decoder (our rule)    L2   feynman_I_47_23        B only: A n=4 B n=3
+  Q1 decoder (our rule)    L2   feynman_I_48_2         A only: A n=3 B n=4
+  Q1 decoder (our rule)    L2   feynman_test_1         A only: A n=7 B n=6
+  Q1 decoder (our rule)    L2   feynman_test_7         B only: A n=4 B n=5
+  Q1 decoder (our rule)    L3   feynman_II_6_15b       B only: A n=None B n=4
+  Q1 decoder (our rule)    L3   feynman_I_9_18         B only: A n=7 B n=6
+  Q1 decoder (our rule)    sa   sa_d02_01              A only: A n=None B n=1
+  Q1 decoder (our rule)    sa   sa_d03_02              A only: A n=None B n=1
+  Q2 rule [64,64]          orig feynman_III_4_33       A only: A n=None B n=2
+  Q2 rule [64,64]          orig feynman_II_11_27       A only: A n=None B n=3
+  Q2 rule [64,64]          orig feynman_II_11_3        A only: A n=None B n=4
+  Q2 rule [64,64]          orig feynman_II_13_23       A only: A n=None B n=2
+  Q2 rule [64,64]          orig feynman_II_21_32       A only: A n=None B n=4
+  Q2 rule [64,64]          orig feynman_II_24_17       A only: A n=None B n=2
+  Q2 rule [64,64]          orig feynman_II_36_38       A only: A n=None B n=6
+  Q2 rule [64,64]          orig feynman_II_6_15a       A only: A n=None B n=4
+  Q2 rule [64,64]          orig feynman_I_10_7         A only: A n=None B n=2
+  Q2 rule [64,64]          orig feynman_I_34_1         A only: A n=None B n=2
+  Q2 rule [64,64]          orig feynman_I_34_14        A only: A n=None B n=2
+  Q2 rule [64,64]          orig feynman_I_48_2         A only: A n=None B n=2
+  Q2 rule [64,64]          orig feynman_test_15        A only: A n=None B n=3
+  Q2 rule [64,64]          orig feynman_test_17        A only: A n=None B n=5
+  Q2 rule [64,64]          orig feynman_test_4         A only: A n=None B n=3
+  Q2 rule [64,64]          orig feynman_test_7         A only: A n=None B n=3
+  Q2 rule [64,64]          L1   feynman_III_4_33       A only: A n=4 B n=2
+  Q2 rule [64,64]          L1   feynman_II_11_27       A only: A n=4 B n=3
+  Q2 rule [64,64]          L1   feynman_II_11_3        A only: A n=5 B n=4
+  Q2 rule [64,64]          L1   feynman_II_13_23       A only: A n=3 B n=2
+  Q2 rule [64,64]          L1   feynman_II_36_38       A only: A n=8 B n=6
+  Q2 rule [64,64]          L1   feynman_I_10_7         A only: A n=3 B n=2
+  Q2 rule [64,64]          L1   feynman_I_32_17        A only: A n=6 B n=4
+  Q2 rule [64,64]          L1   feynman_I_34_1         A only: A n=3 B n=2
+  Q2 rule [64,64]          L1   feynman_I_34_14        A only: A n=3 B n=2
+  Q2 rule [64,64]          L1   feynman_test_17        A only: A n=6 B n=5
+  Q2 rule [64,64]          L1   feynman_test_4         A only: A n=4 B n=3
+  Q2 rule [64,64]          L2   feynman_II_11_27       A only: A n=4 B n=3
+  Q2 rule [64,64]          L2   feynman_II_13_23       A only: A n=3 B n=2
+  Q2 rule [64,64]          L2   feynman_II_21_32       A only: A n=5 B n=4
+  Q2 rule [64,64]          L2   feynman_II_34_29b      A only: A n=5 B n=None
+  Q2 rule [64,64]          L2   feynman_II_36_38       A only: A n=8 B n=None
+  Q2 rule [64,64]          L2   feynman_I_10_7         A only: A n=3 B n=2
+  Q2 rule [64,64]          L2   feynman_I_13_12        A only: A n=5 B n=None
+  Q2 rule [64,64]          L2   feynman_I_32_17        A only: A n=6 B n=4
+  Q2 rule [64,64]          L2   feynman_I_34_1         A only: A n=3 B n=2
+  Q2 rule [64,64]          L2   feynman_I_34_14        A only: A n=3 B n=2
+  Q2 rule [64,64]          L2   feynman_I_47_23        B only: A n=4 B n=3
+  Q2 rule [64,64]          L2   feynman_I_48_2         A only: A n=3 B n=2
+  Q2 rule [64,64]          L2   feynman_test_17        A only: A n=6 B n=None
+  Q2 rule [64,64]          L2   feynman_test_4         A only: A n=4 B n=3
+  Q2 rule [64,64]          L3   feynman_II_11_27       A only: A n=4 B n=3
+  Q2 rule [64,64]          L3   feynman_II_11_3        A only: A n=5 B n=4
+  Q2 rule [64,64]          L3   feynman_II_21_32       A only: A n=5 B n=4
+  Q2 rule [64,64]          L3   feynman_II_36_38       A only: A n=8 B n=6
+  Q2 rule [64,64]          L3   feynman_I_10_7         A only: A n=3 B n=2
+  Q2 rule [64,64]          L3   feynman_I_34_1         A only: A n=3 B n=2
+  Q2 rule [64,64]          L3   feynman_I_34_14        A only: A n=3 B n=2
+  Q2 rule [64,64]          L3   feynman_I_48_2         A only: A n=3 B n=2
+  Q2 rule [64,64]          L3   feynman_test_15        A only: A n=4 B n=3
+  Q2 rule [64,64]          L3   feynman_test_17        A only: A n=6 B n=5
+  Q2 rule [64,64]          L3   feynman_test_4         A only: A n=4 B n=3
+  Q2 rule [64,64]          sa   sa_d02_01              A only: A n=None B n=1
+  Q2 rule [64,64]          sa   sa_d03_02              A only: A n=None B n=1
+  Q2 rule bigger           orig feynman_III_4_33       A only: A n=None B n=3
+  Q2 rule bigger           orig feynman_II_11_3        A only: A n=None B n=4
+  Q2 rule bigger           orig feynman_II_13_23       A only: A n=None B n=2
+  Q2 rule bigger           orig feynman_II_21_32       A only: A n=None B n=4
+  Q2 rule bigger           orig feynman_II_36_38       A only: A n=None B n=7
+  Q2 rule bigger           orig feynman_II_6_15a       A only: A n=None B n=5
+  Q2 rule bigger           orig feynman_I_10_7         A only: A n=None B n=2
+  Q2 rule bigger           orig feynman_I_48_2         A only: A n=None B n=2
+  Q2 rule bigger           orig feynman_test_4         A only: A n=4 B n=3
+  Q2 rule bigger           orig feynman_test_7         A only: A n=None B n=3
+  Q2 rule bigger           L1   feynman_II_11_3        A only: A n=5 B n=4
+  Q2 rule bigger           L1   feynman_II_13_23       A only: A n=3 B n=2
+  Q2 rule bigger           L1   feynman_II_21_32       A only: A n=5 B n=4
+  Q2 rule bigger           L1   feynman_II_36_38       B only: A n=6 B n=8
+  Q2 rule bigger           L1   feynman_II_6_15a       A only: A n=6 B n=5
+  Q2 rule bigger           L1   feynman_I_10_7         A only: A n=3 B n=2
+  Q2 rule bigger           L1   feynman_I_13_12        A only: A n=6 B n=None
+  Q2 rule bigger           L1   feynman_I_29_16        A only: A n=3 B n=None
+  Q2 rule bigger           L1   feynman_I_40_1         A only: A n=6 B n=None
+  Q2 rule bigger           L1   feynman_I_48_2         A only: A n=3 B n=2
+  Q2 rule bigger           L1   feynman_test_4         A only: A n=4 B n=3
+  Q2 rule bigger           L1   feynman_test_6         A only: A n=7 B n=None
+  Q2 rule bigger           L2   feynman_III_4_33       A only: A n=4 B n=3
+  Q2 rule bigger           L2   feynman_II_11_20       A only: A n=5 B n=None
+  Q2 rule bigger           L2   feynman_II_11_3        A only: A n=5 B n=4
+  Q2 rule bigger           L2   feynman_II_13_23       A only: A n=3 B n=2
+  Q2 rule bigger           L2   feynman_II_21_32       A only: A n=5 B n=4
+  Q2 rule bigger           L2   feynman_II_34_29b      A only: A n=5 B n=None
+  Q2 rule bigger           L2   feynman_II_6_11        A only: A n=4 B n=None
+  Q2 rule bigger           L2   feynman_II_6_15a       A only: A n=6 B n=5
+  Q2 rule bigger           L2   feynman_II_8_7         B only: A n=4 B n=3
+  Q2 rule bigger           L2   feynman_I_10_7         A only: A n=3 B n=2
+  Q2 rule bigger           L2   feynman_I_29_16        A only: A n=3 B n=None
+  Q2 rule bigger           L2   feynman_I_32_17        A only: A n=6 B n=5
+  Q2 rule bigger           L2   feynman_test_18        A only: A n=5 B n=None
+  Q2 rule bigger           L2   feynman_test_4         A only: A n=4 B n=3
+  Q2 rule bigger           L2   feynman_test_7         A only: A n=5 B n=3
+  Q2 rule bigger           L3   feynman_II_11_3        A only: A n=5 B n=4
+  Q2 rule bigger           L3   feynman_II_21_32       A only: A n=5 B n=4
+  Q2 rule bigger           L3   feynman_II_34_29b      A only: A n=5 B n=None
+  Q2 rule bigger           L3   feynman_II_36_38       A only: A n=8 B n=None
+  Q2 rule bigger           L3   feynman_II_6_15b       A only: A n=4 B n=None
+  Q2 rule bigger           L3   feynman_I_10_7         A only: A n=3 B n=2
+  Q2 rule bigger           L3   feynman_I_48_2         A only: A n=3 B n=2
+  Q2 rule bigger           L3   feynman_I_9_18         A only: A n=6 B n=None
+  Q2 rule bigger           L3   feynman_test_17        A only: A n=6 B n=None
+  Q2 rule bigger           L3   feynman_test_18        A only: A n=5 B n=None
+  Q2 rule bigger           L3   feynman_test_4         A only: A n=4 B n=3

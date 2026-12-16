@@ -123,6 +123,9 @@ right n = true forms up to ~1% (half exact). Ours > utol in every cell
 cases (decoder), Yld2004.
 PYSR-DIFF (entry 131): that PySR step, 566 tasks, ready for Vera
 (`cluster/pysrdiff_array.sbatch`).
+DONE: Q2 ours >> utol after PySR (63 vs 11, 59 vs 15 recovered on differing
+equations); Q1 decoders tie (28 vs 25 of 95) at 2x time -> [64,64] + equal
+suffices (author to confirm). Next: Yld2004.
 
 ## Next steps (agreed)
 

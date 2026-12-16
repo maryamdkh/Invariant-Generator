@@ -3066,3 +3066,28 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   clears a stale work folder before a rerun. Failed tasks resubmitted by id.
 - Scoring script: `experiments/probes/pysr_diff_score.py` (recovery = numerical, symbolic next to it; only differing equations; counts comparisons with a missing result). Tested on the partial copy (294 / 566 results); numbers wait for the full run.
 - With one GC thread, 1 of the 21 reruns (task 240) crashed again, now in jl_gc_alloc (allocation, not parallel marking): a rarer random Julia crash under multithreading. First array: 542 completed, 24 failed (21 + 3 tasks started before the fix). Rerun 240, 380, 419, 422.
+- Result (566 / 566, `experiments/outputs/pysr_diff_score.txt`; recovered =
+  numerical, fresh relative L2 < 1e-6; only equations whose PySR input differs):
+
+  | question | differ | A recovered | B recovered | A only | B only |
+  |---|---|---|---|---|---|
+  | Q1 decoder: [64,64] (A) vs bigger (B), our rule | 95 | 28 | 25 | 12 | 9 |
+  | Q2 rule, [64,64]: ours (A) vs utol (B) | 132 | 63 | 11 | 53 | 1 |
+  | Q2 rule, bigger: ours (A) vs utol (B) | 119 | 59 | 15 | 46 | 2 |
+
+  Per dataset Q1 (A / B): orig 3 / 3, L1 7 / 7, L2 12 / 9, L3 4 / 6, set a 2 / 0.
+  Q2 [64,64]: orig 18 / 2, L1 14 / 3, L2 13 / 1, L3 16 / 5, set a 2 / 0.
+  Q2 bigger: orig 10 / 0, L1 12 / 2, L2 20 / 7, L3 17 / 6, set a 0 / 0.
+- Where only one side recovers, that side had the correct n in 115 / 123
+  (Q1 17 / 21, Q2 98 / 102). Typical utol loss: n one too small (e.g. 3 vs 2
+  for I_10_7) or a reduction on original inputs where none is wanted.
+- set a: almost nothing reaches 1e-6 on either side; pipeline errors median
+  4e-4 (76 / 121 below 1e-3), because the forms are ~1% off (VARCHECK), so the
+  1e-6 criterion cannot be met. Recovery is the wrong yardstick for set a.
+- Stage 1 reproduced VARCHECK in all 480 retrained runs (0 off by > 1%).
+  Run time median 64 min Feynman, 23 min set a.
+- Decision (entry 128 criteria): Q2 answered again after PySR: our rule,
+  by a wide margin on both decoders (+52 and +44 recovered). Q1: the bigger
+  decoder does not recover more (25 vs 28 of 95; +-3 is single-seed noise) and
+  costs 2x Stage 1 time, so by the pre-registered criterion it does no good;
+  [64, 64] + equal start suffices. Author to confirm; Yld2004 still open.

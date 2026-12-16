@@ -1286,3 +1286,29 @@ Stage 2). Right variables / right n:
   Feynman, near-exact on set a), so the rule comparison is fair: ours beats utol in every cell (+78 and
   +75 of 546 right variables). Decoder: bigger +18 of 546 at 2x time; still open until PySR.
 
+
+
+## PYSR-DIFF: PySR where decoders or n rules differ (RESEARCH_LOG 131)
+
+`experiments/outputs/pysr_diff_score.txt`. PySR (paper budget, seed 42) only on equations whose PySR input
+differs between the two sides; recovered = fresh relative L2 < 1e-6.
+
+| question | differ | A rec | B rec | A only | B only |
+|---|---|---|---|---|---|
+| Q1 decoder: [64,64] (A) vs bigger (B), our rule | 95 | 28 | 25 | 12 | 9 |
+| Q2 rule, [64,64]: ours (A) vs utol (B) | 132 | 63 | 11 | 53 | 1 |
+| Q2 rule, bigger: ours (A) vs utol (B) | 119 | 59 | 15 | 46 | 2 |
+
+- **Meaning.** The n rule matters for the final equation; decoder size does not. Our rule recovers 5x as
+  many equations as utol where they disagree, on both decoders. The two decoders tie (28 vs 25).
+- **Why.** Recovery follows the right n: where only one side recovers, that side had the correct n in
+  115 / 123 cases. utol typically stops one n too early (merges two true variables) or reduces original
+  inputs that should not be reduced, and PySR cannot undo a lost variable. VARCHECK showed right n means
+  right variables, so the chain is: right n -> exact variables -> PySR recovers.
+- **Honest notes.** One seed; Q1 differences of +-3 are noise. Counts only cover differing equations
+  (elsewhere both sides have identical PySR input). Set a cannot pass the 1e-6 criterion because its forms
+  are ~1% off (median error 4e-4), so set a says nothing here. 24 + 1 runs crashed in Julia (GC) and were
+  rerun; none missing.
+- **Contribution supported.** Our selection rule is a real contribution over a single threshold (Knut's
+  utol), measured on recovered equations, not only on n. The bigger decoder is not needed: [64,64] + equal
+  start is enough (decoder decision by the entry-128 criterion; author to confirm).
