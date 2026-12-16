@@ -3065,3 +3065,4 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   unchanged; tasks not yet started pick it up via git pull); `pysr_diff.py`
   clears a stale work folder before a rerun. Failed tasks resubmitted by id.
 - Scoring script: `experiments/probes/pysr_diff_score.py` (recovery = numerical, symbolic next to it; only differing equations; counts comparisons with a missing result). Tested on the partial copy (294 / 566 results); numbers wait for the full run.
+- With one GC thread, 1 of the 21 reruns (task 240) crashed again, now in jl_gc_alloc (allocation, not parallel marking): a rarer random Julia crash under multithreading. First array: 542 completed, 24 failed (21 + 3 tasks started before the fix). Rerun 240, 380, 419, 422.
