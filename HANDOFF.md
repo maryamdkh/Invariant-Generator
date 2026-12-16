@@ -126,6 +126,9 @@ PYSR-DIFF (entry 131): that PySR step, 566 tasks, ready for Vera
 DONE: Q2 ours >> utol after PySR (63 vs 11, 59 vs 15 recovered on differing
 equations); Q1 decoders tie (28 vs 25 of 95) at 2x time -> [64,64] + equal
 suffices (author to confirm). Next: Yld2004.
+SNAP-ONLY (entry 132, author: one Stage 2 method for the paper): snap
+vs gated on the Hill ladder and snap vs graded on set a, both through
+PySR; snap fixes now opt-in config (Hill IDENTICAL). Ready for Vera.
 
 ## Next steps (agreed)
 

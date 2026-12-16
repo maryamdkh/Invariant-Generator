@@ -320,12 +320,15 @@ def _snap_encoder_from_checkpoint(
     metric, metric_threshold = adaptive_metric_threshold(config)
     report = encoder_formula_report(model, feature_names)
     source_raw = np.asarray(report["raw_coefficients"], dtype=np.float64)
-    canonical = canonical_encoder_rows(source_raw)
     std = (
         model.normalizer.std.detach().cpu().numpy().astype(np.float64)
         if model.normalizer is not None
         else np.ones(source_raw.shape[1])
     )
+    if config.sparsification.snap_drop_constant_inputs and model.normalizer is not None:
+        # A constant input only shifts J; the decoder bias absorbs it.
+        source_raw[:, std < 1e-6] = 0.0
+    canonical = canonical_encoder_rows(source_raw)
     source_state = deepcopy(model.state_dict())
 
     def evaluate() -> tuple[dict[str, float], dict[str, float]]:
@@ -366,7 +369,8 @@ def _snap_encoder_from_checkpoint(
                 snapped = sparsest_integer_basis(snapped)
             yield int(denominator), snapped, residual
 
-    if method == "graded":
+    unit_spread = method == "snap" and config.sparsification.snap_unit_spread
+    if method == "graded" or unit_spread:
         with torch.no_grad():
             raw_features = model.raw_invariant_features(
                 torch.as_tensor(data.X_train, dtype=torch.float32, device=device)
@@ -404,7 +408,7 @@ def _snap_encoder_from_checkpoint(
         # Refit the unsnapped rows with the same frozen procedure, so the test
         # isolates the effect of snapping from how well the refit converges.
         dense_rows = canonical
-        if method == "graded":
+        if method == "graded" or unit_spread:
             dense_rows = canonical / (raw_features @ canonical.T).std(axis=0).clip(1e-300)[:, None]
         dense_train, dense_test, _ = frozen_refit(dense_rows, "unsnapped reference")
         attainable = max(float(dense_train[metric]), float(dense_test[metric]))
@@ -422,7 +426,11 @@ def _snap_encoder_from_checkpoint(
         if snapped.tobytes() in seen:
             continue
         seen.add(snapped.tobytes())
-        train_metrics, test_metrics, history = frozen_refit(snapped, denominator)
+        refit_rows = snapped
+        if unit_spread:
+            # Refit at unit spread; the exact rows below stay the rounded ones.
+            refit_rows = snapped / (raw_features @ snapped.T).std(axis=0).clip(1e-300)[:, None]
+        train_metrics, test_metrics, history = frozen_refit(refit_rows, denominator)
         passes = adaptive_run_passes(
             train_metrics,
             test_metrics,

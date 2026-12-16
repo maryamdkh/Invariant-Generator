@@ -316,6 +316,14 @@ class SparsificationConfig:
     # relative_to_dense: it must be within adaptive.relative_factor of the
     # unsnapped rows refit with the same frozen procedure.
     snap_acceptance: str = "absolute"
+    # Snap only, both off by default (RESEARCH_LOG 132, one Stage 2 method):
+    # unit_spread scales each row so J has unit spread on the training data
+    # before the frozen refit (as graded does); the exact rows handed to
+    # Stage 3 are the unscaled rounded rows. drop_constant_inputs zeroes
+    # inputs whose normalizer std < 1e-6 (constant on the data, e.g. Hill
+    # I8-I10) before the rows are canonicalized; the decoder bias absorbs them.
+    snap_unit_spread: bool = False
+    snap_drop_constant_inputs: bool = False
     lambda_encoder_l1: float = 1e-3
     lambda_gate: float = 1e-3
     gate_init_probability: float = 0.95

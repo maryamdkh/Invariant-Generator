@@ -261,3 +261,25 @@ On Vera:
 Back on the Mac:
 
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/pysrdiff/ results/pysrdiff/
+
+## SNAP-ONLY: snap as the only Stage 2 method (RESEARCH_LOG 132, Vera CPU)
+
+Hill ladder (5 cases x gated / snap, Stage 3 PySR 1 h) and set a (59
+equations with an n from S-ours; Stage 1 at that n, then graded and snap
+Stage 2, each + PySR 0.25 h). Task list `cluster/tasks_snaponly.txt`
+(69 lines) is committed. Set a needs `results/varcheck/` (already on Vera).
+
+From the Mac, upload the saved Hill ladder Stage 1 / Stage 2 folders (54 MB):
+
+    rsync -av -m --include='*/' --include='**/stage1/n01/**' --include='**/stage2_sparse/**' --exclude='*' results/yield_benchmark/hill_ladder/seed42/ vera2.c3se.chalmers.se:Invariant-Generator/results/yield_benchmark/hill_ladder/seed42/
+
+On Vera:
+
+    cd ~/Invariant-Generator && git pull
+    PYTHON=cluster/vera/python sbatch -A C3SE2026-1-12 -p vera \
+      --array=1-$(wc -l < cluster/tasks_snaponly.txt)%40 cluster/snaponly_array.sbatch
+
+Back on the Mac:
+
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/snaponly/ results/snaponly/
+    uv run python experiments/probes/snap_only_score.py

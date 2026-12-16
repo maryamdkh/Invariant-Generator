@@ -3091,3 +3091,38 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   decoder does not recover more (25 vs 28 of 95; +-3 is single-seed noise) and
   costs 2x Stage 1 time, so by the pre-registered criterion it does no good;
   [64, 64] + equal start suffices. Author to confirm; Yld2004 still open.
+
+## 132. SNAP-ONLY: what is lost if snap is the only Stage 2 method? (2026-12-16)
+
+- Goal (author): the paper should describe one Stage 2 method, not three
+  (gated Hill, graded set a / CB2001, snap Feynman). Snap is the candidate.
+  Entry 119 replayed snap on the yield data but stopped at Stage 2; set a
+  was never tried with snap. Two runs, both through PySR:
+  (1) Hill ladder: gated vs snap Stage 2 from the same seed-42 Stage 1
+  checkpoint, each + Stage 3 PySR with the same budget (1 h, numprocs 8,
+  the ladder's PySR settings), scored as run_yield_benchmark (fresh surface
+  points, recovered if relative L2 < 3.2e-4);
+  (2) set a: Stage 1 retrained at VARCHECK's S-ours n (final network,
+  [64, 64] + equal start, as PYSR-DIFF), then graded and snap Stage 2 from
+  the same checkpoint, each + PySR (0.25 h, as PYSR-DIFF). 59 equations
+  (11 without n skipped: PySR alone, the same for both arms).
+- Snap = entry 119's "unified" variant: rref, denominators 1 2 3 4 6,
+  accepted within 2x of the unrounded rows' frozen refit (floor 1e-3),
+  rows at unit spread for the refit, constant inputs dropped, refit 4000
+  epochs lr 3e-3 cosine to 1e-5 (set a's own setting).
+- Bug found in entry 119's unified variant: the monkeypatch rescaled the
+  rows before the exact fractions were taken, so the stored exact rows were
+  wrong (vm25, vm100 all zeros; hill, rh3 "2" on I11). Stage 2 metrics were
+  right; Stage 3 would have used the wrong J. Fixed by making the two fixes
+  opt-in config: `sparsification.snap_unit_spread` (refit at unit spread,
+  exact rows stay the rounded ones) and
+  `sparsification.snap_drop_constant_inputs`, both default false
+  (`config.py`, `sparsify.py`). `hill_old_vs_new.py 26400df`: IDENTICAL.
+  Rerun of snap Stage 2 on hill and vm25 reproduces entry 119 (test RMSE
+  4.1e-4, 4.70e-4; D = 1, I11) and now stores the exact row I11 (weight 1).
+- Code: `experiments/probes/snap_only.py` (task list
+  `cluster/tasks_snaponly.txt`, 69 tasks), `cluster/snaponly_array.sbatch`,
+  scoring `experiments/probes/snap_only_score.py` ->
+  `experiments/outputs/snap_only_score.txt`. Set a smoke test (50 epochs,
+  36 s PySR) ran end to end; smoke outputs in `results/_smoke/snaponly/`.
+- Status: ready for Vera (steps in `cluster/README.md`, "SNAP-ONLY").
