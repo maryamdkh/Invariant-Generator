@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 from copy import deepcopy
+from fractions import Fraction
 import glob
 import json
 import shutil
@@ -215,7 +216,9 @@ def run_sa(eq: str, args: argparse.Namespace) -> dict:
         sparse = sparsify_encoder_from_checkpoint(stage_config, checkpoint_path=best.checkpoint,
                                                   run_id=f"stage2_{arm}")
         r = {"stage2_seconds": time.perf_counter() - t, "stage2": stage2_summary(sparse.summary_path)}
-        rows = np.array(r["stage2"]["exact_rows"] or r["stage2"]["rows"], dtype=float)
+        # exact rows are strings such as "-7/2"; float() cannot parse fractions (log 132 bug)
+        rows = np.array([[float(Fraction(c)) for c in row] for row in r["stage2"]["exact_rows"]]
+                        if r["stage2"]["exact_rows"] else r["stage2"]["rows"], dtype=float)
         rows_by_arm[arm] = rows
         T = v.truth("sa", eq, input_feature_names(stage_config))
         r["sin_vs_truth"] = v.sin_max(v.orth(rows), T) if T.shape[1] == n else None

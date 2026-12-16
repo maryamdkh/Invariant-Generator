@@ -283,3 +283,11 @@ Back on the Mac:
 
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/snaponly/ results/snaponly/
     uv run python experiments/probes/snap_only_score.py
+
+Rerun of the 20 set a tasks that crashed on fractional exact rows (probe
+bug, fixed in log 132). On Vera, after `git pull`:
+
+    PYTHON=cluster/vera/python TASKS=cluster/tasks_snaponly_rerun.txt sbatch -A C3SE2026-1-12 -p vera \
+      --array=1-$(wc -l < cluster/tasks_snaponly_rerun.txt)%40 cluster/snaponly_array.sbatch
+
+Then the same rsync back and scoring as above.

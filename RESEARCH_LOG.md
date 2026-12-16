@@ -3126,3 +3126,18 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   `experiments/outputs/snap_only_score.txt`. Set a smoke test (50 epochs,
   36 s PySR) ran end to end; smoke outputs in `results/_smoke/snaponly/`.
 - Status: ready for Vera (steps in `cluster/README.md`, "SNAP-ONLY").
+- Vera run 1 (2026-12-16): 49 of 69 tasks finished (all 10 Hill, 39 of 59
+  set a). The 20 set a tasks that stopped are exactly those where snap
+  rounded to fractions (D = 2: 10, 3: 4, 4: 4, 6: 2); the 3 with D = 1
+  finished. Cause: a bug in the probe, not in the pipeline:
+  `np.array(exact_rows, dtype=float)` cannot parse "-7/2", so the task
+  crashed after snap Stage 2, before snap PySR. Fixed with `Fraction`;
+  sa_d02_00 now runs end to end (snap row -7/2 x1^2 + x1 x2 - 5/2 x2^2,
+  sin to truth 0.004; smoke in `results/_smoke/snaponly_fix/`). Rerun list
+  `cluster/tasks_snaponly_rerun.txt` (20 lines).
+- Interim (not final: the 20 missing are the equations where snap
+  rounded, so the 39 are biased toward snap falling back to Stage 1 rows):
+  Hill: gated 5/5, snap 4/5 (rh2 fails: snap keeps a dense row, fresh L2
+  1.2e-3; the other four give the exact row I11, fresh L2 ~4e-5). Set a
+  (39): graded 29/39, snap 18/39 recovered at 3.2e-4; 0/39 both at 1e-6.
+  Snap rounded in only 3 of these 39 (all D = 1).
