@@ -1326,8 +1326,8 @@ kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows a
 | set a, exact (L2 < 1e-6) | graded 0/59 | 10/59 | gains exact sqrt(q1) equations |
 
 - **Meaning.** One Stage 2 method (snap) keeps the core Hill result: on hill and rh3, where PySR alone
-  fails, snap gives the exact invariant I11 and PySR recovers the surface. It loses rh2, the one case
-  where the rotation leaves a nearly flat direction; PySR alone solves rh2, so the "beats PySR alone"
+  fails, snap gives the exact invariant I11 and PySR recovers the surface. It loses rh2 (why rh2 and
+  not the others is not yet understood); PySR alone solves rh2, so the "beats PySR alone"
   claim is unchanged. On set a snap is all-or-nothing: when rounding passes, the rows are exact (10
   equations become exactly recoverable, which graded never achieves); when it fails, snap returns the
   raw Stage 1 rows and PySR does worse than with graded.
