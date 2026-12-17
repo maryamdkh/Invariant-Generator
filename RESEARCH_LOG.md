@@ -3141,3 +3141,23 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   1.2e-3; the other four give the exact row I11, fresh L2 ~4e-5). Set a
   (39): graded 29/39, snap 18/39 recovered at 3.2e-4; 0/39 both at 1e-6.
   Snap rounded in only 3 of these 39 (all D = 1).
+- Vera run 2 (2026-12-17): the 20 rerun tasks finished; 69/69 in.
+  Scoring `experiments/outputs/snap_only_score.txt`.
+- Result, Hill (PySR 1 h, recovered = fresh L2 < 3.2e-4): gated 5/5,
+  snap 4/5. Snap gives the exact row I11 (weight 1) on vm25, vm100, hill,
+  rh3; on rh2 it keeps a dense 10-term row and PySR misses (fresh L2
+  1.2e-3).
+- Result, set a (59, PySR 0.25 h): recovered < 3.2e-4: graded 45, snap
+  33 (q1/(1+q2) 16 vs 6, sqrt(q1) 19 vs 16, sqrt(q1)+q2 10 vs 11).
+  Recovered < 1e-6: graded 0, snap 10 (all sqrt(q1), n = 1: snap rounded
+  to the true row, sin 0, fresh L2 1e-8 .. 3e-12). Snap rounded on 23/59
+  (D 1: 3, 2: 10, 3: 4, 4: 4, 6: 2); one rounded row is far from the true
+  forms (sa_d03_08, sin 0.059). On n = 2 snap almost never rounds and
+  falls back to the Stage 1 rows, which carry degree-1 leakage that graded
+  removes; that is where snap loses (q1/(1+q2)). sa_d04_05 snap: PySR
+  equation is nan on fresh points (sqrt of a negative), counted as a miss.
+  Stage 1 reproduces VARCHECK on 59/59.
+- Decision: snap alone keeps the Hill core result (hill and rh3, where
+  PySR alone fails) and gives exact set a recovery that graded never
+  gives, but loses rh2 (which PySR alone solves) and 12 approximate set a
+  recoveries. Which Stage 2 the paper uses is the author's call (one seed).

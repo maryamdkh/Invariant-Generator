@@ -1312,3 +1312,35 @@ differs between the two sides; recovered = fresh relative L2 < 1e-6.
 - **Contribution supported.** Our selection rule is a real contribution over a single threshold (Knut's
   utol), measured on recovered equations, not only on n. The bigger decoder is not needed: [64,64] + equal
   start is enough (decoder decision by the entry-128 criterion; author to confirm).
+
+
+## SNAP-ONLY: snap as the only Stage 2 method (RESEARCH_LOG 132)
+
+`experiments/outputs/snap_only_score.txt`. One seed (42). Snap = rref + rounding to 1/q (q in 1,2,3,4,6),
+kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows are kept.
+
+| data | other method | snap | what snap loses / gains |
+|---|---|---|---|
+| Hill ladder, recovered (L2 < 3.2e-4) | gated 5/5 | 4/5 | loses rh2 (dense row) |
+| set a, recovered (L2 < 3.2e-4) | graded 45/59 | 33/59 | loses mostly q1/(1+q2): 16 -> 6 |
+| set a, exact (L2 < 1e-6) | graded 0/59 | 10/59 | gains exact sqrt(q1) equations |
+
+- **Meaning.** One Stage 2 method (snap) keeps the core Hill result: on hill and rh3, where PySR alone
+  fails, snap gives the exact invariant I11 and PySR recovers the surface. It loses rh2, the one case
+  where the rotation leaves a nearly flat direction; PySR alone solves rh2, so the "beats PySR alone"
+  claim is unchanged. On set a snap is all-or-nothing: when rounding passes, the rows are exact (10
+  equations become exactly recoverable, which graded never achieves); when it fails, snap returns the
+  raw Stage 1 rows and PySR does worse than with graded.
+- **Why.** Graded and gated always clean the rows (drop off-degree or small weights) even when the
+  weights stay real numbers. Snap only cleans by rounding, so on n = 2 quadratic forms, whose true
+  coefficients are not small fractions of each other after rref, it rarely passes and nothing is cleaned
+  (degree-1 leakage stays). On rh2 the gated drop finds I11; snap's rref + rounding cannot remove the
+  other nine small terms within the 2x tolerance.
+- **Honest notes.** One seed; differences of a few equations are noise, but 45 vs 33 and 0 vs 10 are not.
+  Set a PySR budget is 0.25 h (as PYSR-DIFF), Hill 1 h (not the 24 h ladder budget). One snap row rounds
+  to something far from the truth (sa_d03_08). 20 set a tasks first crashed on a probe bug (fractional
+  exact rows read as floats) and were rerun; none missing.
+- **Contribution supported.** A single, simple Stage 2 rule is viable for the core claim (Hill) and is the
+  only variant that yields exact set a formulas. The cost: weaker approximate recovery on set a and rh2.
+  A drop step (zero small / off-degree weights before rounding) is what snap lacks; adding it would make
+  snap close to gated/graded.

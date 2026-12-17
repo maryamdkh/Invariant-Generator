@@ -1,0 +1,93 @@
+SNAP-ONLY (RESEARCH_LOG 132): snap as the only Stage 2 method
+
+== Hill ladder (Stage 3 PySR 1 h each; recovered = fresh relative L2 < 3.2e-4)
+case   arm      D  fresh L2  rec  Stage 2 row
+vm25   gated    -   1.3e-05  yes  J1 = -0.162562*I11
+vm25   snap     1   4.2e-05  yes  J1 = 0.207999*I11   exact: 0 0 0 0 0 0 0 0 0 0 1 0 0
+vm100  gated    -   1.4e-05  yes  J1 = -0.0399949*I11
+vm100  snap     1   4.3e-05  yes  J1 = 0.0524457*I11   exact: 0 0 0 0 0 0 0 0 0 0 1 0 0
+hill   gated    -   1.1e-05  yes  J1 = -1.58264*I11
+hill   snap     1   4.3e-05  yes  J1 = 2.06967*I11   exact: 0 0 0 0 0 0 0 0 0 0 1 0 0
+rh2    gated    -   1.2e-06  yes  J1 = -1.19932*I11
+rh2    snap     1   1.2e-03   no  J1 = 1.85409e-05*I1 - 0.522186*I2 + 0.0020395*I3 + 1.43347*I4 - 4.3687*I5 - 0.870755*I6 + 1.60536*I7 + 2.7777*I11 - 0.00281822*I12 + 0.0719943*I13   e
+rh3    gated    -   1.0e-05  yes  J1 = -1.57933*I11
+rh3    snap     1   3.9e-05  yes  J1 = 2.05537*I11   exact: 0 0 0 0 0 0 0 0 0 0 1 0 0
+
+== Set a (59 equations with an n from S-ours; PySR 0.25 h per arm)
+                               graded           snap
+recovered < 3.2e-4             45/59          33/59 
+  q1/(1 + q2)                  16/21           6/21 
+  sqrt(q1)                     19/19          16/19 
+  sqrt(q1) + q2                10/19          11/19 
+recovered < 1e-6                0/59          10/59 
+  q1/(1 + q2)                   0/21           0/21 
+  sqrt(q1)                      0/19          10/19 
+  sqrt(q1) + q2                 0/19           0/19 
+
+only graded recovers (3.2e-4): 17 sa_d02_00 sa_d02_02 sa_d03_04 sa_d03_06 sa_d03_09 sa_d04_03 sa_d06_03 sa_d06_04 sa_d06_05 sa_d06_08 sa_d08_02 sa_d08_03 sa_d08_05 sa_d08_07 sa_d10_03 sa_d10_05 sa_d12_03
+only snap recovers (3.2e-4):   6 sa_d03_03 sa_d04_07 sa_d06_07 sa_d08_09 sa_d10_04 sa_d10_08
+snap lower fresh L2 than graded: 20/59 (single seed; PySR noise)
+snap rounded (a denominator passed): 23/59; denominators [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 6, 6]
+rounded but far from the true forms (sin > 0.05): sa_d03_08
+Stage 1 reproduces VARCHECK (|val diff| <= 1%): 59/59
+
+equation      n form            graded L2    snap L2   D  sin snap
+sa_d02_00     1 sqrt(q1)          5.2e-05    1.2e-03   2   3.9e-03
+sa_d02_02     1 sqrt(q1)          5.7e-05    3.0e-03   1   9.1e-03
+sa_d02_08     1 sqrt(q1) + q2     2.4e-03    3.6e-03   6         -
+sa_d03_00     1 sqrt(q1)          4.5e-05    7.3e-05   -   2.0e-04
+sa_d03_01     1 sqrt(q1)          2.3e-05    5.5e-05   4   1.2e-04
+sa_d03_03     2 q1/(1 + q2)       1.5e-03    1.0e-04   -   1.1e-03
+sa_d03_04     2 q1/(1 + q2)       5.2e-05    7.1e-03   3   1.9e-03
+sa_d03_05     2 q1/(1 + q2)       2.6e-03    4.9e-04   6   6.2e-03
+sa_d03_06     2 q1/(1 + q2)       7.8e-05    8.4e-03   -   1.4e-03
+sa_d03_07     2 sqrt(q1) + q2     1.2e-03    1.3e-03   -   7.3e-03
+sa_d03_08     2 sqrt(q1) + q2     5.0e-04    2.6e-03   3   5.9e-02
+sa_d03_09     2 sqrt(q1) + q2     1.7e-04    5.4e-04   -   1.1e-02
+sa_d04_00     1 sqrt(q1)          9.6e-05    1.7e-04   3   4.6e-04
+sa_d04_01     1 sqrt(q1)          4.7e-05    1.2e-04   -   2.7e-04
+sa_d04_02     1 sqrt(q1)          3.3e-05    4.6e-05   4   1.6e-04
+sa_d04_03     2 q1/(1 + q2)       1.2e-04    9.4e-04   -   1.2e-03
+sa_d04_04     3 q1/(1 + q2)       1.1e-03    1.4e-03   -         -
+sa_d04_05     2 q1/(1 + q2)       6.0e-05        nan   -   8.7e-04
+sa_d04_06     3 q1/(1 + q2)       8.7e-03    1.1e-02   -         -
+sa_d04_07     2 sqrt(q1) + q2     6.1e-04    2.7e-04   -   6.0e-03
+sa_d04_08     2 sqrt(q1) + q2     7.2e-04    1.2e-03   1   1.0e-02
+sa_d04_09     2 sqrt(q1) + q2     5.4e-04    1.0e-03   -   1.4e-02
+sa_d06_00     1 sqrt(q1)          2.2e-05    1.1e-08   2   0.0e+00
+sa_d06_01     1 sqrt(q1)          3.3e-05    4.6e-08   2   0.0e+00
+sa_d06_02     1 sqrt(q1)          1.9e-05    1.4e-07   2   1.5e-08
+sa_d06_03     2 q1/(1 + q2)       1.6e-04    9.0e-04   -   2.6e-03
+sa_d06_04     2 q1/(1 + q2)       5.0e-05    5.1e-03   -   1.2e-03
+sa_d06_05     2 q1/(1 + q2)       1.1e-04    2.9e-03   -   1.1e-03
+sa_d06_06     2 q1/(1 + q2)       1.0e-04    2.7e-04   -   2.4e-03
+sa_d06_07     2 sqrt(q1) + q2     3.2e-04    1.3e-04   -   9.5e-03
+sa_d06_08     2 sqrt(q1) + q2     1.9e-04    1.2e-03   -   6.0e-03
+sa_d06_09     2 sqrt(q1) + q2     3.0e-04    1.5e-04   -   8.2e-03
+sa_d08_00     1 sqrt(q1)          2.0e-05    2.0e-08   2   0.0e+00
+sa_d08_01     1 sqrt(q1)          2.4e-05    1.0e-10   4   0.0e+00
+sa_d08_02     1 sqrt(q1)          2.8e-05    6.8e-04   1   3.8e-03
+sa_d08_03     2 q1/(1 + q2)       1.4e-04    6.5e-03   -   3.1e-03
+sa_d08_04     2 q1/(1 + q2)       1.1e-04    1.5e-04   -   1.9e-03
+sa_d08_05     2 q1/(1 + q2)       1.5e-04    8.7e-03   -   1.9e-03
+sa_d08_06     2 q1/(1 + q2)       9.5e-05    1.0e-04   -   1.9e-03
+sa_d08_07     2 sqrt(q1) + q2     2.7e-04    3.2e-04   -   8.7e-03
+sa_d08_08     2 sqrt(q1) + q2     5.8e-05    1.8e-04   -   1.0e-02
+sa_d08_09     2 sqrt(q1) + q2     5.2e-04    1.0e-04   2   1.6e-02
+sa_d10_00     1 sqrt(q1)          2.9e-05    2.2e-04   3   1.4e-03
+sa_d10_01     1 sqrt(q1)          2.1e-05    3.9e-10   2   0.0e+00
+sa_d10_02     1 sqrt(q1)          2.2e-05    3.1e-08   2   0.0e+00
+sa_d10_03     2 q1/(1 + q2)       2.7e-04    3.0e-03   -   5.4e-03
+sa_d10_04     2 q1/(1 + q2)       1.1e-03    1.9e-04   -   3.5e-03
+sa_d10_05     2 q1/(1 + q2)       1.5e-04    8.7e-03   -   2.7e-03
+sa_d10_06     2 q1/(1 + q2)       2.4e-04    2.9e-04   -   4.5e-03
+sa_d10_07     2 sqrt(q1) + q2     7.9e-05    8.3e-05   -   1.1e-02
+sa_d10_08     2 sqrt(q1) + q2     3.8e-04    1.0e-04   -   9.3e-03
+sa_d10_09     2 sqrt(q1) + q2     2.3e-04    2.0e-04   -   1.2e-02
+sa_d12_00     1 sqrt(q1)          5.6e-05    1.0e-08   2   0.0e+00
+sa_d12_01     1 sqrt(q1)          2.6e-05    1.1e-07   2   0.0e+00
+sa_d12_02     1 sqrt(q1)          4.5e-05    2.9e-12   4   0.0e+00
+sa_d12_03     2 q1/(1 + q2)       2.5e-04    3.9e-04   -   4.4e-03
+sa_d12_07     2 sqrt(q1) + q2     1.1e-04    1.0e-04   -   1.7e-02
+sa_d12_08     2 sqrt(q1) + q2     1.1e-04    1.1e-04   -   1.8e-02
+sa_d12_09     2 sqrt(q1) + q2     5.3e-05    8.3e-05   -   1.3e-02

@@ -128,10 +128,9 @@ equations); Q1 decoders tie (28 vs 25 of 95) at 2x time -> [64,64] + equal
 suffices (author to confirm). Next: Yld2004.
 SNAP-ONLY (entry 132, author: one Stage 2 method for the paper): snap
 vs gated on the Hill ladder and snap vs graded on set a, both through
-PySR; snap fixes now opt-in config (Hill IDENTICAL). Run 1: 49/69 done;
-20 set a tasks crashed on a probe bug (fractional exact rows), fixed;
-rerun `cluster/tasks_snaponly_rerun.txt`. Interim: Hill gated 5/5, snap
-4/5 (rh2 lost).
+PySR; snap fixes now opt-in config (Hill IDENTICAL). Done 69/69:
+Hill gated 5/5, snap 4/5 (rh2 lost); set a graded 45/59 vs snap 33/59 at
+3.2e-4, but snap 10/59 exact (1e-6) vs graded 0. Stage 2 choice open.
 
 ## Next steps (agreed)
 
