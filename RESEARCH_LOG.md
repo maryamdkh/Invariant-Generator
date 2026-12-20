@@ -3161,3 +3161,134 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   PySR alone fails) and gives exact set a recovery that graded never
   gives, but loses rh2 (which PySR alone solves) and 12 approximate set a
   recoveries. Which Stage 2 the paper uses is the author's call (one seed).
+
+## 133. Decision: [64, 64] decoder for the paper; ablations to the appendix (2026-12-18)
+
+- Goal: fix the Stage 1 network before writing the paper's Stage 1 section.
+- Decision (author): the paper uses the smaller decoder, [64, 64] with the
+  equal encoder start (entry 131: bigger decoder 25 vs 28 recovered of 95
+  differing equations, 2x Stage 1 time). The bigger decoder
+  ([256, 256, 256]) goes to the appendix as a decoder-size ablation
+  (entries 129, 131). The single-utol rule (entries 116, 129, 131) goes to
+  the appendix as a second ablation.
+- Writing constraint (author): Stage 1 must read as simple and clear, to
+  pre-empt reviewer criticism that it is complex (supervisor raised this
+  several times).
+
+## 134. Decision: snap is the only Stage 2 method in the paper (2026-12-18)
+
+- Decision (author): Stage 2 in the paper is snap only. Only experiments
+  that work with snap are reported (entry 132, reports/stage2_methods_table.md):
+  Feynman ladder; Hill ladder vm25, vm100, hill, rh3. rh2 (dense row) and
+  CB2001 (fit 7x worse) are left out for now; more may be added if they
+  are made to work with snap. Graded and gated are not described.
+
+## 135. Note: PySR alone on aligned Hill with the full 1 h budget (2026-12-18)
+
+- The author reports that PySR alone on aligned Hill (HILL-B settings) was
+  also run for the full 1 h and gave the same result: not recovered, loss
+  plateau as in the 1116 s run. With RH3-B-max (92 min, maxsize 150) on
+  rotated Hill, both failing PySR-alone cases have at least the 1 h budget
+  that ours gets, so the yield comparison is budget-fair.
+- Paper: state that PySR alone was given at least the same 1 h budget.
+
+## 136. TENSOR-SNAP: learned A vs true Hill tensor for the paper's snap runs (2026-12-18)
+
+- Goal (author): show in Results how closely the learned structure tensor
+  matches the true one on the yield surfaces. The F' cosines (log 61-65)
+  were measured on the gated Stage 2 runs; the paper reports snap, whose
+  Stage 2 checkpoints stayed on Vera.
+- Done: `experiments/probes/tensor_alignment_snap.py` reruns snap Stage 2
+  (settings of snap_only.py) from the seed-42 ladder Stage 1 checkpoints
+  into `experiments/outputs/tensor_alignment_snap/work/` (SNAP-ONLY result
+  files untouched) and compares learned A (Mandel 6x6) with the true M.
+  The rerun reproduces the Vera snap rows exactly (I11, raw coefficients
+  0.207999 / 0.0524457 / 2.06967 / 2.05537).
+- Result (vm25 / vm100 / hill / rh3), 1 - Frobenius cosine:
+  after Stage 1 7.7e-5 / 5.7e-5 / 3.6e-5 / 3.6e-5; after snap Stage 2
+  6.2e-9 / 6.5e-9 / 3.8e-9 / 2.4e-9. Max entry difference (unit norm)
+  5.3e-5 / 5.4e-5 / 3.7e-5 / 3.3e-5. Eigenvalues (scaled by the largest)
+  match to 4 digits (hill: 0.53791 0.59763 0.65741 0.79303 1 vs 0.53789
+  0.59766 0.65742 0.79297 1); the hydrostatic eigenvalue is 5e-5 (Hill) and
+  1.3e-4 (von Mises) instead of 0. rh3 has the same eigenvalues as hill:
+  the rotation is carried by the eigenvectors of A.
+- Figure: `experiments/probes/plot_tensor_alignment.py` ->
+  `paper/ijcai27/figures/tensor_alignment.pdf` (true M, learned A for rh3;
+  all entries learned vs true for the four surfaces).
+- The second-order tensor a enters only I4-I10, which Stage 2 removes on
+  all four surfaces, and none of the true surfaces depends on it: a has
+  no ground truth here and is not reported.
+- No shared code changed.
+
+- Error floor of c*sqrt(s:A:s) vs truth from the learned tensor alone (5000 random directions): vm25 3.6e-5, vm100 3.8e-5, hill 2.6e-5, rh3 2.3e-5; the pipeline fresh error is 3.9-4.3e-5, so most of it is tensor precision.
+
+## 137. Pre-submission review of the paper draft for IJCAI-27 AI4Science (2026-12-19)
+
+- Goal (author): reviewer-style assessment of the draft PDF
+  (`~/Downloads/invariant_generator_paper_draft.pdf`) for the IJCAI-27
+  AI4Science track, with the track's rules checked on the official pages.
+- Output: `paper/ijcai27/REVIEW_2026-12-19.md` (track rules, desk-reject
+  risks, three mock reviews, draft-vs-record mismatches, prioritised plan).
+- Key facts: full paper 11 Jan 2027 (abstract 4 Jan on the main track;
+  confirm for AI4Science); no rebuttal in AI4Science; track-fit desk reject
+  and no transfer to the main track; IJCAI generative-AI policy forbids AI
+  writing the text (polishing only) and requires a Use of AI statement for
+  AI-assisted code / experiments / analysis.
+- Main findings: PDF not anonymous and unfinished (desk reject as is);
+  single seed (McNemar exact on the existing seed: p = 1.5e-10 / 1.3e-12 /
+  7.9e-9 for L1 / L2 / L3); missing baselines that already exist (yield
+  C / D / E); uncited close prior work (Kahlmeyer et al. AAAI 2025, SRSD
+  dummy, ST-GPSR CMAME 2026); Hill solvable by linear least squares on y^2
+  (ANALYSIS.md) must be addressed in the paper; network setting / Stage 1
+  rule of the reported runs differ from the method text (ladder random
+  start, yield one start and old rule, ablations equal start).
+- No code or experiment changed. Decisions are the author's.
+
+## 138. PAPER-RUNS: seeds, yield with the final setting, gradient-subspace baseline (2026-12-20)
+
+- Decision (author, 2026-12-20): the paper describes the network that
+  produced the ladder: [64, 64], random encoder start, 3 restarts per n
+  (restart 0 from the reference gradients). This replaces the equal start
+  of entry 133 for the paper text; the equal start stays as what the bigger
+  decoder needs (appendix ablations ran with it, say so).
+- Three runs prepared for Vera (allocation ends 1 Jan):
+  1. PAPER-SEEDS: Feynman ladder original / L1 / L2 / L3, both arms, seeds
+     43-46 (5 seeds with 42). Ours = `configs/feynman_redundant_linear_knee_signed_gate.toml`
+     (frozen rule; the seed-42 ladder numbers are this rule), PySR alone =
+     `configs/feynman_pysr_paper.toml`; 8 cores, PySR 1 h, as seed 42. Only
+     training init and the PySR seed change (data split fixed). Task lists
+     `cluster/tasks_seeds_<level>.txt`, 476 each, seed-major.
+     Why 5 seeds: SRBench uses 10 runs per problem, most ML papers 3-5;
+     our LLM-SRBench run used 5. Cost per extra seed (from the seed-42
+     timings): ours 184 + PySR alone 285 task-hours = ~3,750 core-hours;
+     10 seeds would need ~34,000 core-hours, not possible before 1 Jan.
+     Submitted in two halves (seeds 43-44, then 45-46) so 3 seeds land
+     first if the allocation runs short.
+  2. PAPER-YIELD: vm25, vm100, hill, rh3 with the paper's final setting
+     (unified Stage 1 rule of entry 114: NRMSE, 2x reference, knee 1.25 with
+     last-n check, no gate, 3 restarts with reference start; snap Stage 2
+     with the SNAP-ONLY settings; PySR 1 h). Configs `configs/paper/yield/`,
+     generated from `configs/hill_ladder/` (diff = only those keys). Ours
+     seeds 42-46 (20 tasks), PySR alone seeds 43-46 (16 tasks; seed 42
+     exists). Fixes the mismatch that the yield Stage 1 used one start and
+     the old RMSE rule.
+  3. GRAD-SUB: "is the trained encoder needed?" Encoder rows = top-n right
+     singular vectors of the reference MLP's input gradients (the start of
+     ours' restart 0), n = ours' n, same target choice, same snap Stage 2
+     (frozen-row refits) and Stage 3 (PySR 1 h). 322 tasks = every equation
+     ours reduces at seed 42 (orig 6, L1 108, L2 103, L3 105; n from the
+     exact replay of the frozen rule). Probe `experiments/probes/grad_subspace.py`,
+     `cluster/gradsub_array.sbatch`.
+- Code: `experiments/probes/paper_runs_make.py` (task lists, configs, config
+  checks), `cluster/paper_runs_submit.sh` (yield | gradsub | seeds1 |
+  seeds2). No shared code changed (new probe, configs, task lists only).
+- Smoke tests (Mac, outputs in `results/_smoke/`): GRAD-SUB on L1 I_12_1
+  (n = 2): encoder = gradient rows (max diff 1.7e-8), same target as ours,
+  snap D = 1 rows u1+u4, u2+u3 (as ours), PySR J2*J1, recovered.
+  PAPER-YIELD hill with Stage 1 cut to 1000 epochs: ran end to end, ours
+  and PySR alone with fresh scores; 1000 epochs took 281 s, so full Stage 1
+  can take up to ~4 h (wall time 12 h). Submit script dry-run with a fake
+  sbatch: all 11 arrays get the intended settings.
+- Estimated total: ~15,000 core-hours (Feynman, 4 seeds) + up to ~2,000
+  (yield) + ~1,300 (GRAD-SUB).
+- Status: ready for Vera (`cluster/README.md`, "PAPER-RUNS").

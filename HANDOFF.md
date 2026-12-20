@@ -132,6 +132,11 @@ PySR; snap fixes now opt-in config (Hill IDENTICAL). Done 69/69:
 Hill gated 5/5, snap 4/5 (rh2 lost); set a graded 45/59 vs snap 33/59 at
 3.2e-4, but snap 10/59 exact (1e-6) vs graded 0. Stage 2 choice open.
 
+
+PAPER-RUNS (entry 138): paper network = [64,64] random start (author).
+Three Vera runs ready: Feynman ladder seeds 43-46 both arms, yield with the
+final setting (5 seeds), gradient-subspace baseline (322 eqs). Submit with
+`bash cluster/paper_runs_submit.sh yield|gradsub|seeds1|seeds2`.
 ## Next steps (agreed)
 
 1. Done: LLM-SRBench 5 seeds (entry 32).

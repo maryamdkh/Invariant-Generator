@@ -1344,3 +1344,21 @@ kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows a
   only variant that yields exact set a formulas. The cost: weaker approximate recovery on set a and rh2.
   A drop step (zero small / off-degree weights before rounding) is what snap lacks; adding it would make
   snap close to gated/graded.
+
+## TENSOR-SNAP: learned A vs true tensor, snap runs (RESEARCH_LOG 136)
+
+- **Result.** On vm25, vm100, hill and rh3 the learned A after snap Stage 2
+  equals the true tensor up to scale: 1 - cosine 2.4e-9 to 6.5e-9, largest
+  entry difference 3e-5 to 5e-5 (unit norm), eigenvalues to 4 digits.
+- **Meaning.** The pipeline recovers the physical structure, not only a
+  formula that fits: the anisotropy (and on rh3 the rotation) is read off A.
+  The rotated surface gives the same eigenvalues as the aligned one; the
+  rotation sits in the eigenvectors.
+- **Why Stage 2 sharpens A.** Stage 1 is already close (1 - cos 4e-5 to 8e-5);
+  once the row is exactly I11, the refit only has to fit A, which improves
+  it by four orders of magnitude.
+- **Caveats.** One seed. The hydrostatic eigenvalue is 5e-5 to 1.3e-4
+  instead of 0 (pressure-insensitivity is learned, not imposed). a has no
+  ground truth on these surfaces (I4-I10 removed by Stage 2).
+- **Contribution supported.** Interpretable structure: the learned tensor
+  is the material's anisotropy tensor (Results, Figure tensor_alignment).

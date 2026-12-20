@@ -291,3 +291,27 @@ bug, fixed in log 132). On Vera, after `git pull`:
       --array=1-$(wc -l < cluster/tasks_snaponly_rerun.txt)%40 cluster/snaponly_array.sbatch
 
 Then the same rsync back and scoring as above.
+
+## PAPER-RUNS: seeds, yield final setting, gradient-subspace baseline (RESEARCH_LOG 138, Vera CPU)
+
+Data needed on Vera (already there from the ladder, DEC-CMP and SNAP-ONLY):
+`data/feynman_all`, `data/feynman_redundant/{L1,L2,L3}`, `data/hill_ladder_full`.
+
+On Vera, from `~/Invariant-Generator`:
+
+    git pull
+    bash cluster/paper_runs_submit.sh yield
+    bash cluster/paper_runs_submit.sh gradsub
+    bash cluster/paper_runs_submit.sh seeds1
+    bash cluster/paper_runs_submit.sh seeds2
+
+seeds1 = Feynman seeds 43-44 (8 arrays), seeds2 = seeds 45-46. Results:
+`results/yield_benchmark/paper_yield_{a,b}/`, `results/gradsub/`,
+`results/feynman_benchmark/seeds_<level>_{a,b}/`.
+
+Back on the Mac:
+
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/yield_benchmark/paper_yield_a/ results/yield_benchmark/paper_yield_a/
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/yield_benchmark/paper_yield_b/ results/yield_benchmark/paper_yield_b/
+    rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/gradsub/ results/gradsub/
+    rsync -av --include='seeds_*/***' --exclude='*' vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/ results/feynman_benchmark/
