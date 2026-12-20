@@ -48,3 +48,7 @@ data/synthetic/
 
 # Redundant-input Feynman (regenerate: scripts/prepare_redundant_feynman.py)
 data/feynman_redundant/
+
+# Vera rerun artefacts (RESEARCH_LOG 139)
+archive_vera/
+cluster/tasks_rerun/

@@ -3292,3 +3292,32 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Estimated total: ~15,000 core-hours (Feynman, 4 seeds) + up to ~2,000
   (yield) + ~1,300 (GRAD-SUB).
 - Status: ready for Vera (`cluster/README.md`, "PAPER-RUNS").
+
+## 139. PAPER-RUNS hit the Vera home file quota; rerun of failed tasks only (2026-12-20)
+
+- What happened: all PAPER-RUNS arrays were submitted together (~360 tasks
+  running at once, ~100 temporary files each). The Vera home quota (60,000
+  files; space was fine, 22 of 30 GiB) filled and every running task failed
+  with `OSError: [Errno 122] Disk quota exceeded` (author's sacct and log
+  greps). `C3SE_quota`: 60,018 / 60,000 files.
+- sacct (from 2026-12-18): finished vs failed per array: gradsub 117 / 205;
+  paper-yield-a 0 / 20 (the run itself finished; writing
+  benchmark_summary.json at the end failed); paper-yield-b 16 / 0;
+  seeds-orig-a 249 / 227, orig-b 116 / 360, L1-a 101 / 375, L1-b 42 / 434,
+  L2-a 81 / 395, L2-b 8 / 468, L3-a 40 / 436, L3-b 14 / 462. Finished
+  summary counts on disk match the COMPLETED counts.
+- File use (du --inodes): results/feynman_benchmark 16,037 (finished
+  tasks plus the folders failed tasks left), cluster/logs 4,848,
+  results/pysrdiff 2,382, varcheck 2,197, snaponly 510 (all three already
+  on the Mac), .julia 5,427, editor caches ~7,000.
+- Fix: `cluster/paper_runs_rerun.sh` (check | clean | pack | submit).
+  check counts failed tasks and the files they left; clean deletes only
+  failed tasks' output folders; pack turns cluster/logs and the three
+  Mac-copied result folders into .tar.gz files in archive_vera/ (removed
+  only after the archive reads back); submit resubmits only failed tasks
+  (missing summary, or a summary mentioning the quota error) with
+  MAXRUN=8 running per array (~80 at once, ~8,000 temporary files at peak).
+  Tested on the Mac with fake results and a fake sbatch: finished tasks
+  kept, partial and quota-error tasks removed and resubmitted, the complete
+  paper-yield-b array not resubmitted.
+- Lesson: on Vera, keep the total number of running tasks below ~100.

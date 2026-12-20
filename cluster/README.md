@@ -309,6 +309,14 @@ seeds1 = Feynman seeds 43-44 (8 arrays), seeds2 = seeds 45-46. Results:
 `results/yield_benchmark/paper_yield_{a,b}/`, `results/gradsub/`,
 `results/feynman_benchmark/seeds_<level>_{a,b}/`.
 
+Rerun after a quota failure (RESEARCH_LOG 139; never submit everything at
+once again, Vera's home quota is 60,000 files):
+
+    bash cluster/paper_runs_rerun.sh check
+    bash cluster/paper_runs_rerun.sh clean
+    bash cluster/paper_runs_rerun.sh pack
+    bash cluster/paper_runs_rerun.sh submit
+
 Back on the Mac:
 
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/yield_benchmark/paper_yield_a/ results/yield_benchmark/paper_yield_a/
