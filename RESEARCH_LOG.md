@@ -3321,3 +3321,14 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   kept, partial and quota-error tasks removed and resubmitted, the complete
   paper-yield-b array not resubmitted.
 - Lesson: on Vera, keep the total number of running tasks below ~100.
+- Rerun status (2026-12-22): paper-yield-a 20 / 20, seeds-orig-a and L3-a
+  complete; PySR-alone L1-L3 still running (233 not done). No quota errors
+  seen in the rerun logs read so far (53,837 / 60,000 files). The failures
+  shown are Julia crashes inside SymbolicRegression (segmentation fault or
+  abort after 8-32 min; L3-b tasks 392, 393, 395 and orig-b 122 visible in
+  the author's screenshot), consistent with the rare random crash of entry
+  131 that remains with one GC thread. The arrays ours had finished with 2
+  (L1) and 1 (L2) failures, GRAD-SUB 1, cause not yet read from their logs.
+  Plan: when the queue is empty, check, clean, submit again with the same
+  seeds, until check reports 0. A crashed task is missing data, never a
+  "not recovered".
