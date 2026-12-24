@@ -3462,3 +3462,8 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   I_13_12, I_50_26; L2 I_29_16 with n = 3 (x1, x2, theta1 - theta2, its true
   number of variables). References there up to 0.84, chosen n 0.007-0.014.
   Stage 1 took 30-38 min per equation on the busy Mac. Feynman step cleared.
+- File quota estimate for Vera (measured on the test task: ~5 files per
+  training, 77 for a 12-training task; mean 17 trainings per L2 task): running
+  ~6,000 (56 at once), finished ~8,200, logs ~2,800, yield ~1,800 = ~19,000
+  files. Start the Feynman arrays only when `C3SE_quota` shows at most ~38,000;
+  `paper_final.sh packold` zips the older Feynman run folders if needed.

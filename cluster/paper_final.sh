@@ -2,6 +2,7 @@
 # PAPER-FINAL (RESEARCH_LOG 141): ours with the single final setting, on Vera.
 # Run from the repository root:
 #   bash cluster/paper_final.sh pack        # zip finished PAPER-RUNS results (already on the Mac) to free files
+#   bash cluster/paper_final.sh packold     # also zip every older Feynman run folder (all but final_*); safe while final jobs run
 #   bash cluster/paper_final.sh yield       # step 1: ours on vm25, vm100, hill, rh3, seeds 42-46 (20 tasks)
 #   bash cluster/paper_final.sh feynman     # step 2: ours on L1, L2, L3, original, seeds 42-46 (2380 tasks)
 #   bash cluster/paper_final.sh baseline42  # step 3: PySR alone, seed 42, original/L1/L2 (357 tasks; was on Arrhenius)
@@ -74,5 +75,13 @@ case "${1:-}" in
             tar czf "$t" "$d" && tar tzf "$t" > /dev/null && rm -rf "$d" && echo "packed $d -> $t"
         done
         mkdir -p cluster/logs ;;
-    *) echo "usage: bash cluster/paper_final.sh pack | yield | feynman | baseline42 | check" >&2; exit 1 ;;
+    packold)
+        mkdir -p archive_vera; stamp=$(date +%Y%m%d_%H%M)
+        for d in $FEY/*/; do
+            d=${d%/}
+            case "$(basename "$d")" in final_*|splits) continue ;; esac
+            t=archive_vera/$(basename "$d")_$stamp.tar.gz; n=$(find "$d" | wc -l | tr -d " ")
+            tar czf "$t" "$d" && tar tzf "$t" > /dev/null && rm -rf "$d" && echo "packed $d ($n files) -> $t"
+        done ;;
+    *) echo "usage: bash cluster/paper_final.sh pack | packold | yield | feynman | baseline42 | check" >&2; exit 1 ;;
 esac
