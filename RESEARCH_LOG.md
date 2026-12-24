@@ -3448,4 +3448,10 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Honest: this rule was chosen after seeing the ladder, L3 included, so L3 is
   no longer held out. In its favour: flat in the cap, set a unchanged, a rule is
   removed rather than added. A clean check would be a fresh data seed.
-
+- Checks on the Mac (2026-12-24): snap + 1% drop from the equal-start [64,64]
+  Stage 1 checkpoints (seed 42, `equal_start_snap.py <case> 0.01` ->
+  `experiments/outputs/equal_start_snap_drop/`): row = I11 alone on 4 / 4
+  surfaces (without the drop 1 / 4), 1 - cos 3.5e-9 to 3.8e-9, val 0.0013.
+  Final hill config end to end through `run_yield_benchmark.py` with 150
+  epochs and 1 min PySR (seed 43): runs, settings reach the checkpoints
+  (smoke test only, no accuracy meaning). Yield step cleared for Vera.

@@ -1,0 +1,30 @@
+{
+ "case": "vm100",
+ "n": 1,
+ "stage1_checkpoint": "results/stage1_bigdec_small_equal/vm100/stage1/n01/seed043/checkpoint_best.pt",
+ "restart_val": [
+  0.0018852868532840197,
+  0.0010587820734176807,
+  0.001686126473889966
+ ],
+ "snapped": true,
+ "exact_rows": [
+  [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "1",
+   "0",
+   "0"
+  ]
+ ],
+ "stage2_val": 0.0012775847487007245,
+ "one_minus_cosine": 3.738846010570285e-09
+}
