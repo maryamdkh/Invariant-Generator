@@ -150,7 +150,9 @@ IDENTICAL. Configs `configs/paper/final/`, script `cluster/paper_final.sh`,
 steps in `cluster/README.md`. Reason: L1-L3 lose only where Stage 1 gives up on
 a poor reference (with the right variables ours = PySR alone on the original
 inputs), and yield needs the equal start. Forecast L1-L3 ~71-73% vs ceiling
-74.4%; yield expected 5/5. NOT RUN YET.
+74.4%; yield expected 5/5. Mac checks passed
+(yield rows 4/4, blocked Feynman equations 7/7); commands given to the author
+2026-12-24, results pending.
 
 ## Next steps (agreed)
 

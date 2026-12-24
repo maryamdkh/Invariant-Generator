@@ -3455,3 +3455,10 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   Final hill config end to end through `run_yield_benchmark.py` with 150
   epochs and 1 min PySR (seed 43): runs, settings reach the checkpoints
   (smoke test only, no accuracy meaning). Yield step cleared for Vera.
+- Feynman check on the Mac (`paper_final_check.py`, Stages 1-2 of the final
+  config, seed 43, 7 equations the gate blocked in the seed-43 run or nearly
+  always blocks -> `experiments/outputs/paper_final_check/`): 7 / 7 right
+  variables with exact rows: L2 III_15_12, I_30_3, II_6_15b, I_40_1; L3
+  I_13_12, I_50_26; L2 I_29_16 with n = 3 (x1, x2, theta1 - theta2, its true
+  number of variables). References there up to 0.84, chosen n 0.007-0.014.
+  Stage 1 took 30-38 min per equation on the busy Mac. Feynman step cleared.
