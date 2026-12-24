@@ -228,6 +228,14 @@ def sparsest_integer_basis(rows: np.ndarray, *, max_coefficient: int = 3) -> np.
     return np.vstack(basis)
 
 
+def drop_small_terms(rows: np.ndarray, term_std: np.ndarray, min_share: float) -> np.ndarray:
+    """Zero every input whose term |s_ij| std(x_j) is below min_share of the
+    row's largest term in all rows."""
+    share = np.abs(rows) * term_std[None, :]
+    share /= share.max(axis=1, keepdims=True).clip(1e-300)
+    return np.where(share.max(axis=0)[None, :] < min_share, 0.0, rows)
+
+
 def snap_encoder_rows(R: np.ndarray, *, denominator: int) -> tuple[np.ndarray, float]:
     """Rescale each row and round it to multiples of 1/denominator.
 
@@ -328,6 +336,14 @@ def _snap_encoder_from_checkpoint(
     if config.sparsification.snap_drop_constant_inputs and model.normalizer is not None:
         # A constant input only shifts J; the decoder bias absorbs it.
         source_raw[:, std < 1e-6] = 0.0
+    if config.sparsification.snap_min_term_share > 0:
+        # Measured on the data: the normalizer's std dates from the start of
+        # training, before the structural tensors were learned.
+        with torch.no_grad():
+            term_std = model.raw_invariant_features(
+                torch.as_tensor(data.X_train, dtype=torch.float32, device=device)
+            ).cpu().numpy().astype(np.float64).std(axis=0)
+        source_raw = drop_small_terms(source_raw, term_std, config.sparsification.snap_min_term_share)
     canonical = canonical_encoder_rows(source_raw)
     source_state = deepcopy(model.state_dict())
 

@@ -1,0 +1,34 @@
+== L1 (475 equation-seeds): ours 336, ceiling 353, lost 45, gained 28
+   stage 1/2 right          381: ours  295  ceiling  297
+   stage 1/2 n<d             38: ours   20  ceiling   21
+   stage 1/2 no-reduction    45: ours   13  ceiling   25
+   stage 1/2 n>d             11: ours    8  ceiling   10
+   lost pysr-cap       22  {'test_1': 1, 'test_9': 2, 'II_24_17': 1, 'I_40_1': 1, 'I_48_2': 2, 'II_6_15a': 1, 'test_8': 3, 'III_4_33': 1, 'I_32_17': 1, 'III_4_32': 1, 'I_44_4': 2, 'I_24_6': 1, 'I_15_3x': 1, 'II_13_34': 1, 'II_35_21': 1, 'test_17': 1, 'II_13_23': 1}
+   lost no-reduction   13  {'test_19': 4, 'I_29_16': 2, 'III_8_54': 2, 'I_30_3': 2, 'I_50_26': 2, 'test_14': 1}
+   lost n<d             7  {'test_7': 4, 'test_12': 1, 'II_13_23': 1, 'I_6_2b': 1}
+   lost n>d             2  {'I_16_6': 1, 'I_15_3x': 1}
+   lost pysr-other      1  {'II_13_23': 1}
+   gained {'right': 21, 'n<d': 6, 'no-reduction': 1}
+== L2 (476 equation-seeds): ours 308, ceiling 354, lost 70, gained 24
+   stage 1/2 right          363: ours  279  ceiling  284
+   stage 1/2 no-reduction    64: ours    6  ceiling   38
+   stage 1/2 n>d              9: ours    5  ceiling    9
+   stage 1/2 rows             2: ours    0  ceiling    1
+   stage 1/2 n<d             38: ours   18  ceiling   22
+   lost no-reduction   33  {'I_40_1': 3, 'test_6': 4, 'III_8_54': 4, 'I_30_3': 3, 'II_36_38': 1, 'II_6_15b': 4, 'test_19': 4, 'I_13_12': 2, 'I_29_16': 2, 'I_50_26': 3, 'test_17': 1, 'test_14': 1, 'III_15_12': 1}
+   lost pysr-cap       22  {'I_34_14': 1, 'test_1': 2, 'I_13_4': 1, 'II_6_15a': 1, 'test_8': 3, 'III_4_33': 1, 'II_35_18': 2, 'I_44_4': 2, 'I_16_6': 1, 'I_15_3x': 2, 'I_13_12': 1, 'test_9': 1, 'test_17': 1, 'I_48_2': 1, 'II_13_34': 1, 'II_13_23': 1}
+   lost n<d             9  {'test_7': 4, 'test_12': 1, 'II_36_38': 2, 'I_10_7': 1, 'I_6_2b': 1}
+   lost n>d             4  {'I_48_2': 1, 'I_37_4': 1, 'II_38_14': 1, 'I_15_3x': 1}
+   lost rows            1  {'test_5': 1}
+   lost pysr-other      1  {'III_4_32': 1}
+   gained {'right': 18, 'n<d': 5, 'no-reduction': 1}
+== L3 (476 equation-seeds): ours 326, ceiling 354, lost 53, gained 25
+   stage 1/2 right          372: ours  285  ceiling  289
+   stage 1/2 no-reduction    59: ours   15  ceiling   36
+   stage 1/2 n<d             36: ours   18  ceiling   20
+   stage 1/2 n>d              9: ours    8  ceiling    9
+   lost pysr-cap       23  {'I_37_4': 1, 'test_9': 2, 'I_44_4': 3, 'II_24_17': 1, 'II_6_15a': 1, 'I_10_7': 1, 'test_8': 3, 'III_4_33': 1, 'II_35_18': 1, 'I_16_6': 2, 'III_4_32': 2, 'II_11_27': 1, 'I_15_3x': 2, 'II_13_23': 1, 'II_13_34': 1}
+   lost no-reduction   22  {'I_40_1': 3, 'test_6': 3, 'II_6_15b': 4, 'test_19': 4, 'I_13_12': 4, 'I_29_16': 2, 'test_14': 1, 'I_30_3': 1}
+   lost n<d             7  {'test_7': 4, 'test_12': 1, 'II_36_38': 1, 'I_6_2b': 1}
+   lost n>d             1  {'test_1': 1}
+   gained {'right': 19, 'n<d': 5, 'no-reduction': 1}

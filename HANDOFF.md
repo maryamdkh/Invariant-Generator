@@ -142,6 +142,16 @@ author: rerun ours on yield with the equal start + drop negligible terms in
 snap (20 tasks). One Feynman task still missing (L1 seed 43 I_44_4). On Vera
 keep at most ~100 tasks running (60,000-file quota, entry 139).
 
+PAPER-FINAL (entry 141, 2026-12-24): one setting for all data, replaces the
+PAPER-RUNS settings: [256]*3 decoder, L2 1e-6, equal encoder start; Stage 1
+threshold cap 0.04 instead of the Feynman-only gate; snap also drops terms
+below 1%. Opt-in code (`reference_threshold_cap`, `snap_min_term_share`), Hill
+IDENTICAL. Configs `configs/paper/final/`, script `cluster/paper_final.sh`,
+steps in `cluster/README.md`. Reason: L1-L3 lose only where Stage 1 gives up on
+a poor reference (with the right variables ours = PySR alone on the original
+inputs), and yield needs the equal start. Forecast L1-L3 ~71-73% vs ceiling
+74.4%; yield expected 5/5. NOT RUN YET.
+
 ## Next steps (agreed)
 
 1. Done: LLM-SRBench 5 seeds (entry 32).

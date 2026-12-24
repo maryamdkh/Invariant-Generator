@@ -323,3 +323,20 @@ Back on the Mac:
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/yield_benchmark/paper_yield_b/ results/yield_benchmark/paper_yield_b/
     rsync -av vera2.c3se.chalmers.se:Invariant-Generator/results/gradsub/ results/gradsub/
     rsync -av --include='seeds_*/***' --exclude='*' vera2.c3se.chalmers.se:Invariant-Generator/results/feynman_benchmark/ results/feynman_benchmark/
+
+## PAPER-FINAL: ours with the single final setting (RESEARCH_LOG 141, Vera CPU)
+
+`cluster/paper_final.sh`; configs `configs/paper/final/`. On Vera, with an empty queue:
+
+    git pull
+    bash cluster/paper_final.sh pack        # zip old results (all on the Mac) to free files
+    bash cluster/paper_final.sh yield       # 20 tasks
+    bash cluster/paper_final.sh feynman     # 4 x 595 tasks, 14 at once per level
+    bash cluster/paper_final.sh baseline42  # 357 tasks, PySR alone, seed 42
+    bash cluster/paper_final.sh check       # not-finished tasks (queued ones count)
+
+After a crash (Julia): wait for an empty queue, run the same commands again;
+only unfinished tasks are submitted. Results on the Mac:
+
+    rsync -av --exclude '*.pt' --exclude '*.pkl' <user>@vera2.c3se.chalmers.se:~/Invariant-Generator/results/feynman_benchmark/ results/feynman_benchmark/
+    rsync -av <user>@vera2.c3se.chalmers.se:~/Invariant-Generator/results/yield_benchmark/paper_final_a results/yield_benchmark/

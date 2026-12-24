@@ -56,3 +56,6 @@ cluster/tasks_rerun/
 # Stage 2 test checkpoints and progress logs (RESEARCH_LOG 140)
 experiments/outputs/equal_start_snap/work/
 experiments/outputs/equal_start_snap/*.log
+experiments/outputs/equal_start_snap_drop/work/
+experiments/outputs/paper_final_check/work/
+experiments/outputs/fullwidth_reference/work/

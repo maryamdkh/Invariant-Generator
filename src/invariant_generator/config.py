@@ -284,6 +284,10 @@ class AdaptiveSweepConfig:
     # no n is trained and Stage 1 reports no reduction (PySR gets the inputs
     # unchanged). FEY-L3-A froze 0.04 (RESEARCH_LOG 105, 106).
     reference_fit_gate: float | None = None
+    # Alternative to the gate (opt-in; 0 = off, RESEARCH_LOG 141): cap the
+    # relative threshold, max(min(relative_factor x reference, cap), floor). A
+    # poor reference then does not end Stage 1; n must fit well by itself.
+    reference_threshold_cap: float = 0.0
     # Opt-in (1 = old behaviour). Random restarts for the bottleneck-free
     # reference (seed + r, like adaptive.restarts); the best selection-partition
     # metric is kept. Restart 0 is the old single run (RESEARCH_LOG 110, 111).
@@ -324,6 +328,12 @@ class SparsificationConfig:
     # I8-I10) before the rows are canonicalized; the decoder bias absorbs them.
     snap_unit_spread: bool = False
     snap_drop_constant_inputs: bool = False
+    # Snap only, off by default (0; RESEARCH_LOG 141): before canonicalization,
+    # zero every input whose term s_ij x_j varies, in every row, by less than
+    # this fraction of the row's largest term (standard deviations over the
+    # training data, with the learned tensors). Rounding looks at coefficients
+    # only, so terms that contribute ~0 to J can survive it.
+    snap_min_term_share: float = 0.0
     lambda_encoder_l1: float = 1e-3
     lambda_gate: float = 1e-3
     gate_init_probability: float = 0.95

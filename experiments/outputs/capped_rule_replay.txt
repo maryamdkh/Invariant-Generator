@@ -1,0 +1,26 @@
+== [64, 64]: right n
+  frozen (gate .04)  orig 114/119 n>want 1,none 4 | L1  98/119 n<want 2,n>want 6,none 13 | L2  91/119 n<want 2,n>want 7,none 19 | L3  98/119 n<want 2,n>want 3,none 16 | sa  62/70 n>want 2,none 2,reduced 1,unknown 3
+  capped 0.02        orig 112/119 n>want 1,none 6 | L1  98/119 n<want 2,n>want 6,none 13 | L2  97/119 n<want 2,n>want 9,none 11 | L3 101/119 n<want 2,n>want 3,none 13 | sa  62/70 n>want 2,none 2,reduced 1,unknown 3
+  capped 0.03        orig 114/119 n>want 1,none 4 | L1 101/119 n<want 2,n>want 6,none 10 | L2  98/119 n<want 2,n>want 9,none 10 | L3 104/119 n<want 2,n>want 3,none 10 | sa  62/70 n>want 2,none 2,reduced 1,unknown 3
+  capped 0.04        orig 114/119 n>want 1,none 4 | L1 102/119 n<want 3,n>want 6,none 8 | L2 100/119 n<want 3,n>want 8,none 8 | L3 105/119 n<want 2,n>want 3,none 9 | sa  62/70 n>want 2,none 2,reduced 1,unknown 3
+  capped 0.05        orig 113/119 n>want 1,none 4,reduced 1 | L1 102/119 n<want 3,n>want 6,none 8 | L2 100/119 n<want 3,n>want 8,none 8 | L3 105/119 n<want 3,n>want 3,none 8 | sa  62/70 n>want 2,none 2,reduced 1,unknown 3
+  capped 0.07        orig 113/119 n>want 1,none 4,reduced 1 | L1 102/119 n<want 3,n>want 6,none 8 | L2 100/119 n<want 3,n>want 8,none 8 | L3 105/119 n<want 3,n>want 3,none 8 | sa  62/70 n>want 2,none 2,reduced 1,unknown 3
+  capped 0.1         orig 113/119 n>want 1,none 4,reduced 1 | L1 103/119 n<want 4,n>want 6,none 6 | L2 100/119 n<want 4,n>want 9,none 6 | L3 104/119 n<want 4,n>want 3,none 8 | sa  62/70 n>want 2,none 2,reduced 1,unknown 3
+  orig: changed by cap 0.04 (old, new, want): []
+  L1: changed by cap 0.04 (old, new, want): [('III_9_52', None, 5, 5), ('I_29_16', None, 3, 3), ('I_50_26', None, 4, 4), ('test_19', None, 5, 6), ('test_2', None, 5, 5)]
+  L2: changed by cap 0.04 (old, new, want): [('III_9_52', None, 6, 5), ('II_6_15b', None, 4, 4), ('I_12_11', None, 5, 5), ('I_18_12', None, 3, 3), ('I_26_2', None, 2, 2), ('I_29_16', None, 3, 3), ('I_40_1', None, 6, 6), ('I_50_26', None, 4, 4), ('test_13', None, 5, 5), ('test_2', None, 5, 5), ('test_6', None, 6, 7)]
+  L3: changed by cap 0.04 (old, new, want): [('III_9_52', None, 5, 5), ('II_6_15b', None, 4, 4), ('I_29_16', None, 3, 3), ('I_50_26', None, 4, 4), ('test_13', None, 5, 5), ('test_2', None, 5, 5), ('test_6', None, 7, 7)]
+  sa: changed by cap 0.04 (old, new, want): []
+== [256, 256, 256]: right n
+  frozen (gate .04)  orig 118/119 reduced 1 | L1 102/119 n<want 3,n>want 4,none 10 | L2  92/119 n<want 2,n>want 7,none 18 | L3  99/119 n<want 3,n>want 2,none 15 | sa  66/70 n>want 3,reduced 1
+  capped 0.02        orig 118/119 reduced 1 | L1 108/119 n<want 2,n>want 4,none 5 | L2 102/119 n<want 1,n>want 10,none 6 | L3 108/119 n<want 3,n>want 3,none 5 | sa  66/70 n>want 3,reduced 1
+  capped 0.03        orig 118/119 reduced 1 | L1 107/119 n<want 3,n>want 4,none 5 | L2 102/119 n<want 1,n>want 10,none 6 | L3 108/119 n<want 3,n>want 3,none 5 | sa  66/70 n>want 3,reduced 1
+  capped 0.04        orig 117/119 reduced 2 | L1 108/119 n<want 4,n>want 5,none 2 | L2 103/119 n<want 2,n>want 9,none 5 | L3 109/119 n<want 4,n>want 3,none 3 | sa  66/70 n>want 3,reduced 1
+  capped 0.05        orig 117/119 reduced 2 | L1 108/119 n<want 4,n>want 5,none 2 | L2 103/119 n<want 2,n>want 9,none 5 | L3 109/119 n<want 4,n>want 4,none 2 | sa  66/70 n>want 3,reduced 1
+  capped 0.07        orig 117/119 reduced 2 | L1 108/119 n<want 5,n>want 4,none 2 | L2 103/119 n<want 2,n>want 10,none 4 | L3 110/119 n<want 4,n>want 3,none 2 | sa  66/70 n>want 3,reduced 1
+  capped 0.1         orig 117/119 reduced 2 | L1 108/119 n<want 5,n>want 5,none 1 | L2 101/119 n<want 6,n>want 9,none 3 | L3 108/119 n<want 6,n>want 3,none 2 | sa  66/70 n>want 3,reduced 1
+  orig: changed by cap 0.04 (old, new, want): [('test_19', None, 5, None)]
+  L1: changed by cap 0.04 (old, new, want): [('III_15_12', None, 3, 3), ('I_30_3', None, 3, 3), ('I_50_26', None, 4, 4), ('test_14', None, 5, 5), ('test_19', None, 5, 6), ('test_2', None, 5, 5), ('test_20', None, 7, 7), ('test_9', None, 7, 5)]
+  L2: changed by cap 0.04 (old, new, want): [('III_15_12', None, 3, 3), ('III_9_52', None, 5, 5), ('II_36_38', None, 9, 8), ('II_6_15b', None, 4, 4), ('I_13_12', None, 5, 5), ('I_30_3', None, 3, 3), ('I_40_1', None, 6, 6), ('I_44_4', None, 5, 5), ('I_50_26', None, 4, 4), ('test_13', None, 5, 5), ('test_19', None, 6, 6), ('test_2', None, 5, 5), ('test_6', None, 8, 7)]
+  L3: changed by cap 0.04 (old, new, want): [('III_15_12', None, 3, 3), ('III_9_52', None, 5, 5), ('I_13_12', None, 5, 5), ('I_30_3', None, 3, 3), ('I_40_1', None, 6, 6), ('I_50_26', None, 4, 4), ('test_13', None, 5, 5), ('test_14', None, 5, 5), ('test_19', None, 5, 6), ('test_2', None, 5, 5), ('test_20', None, 8, 7), ('test_6', None, 7, 7)]
+  sa: changed by cap 0.04 (old, new, want): []

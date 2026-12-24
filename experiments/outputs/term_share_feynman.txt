@@ -1,0 +1,8 @@
+S orig inputs used 30 smallest shares [(0.5547, 'test_5'), (0.5563, 'test_5'), (0.5925, 'III_9_52'), (0.6472, 'I_9_18')] | unused 0 largest []
+S L1 inputs used 804 smallest shares [(0.1301, 'II_13_23'), (0.1389, 'I_10_7'), (0.1428, 'test_7'), (0.148, 'II_21_32')] | unused 2 largest [(0.0009, 'test_12'), (0.0032, 'test_12')]
+S L2 inputs used 1095 smallest shares [(0.0947, 'test_7'), (0.0992, 'test_7'), (0.1223, 'I_48_2'), (0.1232, 'I_48_2')] | unused 3 largest [(0.0044, 'test_12'), (0.0044, 'test_12'), (0.0081, 'test_12')]
+S L3 inputs used 751 smallest shares [(0.0005, 'II_15_4'), (0.0009, 'II_15_4'), (0.0019, 'III_10_19'), (0.0025, 'III_10_19')] | unused 371 largest [(0.0151, 'II_36_38'), (0.0169, 'I_41_16'), (0.0329, 'I_41_16')]
+B orig inputs used 54 smallest shares [(0.3198, 'test_4'), (0.57, 'test_2'), (0.5956, 'test_5'), (0.5972, 'test_5')] | unused 1 largest [(0.0217, 'test_12')]
+B L1 inputs used 828 smallest shares [(0.1271, 'I_10_7'), (0.1283, 'test_7'), (0.1498, 'I_15_3t'), (0.1781, 'I_10_7')] | unused 2 largest [(0.0132, 'test_12'), (0.02, 'test_12')]
+B L2 inputs used 1083 smallest shares [(0.1029, 'II_13_23'), (0.105, 'II_13_23'), (0.1318, 'I_10_7'), (0.133, 'I_10_7')] | unused 3 largest [(0.0053, 'test_12'), (0.0054, 'test_12'), (0.0096, 'test_12')]
+B L3 inputs used 773 smallest shares [(0.0105, 'I_14_4'), (0.0284, 'I_32_5'), (0.0454, 'I_32_5'), (0.1035, 'test_7')] | unused 385 largest [(0.0093, 'I_32_5'), (0.0095, 'test_12'), (0.0161, 'I_41_16')]

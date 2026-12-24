@@ -266,6 +266,7 @@ Data `data/feynman_redundant/{L1,L2,L3}` (`scripts/prepare_redundant_feynman.py`
 | PAPER-SEEDS | Feynman ladder orig, L1, L2, L3 (119 each) | Seeds 43-46 for both arms (ours frozen config, PySR alone paper config), as seed 42 (`cluster/tasks_seeds_*.txt`) | R | done (1 of 3808 missing) | 5 (42-46) | orig 75.1 -> 75.5%, L1 42.3 -> 71.9, L2 24.0 -> 65.2, L3 43.2 -> 68.7 | | 138-140 |
 | PAPER-YIELD | vm25, vm100, hill, rh3 | Paper's final setting: unified Stage 1 rule, 3 restarts, snap Stage 2, PySR 1 h (`configs/paper/yield/`); ours seeds 42-46, PySR alone 43-46 | R | done; ours needs a rerun with the equal start | 5 (42-46) | ours vm25 3/5, vm100 4/5, hill 5/5, rh3 2/5; PySR alone 4/4, 4/4, 0/4, 0/4 | | 138-140 |
 | GRAD-SUB | Feynman, the 322 equations ours reduces (seed 42) | Gradient-subspace front end: reference-gradient top-n rows at ours' n, snap, PySR 1 h (`experiments/probes/grad_subspace.py`) | R | done | 1 (42) | 236/322, ties with ours | | 138-140 |
+| PAPER-FINAL | Feynman ladder orig, L1, L2, L3; vm25, vm100, hill, rh3 | Ours with one setting for all data: [256]*3, equal start, threshold cap 0.04 instead of the gate, snap + 1% term drop (`configs/paper/final/`, `cluster/paper_final.sh`); PySR alone seed 42 orig / L1 / L2 rerun on Vera | R | prepared | 5 (42-46) | | forecast L1-L3 ~71-73%, ceiling 74.4 | 141 |
 
 ### 6. Noise robustness
 

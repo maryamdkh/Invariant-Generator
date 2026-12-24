@@ -30,6 +30,9 @@ def main(case: str) -> None:
     ckpt = PROJECT_ROOT / s1["selected_checkpoint"][s1["selected_checkpoint"].index("results/"):]
     config = load_config(f"configs/paper/yield/{case}.toml")
     config.encoder.init = "equal"
+    share = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0  # snap_min_term_share (log 141)
+    config.sparsification.snap_min_term_share = share
+    OUT = PROJECT_ROOT / f"experiments/outputs/equal_start_snap{'_drop' if share else ''}"
     config.train.results_dir = OUT / "work" / case
     config = config_for_adaptive_n(config, s1["selected_n"])
     sparse = sparsify_encoder_from_checkpoint(config, checkpoint_path=ckpt)

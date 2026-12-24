@@ -300,7 +300,11 @@ def run_adaptive_sweep(
             float(reference["train_metrics"][metric]),  # type: ignore[index]
             float(reference["test_metrics"][metric]),  # type: ignore[index]
         )
-        threshold = max(float(config.adaptive.relative_factor) * attainable, float(config.adaptive.relative_floor))
+        relative = float(config.adaptive.relative_factor) * attainable
+        cap = float(config.adaptive.reference_threshold_cap)
+        if cap > 0:
+            relative = min(relative, cap)
+        threshold = max(relative, float(config.adaptive.relative_floor))
     gate = config.adaptive.reference_fit_gate
     gated_out = reference is not None and gate is not None and attainable > float(gate)
     n_values = [] if gated_out else adaptive_n_values(config)
@@ -418,6 +422,7 @@ def run_adaptive_sweep(
                 **({"knee_ratio": knee_ratio} if knee_ratio > 0 else {}),
                 **({"knee_last_vs_reference": True} if config.adaptive.knee_last_vs_reference else {}),
                 **({"reference_fit_gate": float(gate), "gated_out": gated_out} if gate is not None else {}),
+                **({"reference_threshold_cap": cap} if cap > 0 else {}),
                 "reference": {k: v for k, v in reference.items() if k != "right_singular_vectors"},
             }),
             "max_generalization_gap": config.adaptive.max_generalization_gap,

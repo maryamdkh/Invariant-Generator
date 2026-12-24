@@ -1,0 +1,20 @@
+ceiling (PySR alone, original inputs, seeds 43-46): 74.4%
+   [64,64] frozen: forecast 74.4%
+   [64,64] capped: forecast 74.4%
+   [256]*3 frozen: forecast 74.2%
+   [256]*3 capped: forecast 73.3%
+L1: real ours seeds 43-46 70.7%, PySR alone 41.4%
+   [64,64] frozen: forecast 69.7%
+   [64,64] capped: forecast 70.6%
+   [256]*3 frozen: forecast 69.3%
+   [256]*3 capped: forecast 70.6%
+L2: real ours seeds 43-46 64.7%, PySR alone 22.5%
+   [64,64] frozen: forecast 65.5%
+   [64,64] capped: forecast 68.7%
+   [256]*3 frozen: forecast 64.5%
+   [256]*3 capped: forecast 71.4%
+L3: real ours seeds 43-46 68.5%, PySR alone 43.1%
+   [64,64] frozen: forecast 68.7%
+   [64,64] capped: forecast 70.8%
+   [256]*3 frozen: forecast 68.9%
+   [256]*3 capped: forecast 71.4%

@@ -452,6 +452,35 @@ def test_reference_fit_gate_skips_sweep_when_reference_does_not_fit(tmp_path, mo
     assert result.selected_n == 2
 
 
+def test_reference_threshold_cap_judges_n_by_its_own_fit(tmp_path, monkeypatch):
+    # Poor reference (0.5): without a cap 2 x 0.5 passes everything, so the
+    # knee alone stops at n = 1 (0.21 vs 0.20); with the cap n = 3 is found.
+    values = [0.21, 0.20, 0.01, 0.0095]
+    result = _knee_sweep(tmp_path, monkeypatch, values, knee_ratio=1.25, reference=_reference(0.5))
+    assert result.selected_n == 1
+    result = _knee_sweep(tmp_path, monkeypatch, values, knee_ratio=1.25, reference=_reference(0.5),
+                         reference_threshold_cap=0.04)
+    assert result.selected_n == 3
+    # Nothing fits to the cap: no reduction. A good reference is unaffected.
+    result = _knee_sweep(tmp_path, monkeypatch, [0.21, 0.2, 0.19], knee_ratio=1.25,
+                         reference=_reference(0.5), reference_threshold_cap=0.04)
+    assert result.selected_n is None
+    for cap in (0.0, 0.04):
+        result = _knee_sweep(tmp_path, monkeypatch, [0.5, 0.012, 0.011], knee_ratio=1.25,
+                             reference=_reference(0.01), reference_threshold_cap=cap)
+        assert result.selected_n == 2
+
+
+def test_drop_small_terms_uses_size_on_the_data():
+    from invariant_generator.sparsify import drop_small_terms
+
+    # Column 1 has the largest coefficient but no spread; column 2 is small in
+    # row 0 yet large in row 1, so it stays.
+    rows = np.array([[1.0, 50.0, 0.001], [0.0, 50.0, 1.0]])
+    out = drop_small_terms(rows, np.array([1.0, 1e-6, 1.0]), 0.01)
+    assert np.array_equal(out, [[1.0, 0.0, 0.001], [0.0, 0.0, 1.0]])
+
+
 def _reference_with_restarts(tmp_path, monkeypatch, scores, restarts):
     from types import SimpleNamespace
 
