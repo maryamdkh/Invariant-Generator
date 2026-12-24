@@ -1,0 +1,30 @@
+{
+ "case": "rh3",
+ "n": 1,
+ "stage1_checkpoint": "results/stage1_bigdec_small_equal/rh3/stage1/n01/seed043/checkpoint_best.pt",
+ "restart_val": [
+  0.0031355397475334858,
+  0.0013617640576407558,
+  0.00162929776378821
+ ],
+ "snapped": true,
+ "exact_rows": [
+  [
+   "0",
+   "0",
+   "0",
+   "1",
+   "3",
+   "7",
+   "12",
+   "0",
+   "0",
+   "0",
+   "36",
+   "0",
+   "0"
+  ]
+ ],
+ "stage2_val": 0.001162743339927477,
+ "one_minus_cosine": 1.0591060362052929e-08
+}

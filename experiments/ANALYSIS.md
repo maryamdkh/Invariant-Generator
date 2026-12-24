@@ -1362,3 +1362,41 @@ kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows a
   ground truth on these surfaces (I4-I10 removed by Stage 2).
 - **Contribution supported.** Interpretable structure: the learned tensor
   is the material's anisotropy tensor (Results, Figure tensor_alignment).
+
+## PAPER-SEEDS, GRAD-SUB, PAPER-YIELD (RESEARCH_LOG 140; tables in reports/paper_runs_results.md)
+
+### PAPER-SEEDS: Feynman ladder, 5 seeds
+
+- **Result.** PySR alone falls from 75% (original) to 42 / 24 / 43% (L1 / L2 / L3); ours stays at 72 / 65 /
+  69%. Gain +30 / +41 / +26 points, every interval far from 0; on original inputs no difference (+0.3).
+- **Meaning.** The core claim holds over seeds: the front end restores most of what redundant inputs cost
+  PySR and costs nothing when there is no redundancy.
+- **Honest notes.** Ours does not fully return to 75%. The data split is fixed, so the spread covers training
+  and search, not sampling. Seed 42 (original, L1, L2) ran on a faster machine, both arms alike. One result
+  missing.
+- **Contribution supported.** Main claim, now with 5 seeds.
+
+### GRAD-SUB: is the trained encoder needed?
+
+- **Result.** Reading the rows off the reference network's gradients, then the same snap and PySR, recovers
+  236 / 322; ours 236 on average on the same machine (246 at seed 42), PySR alone 135. Same PySR inputs in
+  305 / 322; all 38 disagreements have identical inputs.
+- **Meaning.** On linear redundancy the gain comes from finding the subspace and rounding it, not from
+  training the encoder. The paper must not claim that encoder training is needed on Feynman.
+- **What remains ours.** The choice of n (the baseline was given ours' n), the exact rounding, and the case
+  where the variables are not linear in the raw inputs: on Hill the variable is sqrt(s:A:s) with an unknown
+  tensor A, so a gradient subspace of the raw stresses cannot give it (argument, not tested).
+- **Honest notes.** One seed. Reading n off the spectrum with the largest gap is right on 259 / 316 vs 275
+  for our sweep, so the sweep's advantage in n is small here.
+
+### PAPER-YIELD: final setting, 5 seeds
+
+- **Result.** hill 5/5 and rh3 2/5 recovered, PySR alone 0/4 on both; vm25 3/5, vm100 4/5, PySR alone 4/4.
+- **Meaning.** Ours is far more accurate than PySR alone on hill and rh3 in every seed (median error ~270x and
+  ~135x lower), but with the random encoder start the exact invariant is found in only 10 / 20 runs.
+- **Why.** The random start often leaves I11 with almost no weight, and the network then settles on another
+  solution. The equal start removes this (entries 124, 126-129). Separately, snap keeps terms that
+  contribute 0.0% of the value.
+- **Honest notes.** The threshold 3.2e-4 was fixed earlier and is not moved, although two rh3 seeds miss it by
+  6% or less. The equal-start evidence for [64, 64] through the full sweep is one seed (42).
+- **Contribution supported.** The Hill result, but not yet at the robustness the paper needs.

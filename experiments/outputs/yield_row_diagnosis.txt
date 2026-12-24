@@ -1,0 +1,24 @@
+vm25 random 42   n 1  1-cos 6.7e-06  e_I11 1.0e-03  e_z 2.4e-04  terms -2*I2 (share 18.0%, dup 9e-02), 1*I6 (share 7.2%, dup 9e-02), 2*I7 (share 11.5%, dup 9e-02), -9*I11 (share 63.3%, dup 0e+00)
+vm25 random 43   n 2  1-cos 9.2e-01  e_I11 4.9e-01
+vm25 random 44   n 2  1-cos 2.4e-05  e_I11 1.8e-03
+vm25 random 45   n 1  1-cos 1.5e-09  e_I11 1.5e-05  e_z 1.5e-05  terms 1*I11 (share 100.0%, dup 0e+00)
+vm25 random 46   n 1  1-cos 1.2e-09  e_I11 1.4e-05  e_z 1.4e-05  terms 1*I11 (share 100.0%, dup 0e+00)
+vm25 EQUAL 42    n 1  1-cos 1.3e-08  e_I11 3.8e-05  e_z 2.7e-05  terms 1*I6 (share 0.0%, dup 3e-01), 2*I7 (share 0.0%, dup 3e-01), 5*I11 (share 100.0%, dup 0e+00)
+vm100 random 42  n 1  1-cos 1.3e-05  e_I11 1.4e-03  e_z 3.4e-04  terms -2*I2 (share 18.2%, dup 9e-02), 1*I6 (share 7.4%, dup 9e-02), 2*I7 (share 11.9%, dup 9e-02), -9*I11 (share 62.5%, dup 0e+00)
+vm100 random 43  n 3  1-cos 9.9e-01  e_I11 6.3e-01
+vm100 random 44  n 2  1-cos 5.3e-05  e_I11 2.6e-03
+vm100 random 45  n 1  1-cos 1.7e-09  e_I11 1.7e-05  e_z 1.7e-05  terms 1*I11 (share 100.0%, dup 0e+00)
+vm100 random 46  n 1  1-cos 1.7e-09  e_I11 1.7e-05  e_z 1.7e-05  terms 1*I11 (share 100.0%, dup 0e+00)
+vm100 EQUAL 42   n 1  1-cos 3.7e-09  e_I11 2.2e-05  e_z 2.1e-05  terms 1*I4 (share 0.0%, dup 1e+00), 3*I5 (share 0.0%, dup 1e+00), 8*I6 (share 0.0%, dup 3e-01), 14*I7 (share 0.0%, dup 3e-01), 40*I11 (share 100.0%, dup 0e+00)
+hill random 42   n 1  1-cos 4.0e-09  e_I11 2.6e-05  e_z 2.6e-05  terms 1*I11 (share 100.0%, dup 0e+00)
+hill random 43   n 3  1-cos 6.0e-06  e_I11 8.9e-04
+hill random 44   n 1  1-cos 2.6e-09  e_I11 2.0e-05  e_z 2.0e-05  terms 1*I11 (share 100.0%, dup 0e+00)
+hill random 45   n 1  1-cos 2.3e-09  e_I11 2.1e-05  e_z 2.1e-05  terms 1*I11 (share 100.0%, dup 0e+00)
+hill random 46   n 1  1-cos 1.5e-09  e_I11 1.6e-05  e_z 1.6e-05  terms 1*I11 (share 100.0%, dup 0e+00)
+hill EQUAL 42    n 1  1-cos 3.8e-09  e_I11 2.6e-05  e_z 2.6e-05  terms 1*I11 (share 100.0%, dup 0e+00)
+rh3 random 42    n 1  1-cos 3.4e-09  e_I11 2.3e-05  e_z 2.3e-05  terms 1*I11 (share 100.0%, dup 0e+00)
+rh3 random 43    n 2  1-cos 5.3e-03  e_I11 3.1e-02
+rh3 random 44    n 1  1-cos 5.7e-06  e_I11 1.0e-03  e_z 2.6e-04  terms 1*I1 (share 2.2%, dup 1e+00), 1*I2 (share 3.8%, dup 1e-01), -9*I4 (share 1.6%, dup 1e+00), -41*I5 (share 0.6%, dup 1e+00), -13*I6 (share 14.1%, dup 1e-01), 31*I7 (share 9.6%, dup 1e-01), 35*I11 (share 68.1%, dup 0e+00)
+rh3 random 45    n 1  1-cos 5.6e-06  e_I11 1.0e-03  e_z 2.6e-04  terms 1*I1 (share 2.2%, dup 1e+00), 1*I2 (share 3.8%, dup 1e-01), -9*I4 (share 1.6%, dup 1e+00), -41*I5 (share 0.6%, dup 1e+00), -13*I6 (share 13.9%, dup 1e-01), 31*I7 (share 9.5%, dup 1e-01), 35*I11 (share 68.5%, dup 0e+00)
+rh3 random 46    n 1  1-cos 5.0e-10  e_I11 9.3e-06  e_z 9.3e-06  terms 1*I11 (share 100.0%, dup 0e+00)
+rh3 EQUAL 42     n 1  1-cos 1.1e-08  e_I11 4.2e-05  e_z 2.5e-05  terms 1*I4 (share 0.0%, dup 1e+00), 3*I5 (share 0.0%, dup 1e+00), 7*I6 (share 0.0%, dup 3e-01), 12*I7 (share 0.0%, dup 3e-01), 36*I11 (share 100.0%, dup 0e+00)

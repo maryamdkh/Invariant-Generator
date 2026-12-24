@@ -133,10 +133,15 @@ Hill gated 5/5, snap 4/5 (rh2 lost); set a graded 45/59 vs snap 33/59 at
 3.2e-4, but snap 10/59 exact (1e-6) vs graded 0. Stage 2 choice open.
 
 
-PAPER-RUNS (entry 138): paper network = [64,64] random start (author). Entry 139: the first submission filled the Vera 60,000-file quota and ~3,150 tasks failed; rerun the failed ones with `cluster/paper_runs_rerun.sh` (check, clean, pack, submit; at most ~80 tasks at once).
-Three Vera runs ready: Feynman ladder seeds 43-46 both arms, yield with the
-final setting (5 seeds), gradient-subspace baseline (322 eqs). Submit with
-`bash cluster/paper_runs_submit.sh yield|gradsub|seeds1|seeds2`.
+PAPER-RUNS (entries 138-140): scored, tables in `reports/paper_runs_results.md`.
+Feynman gain holds over 5 seeds (L1 +30, L2 +41, L3 +26 points). GRAD-SUB
+(gradient rows, no encoder training, ours' n) ties with ours on Feynman. Yield
+with the random encoder start is not seed-robust (hill 5/5, rh3 2/5, vm25 3/5,
+vm100 4/5); the equal start fixes the tensor (entries 124-129, 140). OPEN,
+author: rerun ours on yield with the equal start + drop negligible terms in
+snap (20 tasks). One Feynman task still missing (L1 seed 43 I_44_4). On Vera
+keep at most ~100 tasks running (60,000-file quota, entry 139).
+
 ## Next steps (agreed)
 
 1. Done: LLM-SRBench 5 seeds (entry 32).

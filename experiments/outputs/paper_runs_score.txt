@@ -1,0 +1,64 @@
+  MISSING L1 seed 43 ours: ['feynman_I_44_4']
+
+== Feynman ladder, 119 equations, seeds 42-46 (recovered: PySR alone / ours)
+  original: alone 75.1 +- 3.2%  ours 75.5 +- 2.5%  diff +0.3 points [-1.0, +1.5]
+     equations better / worse / same 4 / 1 / 114, sign test p 3.8e-01; all five seeds: alone 73, ours 72; no seed: alone 14, ours 12
+    seed 42:  93 /  92 of 119  ours only  1, alone only  2, McNemar p 1.0e+00, compressed 6
+    seed 43:  88 /  89 of 119  ours only  2, alone only  1, McNemar p 1.0e+00, compressed 9
+    seed 44:  89 /  91 of 119  ours only  2, alone only  0, McNemar p 5.0e-01, compressed 6
+    seed 45:  84 /  85 of 119  ours only  2, alone only  1, McNemar p 1.0e+00, compressed 9
+    seed 46:  93 /  92 of 119  ours only  1, alone only  2, McNemar p 1.0e+00, compressed 8
+  L1: alone 42.3 +- 5.1%  ours 71.9 +- 5.0%  diff +29.6 points [+23.7, +35.9]
+     equations better / worse / same 68 / 2 / 49, sign test p 4.2e-18; all five seeds: alone 29, ours 70; no seed: alone 46, ours 18
+    seed 42:  54 /  91 of 119  ours only 38, alone only  1, McNemar p 1.5e-10, compressed 108
+    seed 43:  57 /  92 of 118  ours only 36, alone only  1, McNemar p 5.5e-10, compressed 107
+    seed 44:  51 /  83 of 119  ours only 32, alone only  0, McNemar p 4.7e-10, compressed 107
+    seed 45:  42 /  80 of 119  ours only 39, alone only  1, McNemar p 7.5e-11, compressed 107
+    seed 46:  47 /  81 of 119  ours only 38, alone only  4, McNemar p 5.7e-08, compressed 109
+  L2: alone 24.0 +- 3.6%  ours 65.2 +- 3.3%  diff +41.2 points [+34.1, +48.4]
+     equations better / worse / same 74 / 0 / 45, sign test p 1.1e-22; all five seeds: alone 16, ours 63; no seed: alone 72, ours 26
+    seed 42:  36 /  80 of 119  ours only 45, alone only  1, McNemar p 1.3e-12, compressed 103
+    seed 43:  25 /  79 of 119  ours only 54, alone only  0, McNemar p 1.1e-16, compressed 102
+    seed 44:  28 /  77 of 119  ours only 49, alone only  0, McNemar p 3.6e-15, compressed 103
+    seed 45:  28 /  81 of 119  ours only 53, alone only  0, McNemar p 2.2e-16, compressed 103
+    seed 46:  26 /  71 of 119  ours only 46, alone only  1, McNemar p 6.8e-13, compressed 104
+  L3: alone 43.2 +- 1.1%  ours 68.7 +- 2.3%  diff +25.5 points [+19.8, +31.6]
+     equations better / worse / same 61 / 2 / 56, sign test p 4.4e-16; all five seeds: alone 32, ours 69; no seed: alone 48, ours 22
+    seed 42:  52 /  83 of 119  ours only 32, alone only  1, McNemar p 7.9e-09, compressed 105
+    seed 43:  50 /  83 of 119  ours only 34, alone only  1, McNemar p 2.1e-09, compressed 104
+    seed 44:  52 /  85 of 119  ours only 34, alone only  1, McNemar p 2.1e-09, compressed 105
+    seed 45:  53 /  78 of 119  ours only 29, alone only  4, McNemar p 1.1e-05, compressed 104
+    seed 46:  50 /  80 of 119  ours only 31, alone only  1, McNemar p 1.5e-08, compressed 104
+
+== GRAD-SUB (seed 42, ours' n given to the baseline), equations ours compresses
+  original: 6 eqs, recovered alone 4, GRAD-SUB 3, ours 3; ours only 2, GRAD-SUB only 2, McNemar p 1; exact true rows (n right, 0): GRAD-SUB 0, ours 0
+  L1: 108 eqs, recovered alone 50, GRAD-SUB 77, ours 87; ours only 12, GRAD-SUB only 2, McNemar p 0.013; exact true rows (n right, 98): GRAD-SUB 98, ours 98
+  L2: 103 eqs, recovered alone 33, GRAD-SUB 79, ours 77; ours only 2, GRAD-SUB only 4, McNemar p 0.69; exact true rows (n right, 88): GRAD-SUB 88, ours 88
+  L3: 105 eqs, recovered alone 48, GRAD-SUB 77, ours 79; ours only 8, GRAD-SUB only 6, McNemar p 0.79; exact true rows (n right, 89): GRAD-SUB 89, ours 89
+  total: {'n': 322, 'grad': 236, 'ours': 246, 'alone': 135, 'o_only': 24, 'g_only': 14, 'right_n': 275, 'grad_rows': 275, 'ours_rows': 275}, McNemar p 0.14
+
+== Yield, final setting ([64,64], random encoder start, snap, PySR 1 h); recovered = fresh L2 < 3.2e-4
+  vm25
+    seed 42: ours n 1, L2 3.7e-04 no , row = I11 only: no  | PySR alone (earlier run)
+    seed 43: ours n 2, L2 9.0e-04 no , row = I11 only: no  | PySR alone 2.0e-09 yes
+    seed 44: ours n 2, L2 1.1e-04 yes, row = I11 only: no  | PySR alone 2.2e-09 yes
+    seed 45: ours n 1, L2 2.5e-05 yes, row = I11 only: yes | PySR alone 3.0e-09 yes
+    seed 46: ours n 1, L2 2.4e-05 yes, row = I11 only: yes | PySR alone 1.8e-08 yes
+  vm100
+    seed 42: ours n 1, L2 5.1e-04 no , row = I11 only: no  | PySR alone (earlier run)
+    seed 43: ours n 3, L2 5.3e-08 yes, row = I11 only: no  | PySR alone 7.4e-08 yes
+    seed 44: ours n 2, L2 1.4e-04 yes, row = I11 only: no  | PySR alone 5.9e-08 yes
+    seed 45: ours n 1, L2 2.9e-05 yes, row = I11 only: yes | PySR alone 9.1e-09 yes
+    seed 46: ours n 1, L2 2.8e-05 yes, row = I11 only: yes | PySR alone 1.1e-08 yes
+  hill
+    seed 42: ours n 1, L2 3.3e-05 yes, row = I11 only: yes | PySR alone (earlier run)
+    seed 43: ours n 3, L2 1.3e-04 yes, row = I11 only: no  | PySR alone 8.8e-03 no 
+    seed 44: ours n 1, L2 2.5e-05 yes, row = I11 only: yes | PySR alone 8.8e-03 no 
+    seed 45: ours n 1, L2 3.5e-05 yes, row = I11 only: yes | PySR alone 7.1e-03 no 
+    seed 46: ours n 1, L2 2.7e-05 yes, row = I11 only: yes | PySR alone 8.9e-03 no 
+  rh3
+    seed 42: ours n 1, L2 3.0e-05 yes, row = I11 only: yes | PySR alone (earlier run)
+    seed 43: ours n 2, L2 3.9e-03 no , row = I11 only: no  | PySR alone 6.5e-02 no 
+    seed 44: ours n 1, L2 3.4e-04 no , row = I11 only: no  | PySR alone 4.8e-02 no 
+    seed 45: ours n 1, L2 3.3e-04 no , row = I11 only: no  | PySR alone 4.3e-02 no 
+    seed 46: ours n 1, L2 1.7e-05 yes, row = I11 only: yes | PySR alone 4.3e-02 no 

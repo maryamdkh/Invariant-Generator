@@ -3332,3 +3332,60 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   Plan: when the queue is empty, check, clean, submit again with the same
   seeds, until check reports 0. A crashed task is missing data, never a
   "not recovered".
+
+## 140. PAPER-RUNS results: Feynman seeds hold, GRAD-SUB ties with ours, yield is not seed-robust with the random start (2026-12-24)
+
+- Data: rerun complete except one Feynman task (L1, seed 43, I_44_4, ours;
+  Julia segfault twice at least, resubmitted). Missing, not "not recovered";
+  left out of both arms for that seed.
+- Scoring: `experiments/probes/paper_runs_score.py` ->
+  `experiments/outputs/paper_runs_score.txt`; tables in
+  `reports/paper_runs_results.md`. Reproduces the seed-42 ladder (92/91/80/83
+  vs 93/54/36/52).
+- PAPER-SEEDS (5 seeds, mean +- sd, PySR alone -> ours): original 75.1 +- 3.2
+  -> 75.5 +- 2.5%; L1 42.3 +- 5.1 -> 71.9 +- 5.0; L2 24.0 +- 3.6 -> 65.2 +-
+  3.3; L3 43.2 +- 1.1 -> 68.7 +- 2.3. Difference with 95% bootstrap over
+  equations: +0.3 [-1.0, +1.5], +29.6 [+23.7, +35.9], +41.2 [+34.1, +48.4],
+  +25.5 [+19.8, +31.6]. Per-seed McNemar p <= 1.1e-5 on L1-L3 in all seeds.
+- Machine: seed 42 of original / L1 / L2 ran on Arrhenius, the rest on Vera
+  (entry 99); PySR alone needs a median 1.05-1.6x longer on Vera on L1 / L2 /
+  original and scores lower there under the 1 h cap (L2 25-28 vs 36). Both
+  arms of a seed ran on the same machine, so the comparison is paired; the
+  seed-42 absolute numbers are the high end.
+- GRAD-SUB (322 equations, seed 42): 236 recovered, ours 246 (seed 42,
+  Arrhenius) and 236.0 on average for seeds 43-46 (Vera, as GRAD-SUB), PySR
+  alone 135. Same Stage 2 row space as ours on 305 / 322; every one of the 38
+  equations where the two outcomes differ has the same rows, so the
+  differences are PySR noise, including L1 (12 vs 2, p 0.013). Where n is
+  right (275 on L1-L3) both have the exact true rows on 275 / 275.
+  => On Feynman, training the encoder adds nothing over reading the rows off
+  the reference gradients, once n is known. n came from ours' sweep. Reading
+  n off the spectrum (largest gap) is right on 259 / 316, ours 275 / 316 (on
+  the equations ours compresses, which favours ours).
+- PAPER-YIELD, ours recovered (L2 < 3.2e-4) / I11 is the only variable:
+  vm25 3 / 2, vm100 4 / 2, hill 5 / 4, rh3 2 / 2 of 5. PySR alone (seeds
+  43-46): vm 8 / 8, hill 0 / 4, rh3 0 / 4. rh3 misses: seeds 44, 45 at
+  3.4e-4 and 3.3e-4 (just above the threshold), seed 43 at 3.9e-3 (n = 2).
+  PySR alone on rh3: 4.3e-2 to 6.5e-2. Median error ours vs PySR alone: hill
+  3.3e-5 vs 8.8e-3, rh3 3.3e-4 vs 4.5e-2.
+- Cause 1, the encoder start. At n = 1 a run either finds A (val ~0.001-0.01)
+  or stalls at val ~0.06-0.07. Stalled: 11 of 24 random starts (6 distinct
+  seeds x 4 surfaces) and 9 of 20 reference starts. Seed 43 stalls in all
+  three restarts on all four surfaces, so n = 2-3 is chosen. This is the
+  mechanism of entry 124 (weight on I11 near zero at the start); entries 124
+  and 126-129 already had the equal start fixing it. Entry 138 chose the
+  random start from the Feynman evidence (equal and random tie there) and
+  overlooked the yield evidence. That choice was wrong for yield.
+- Cause 2, snap keeps negligible terms. Check on the Mac
+  (`experiments/probes/equal_start_snap.py`, equal-start Stage 1 checkpoints
+  of DEC-CMP, seed 42, paper snap settings, no PySR): A exact on 4 / 4
+  surfaces (1 - cos 4e-9 to 1.3e-8) and the encoded variable has error
+  2.1e-5 to 2.7e-5 (threshold 3.2e-4), but the row is I11 alone only on hill;
+  vm25, vm100, rh3 keep 2-4 extra terms (e.g. 36 I11 + 12 I7 + 7 I6 + 3 I5 +
+  I4) whose share of J1 is 0.0%. snap rounds coefficients without looking at
+  the size of the term. With the random start the extra terms are real
+  (31-38% of J1, `experiments/probes/yield_row_diagnosis.py`), and A is ~1000x
+  less exact.
+- Decision needed (author): rerun ours on yield with the equal start (20
+  tasks), with an opt-in snap step that drops terms of negligible size before
+  rounding. PySR alone does not need a rerun. Nothing in shared code changed.
