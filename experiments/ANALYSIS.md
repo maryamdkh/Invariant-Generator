@@ -1398,5 +1398,5 @@ kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows a
   solution. The equal start removes this (entries 124, 126-129). Separately, snap keeps terms that
   contribute 0.0% of the value.
 - **Honest notes.** The threshold 3.2e-4 was fixed earlier and is not moved, although two rh3 seeds miss it by
-  6% or less. The equal-start evidence for [64, 64] through the full sweep is one seed (42).
+  8% or less. The equal-start evidence for [64, 64] through the full sweep is one seed (42).
 - **Contribution supported.** The Hill result, but not yet at the robustness the paper needs.
