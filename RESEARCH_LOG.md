@@ -3467,3 +3467,7 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   ~6,000 (56 at once), finished ~8,200, logs ~2,800, yield ~1,800 = ~19,000
   files. Start the Feynman arrays only when `C3SE_quota` shows at most ~38,000;
   `paper_final.sh packold` zips the older Feynman run folders if needed.
+- Submitted on Vera 2026-12-24 (author): final-yield 11096729 (20 tasks, all
+  running), ours L1 / L2 / L3 / orig 11096749-11096752 (595 each, 14 at once),
+  PySR alone seed 42 orig / L1 / L2 11096753-11096755 (119 each, 6 at once).
+  Files after packing: 33,026 / 60,000, expected peak ~52,000.

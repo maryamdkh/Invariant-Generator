@@ -10,6 +10,7 @@
 # yield / feynman / baseline42 submit only tasks without a finished result, so
 # after a crash: wait for an empty queue, then run the same command again.
 set -euo pipefail
+command -v squeue > /dev/null || { echo "Run this on Vera, not on the Mac (no SLURM here). Nothing was changed."; exit 1; }
 ACCOUNT="-A C3SE2026-1-12 -p vera"
 export PYTHON=cluster/vera/python
 LISTS=cluster/tasks_rerun/final
