@@ -1,5 +1,16 @@
 # Stage 1: choosing the bottleneck size n (reference for the paper)
 
+> **FINAL since 2026-12-26 (RESEARCH_LOG 141-142, PAPER-FINAL). This box overrides everything below.**
+> One setting for all data: MLP [256, 256, 256], decoder L2 1e-6, encoder started with equal weights, 3
+> restarts per n (restart 0 from the reference gradients).
+> Rule: take the smallest n with e_n <= max(min(2 e_ref, 0.04), 1e-3) and e_n <= 1.25 e_(n+1) (for n = d - 1
+> the next size is the reference). There is **no fit gate** and no Feynman-only exception: a badly fitting
+> reference no longer stops Stage 1, each n must fit well by itself.
+> Config: `reference_threshold_cap = 0.04`, `reference_fit_gate` unset, `encoder.init = "equal"`;
+> `configs/paper/final/`. Results: `reports/paper_final_results.md`.
+> Caveat for the paper: this rule was fixed after seeing L1-L3, so L3 is not held out; results are flat for
+> caps 0.02-0.07. Sections 3.6, 4 and 5 below describe the older setting.
+
 Self-contained summary of the final Stage 1 rule, why each part exists,
 how each number was chosen, and the evidence. Written 2026-12-07 from
 RESEARCH_LOG entries 77, 87-95, 102-114. Single seed (42) throughout unless

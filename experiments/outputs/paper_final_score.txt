@@ -1,0 +1,72 @@
+== Yield ([256]*3, equal start, cap 0.04, snap + 1% drop), recovered = fresh L2 < 3.2e-4
+  vm25: recovered 5/5, I11 only 4/5, median L2 2.5e-05
+    seed 42: n 1, L2 2.5e-05 yes, I11 only yes, stage1 4.6 h, pysr 60 min | J1 * 0.05383059018914403
+    seed 43: n 1, L2 2.0e-05 yes, I11 only yes, stage1 5.3 h, pysr 60 min | J1 / 18.655715125319375
+    seed 44: n 1, L2 1.7e-05 yes, I11 only yes, stage1 5.6 h, pysr 61 min | J1 / 17.973870527458853
+    seed 45: n 1, L2 3.4e-05 yes, I11 only yes, stage1 6.4 h, pysr 60 min | 0.05696169982747775 * J1
+    seed 46: n 1, L2 1.2e-04 yes, I11 only NO, stage1 5.2 h, pysr 61 min | J1 * -0.00027911882179872685
+  vm100: recovered 5/5, I11 only 4/5, median L2 3.7e-06
+    seed 42: n 1, L2 7.5e-06 yes, I11 only yes, stage1 5.2 h, pysr 61 min | J1 * 0.013838628022796163
+    seed 43: n 1, L2 2.9e-06 yes, I11 only yes, stage1 5.6 h, pysr 60 min | J1 / 71.43159961471666
+    seed 44: n 1, L2 2.1e-06 yes, I11 only yes, stage1 5.4 h, pysr 61 min | J1 * 0.014101625467091825
+    seed 45: n 1, L2 2.4e-05 yes, I11 only yes, stage1 5.6 h, pysr 60 min | 0.014086249347358942 * J1
+    seed 46: n 1, L2 3.7e-06 yes, I11 only NO, stage1 4.8 h, pysr 60 min | J1 * -0.003446152102401904
+  hill: recovered 5/5, I11 only 4/5, median L2 2.2e-05
+    seed 42: n 1, L2 2.9e-06 yes, I11 only yes, stage1 6.4 h, pysr 60 min | J1 / 1.69890137920472
+    seed 43: n 1, L2 1.2e-05 yes, I11 only NO, stage1 4.8 h, pysr 60 min | J1 / 3.142708851507699
+    seed 44: n 1, L2 2.2e-05 yes, I11 only yes, stage1 4.6 h, pysr 60 min | J1 * 0.5638452212810884
+    seed 45: n 1, L2 5.8e-05 yes, I11 only yes, stage1 5.5 h, pysr 61 min | 0.5441495663630777 * J1
+    seed 46: n 1, L2 3.8e-05 yes, I11 only yes, stage1 5.7 h, pysr 60 min | J1 / 1.831422156821228
+  rh3: recovered 5/5, I11 only 4/5, median L2 1.5e-05
+    seed 42: n 1, L2 4.7e-06 yes, I11 only yes, stage1 5.8 h, pysr 60 min | 0.5709007431905536 * J1
+    seed 43: n 1, L2 1.2e-05 yes, I11 only yes, stage1 5.1 h, pysr 61 min | J1 / 1.760932152875769
+    seed 44: n 1, L2 1.5e-05 yes, I11 only yes, stage1 4.3 h, pysr 60 min | J1 * 0.5705119067026604
+    seed 45: n 1, L2 1.7e-05 yes, I11 only yes, stage1 5.9 h, pysr 61 min | J1 * 0.5847347613790705
+    seed 46: n 1, L2 1.5e-05 yes, I11 only NO, stage1 5.0 h, pysr 60 min | -0.15903440046751313 * J1
+
+== Feynman ladder, 119 equations, seeds 42-46
+  orig: alone 74.3 +- 2.7%  OURS 73.9 +- 1.8%  ceiling 74.3%
+     vs alone -0.3 [-2.5, +1.2], better/worse 5/2, sign p 4.5e-01; vs ceiling -0.3 [-2.5, +1.2]
+    seed 42: alone 88, ours 86, ceiling 88
+    seed 43: alone 88, ours 88, ceiling 88
+    seed 44: alone 89, ours 89, ceiling 89
+    seed 45: alone 84, ours 86, ceiling 84
+    seed 46: alone 93, ours 91, ceiling 93
+     stage 1/2 kept           531: ours  408  ceiling  408  lost   0  gained   0  {}
+     stage 1/2 reduced         64: ours   32  ceiling   34  lost   8  gained   6  {'test_19': 5, 'test_12': 2, 'I_29_16': 1}
+  L1: alone 42.7 +- 5.5%  OURS 70.6 +- 2.7%  ceiling 74.3%
+     vs alone +27.9 [+22.0, +33.9], better/worse 64/2, sign p 6.0e-17; vs ceiling -3.7 [-7.6, -0.2]
+    seed 42: alone 57, ours 79, ceiling 88
+    seed 43: alone 57, ours 88, ceiling 88
+    seed 44: alone 51, ours 84, ceiling 89
+    seed 45: alone 42, ours 84, ceiling 84
+    seed 46: alone 47, ours 85, ceiling 93
+     stage 1/2 right          492: ours  374  ceiling  381  lost  29  gained  22  {'test_8': 3, 'I_10_7': 2, 'II_35_21': 2, 'II_24_17': 2, 'II_13_23': 2, 'I_48_2': 1, 'I_15_10': 1, 'test_17': 1, 'II_21_32': 1}
+     stage 1/2 n<d             63: ours   25  ceiling   33  lost  14  gained   6  {'test_7': 5, 'test_19': 5, 'test_12': 2, 'I_29_16': 1, 'II_36_38': 1}
+     stage 1/2 n>d             31: ours   14  ceiling   19  lost   6  gained   1  {'III_4_33': 2, 'I_48_2': 2, 'I_15_3x': 1, 'I_11_19': 1}
+     stage 1/2 no-reduction     6: ours    4  ceiling    6  lost   2  gained   0  {'III_8_54': 2}
+     stage 1/2 rows             3: ours    3  ceiling    3  lost   0  gained   0  {}
+  L2: alone 23.2 +- 1.9%  OURS 68.7 +- 2.7%  ceiling 74.3%
+     vs alone +45.5 [+38.3, +52.8], better/worse 79/0, sign p 3.3e-24; vs ceiling -5.5 [-9.6, -1.8]
+    seed 42: alone 31, ours 81, ceiling 88
+    seed 43: alone 25, ours 84, ceiling 88
+    seed 44: alone 28, ours 78, ceiling 89
+    seed 45: alone 28, ours 80, ceiling 84
+    seed 46: alone 26, ours 86, ceiling 93
+     stage 1/2 right          484: ours  371  ceiling  376  lost  25  gained  20  {'test_8': 3, 'II_35_21': 2, 'I_13_4': 2, 'II_21_32': 2, 'III_4_33': 1, 'test_1': 1, 'I_10_7': 1, 'test_9': 1, 'I_34_14': 1}
+     stage 1/2 n>d             31: ours   12  ceiling   22  lost  12  gained   2  {'I_48_2': 2, 'I_11_19': 2, 'I_40_1': 2, 'II_24_17': 1, 'I_15_10': 1, 'II_8_7': 1, 'I_34_8': 1, 'II_34_29a': 1, 'I_24_6': 1}
+     stage 1/2 n<d             65: ours   25  ceiling   35  lost  14  gained   4  {'II_36_38': 4, 'test_19': 3, 'test_7': 3, 'test_12': 2, 'I_6_2b': 1, 'III_4_33': 1}
+     stage 1/2 no-reduction    11: ours    0  ceiling    6  lost   6  gained   0  {'III_8_54': 5, 'test_14': 1}
+     stage 1/2 rows             4: ours    1  ceiling    3  lost   2  gained   0  {'test_19': 2}
+  L3: alone 43.2 +- 1.1%  OURS 71.6 +- 1.4%  ceiling 74.3%
+     vs alone +28.4 [+22.4, +34.8], better/worse 63/4, sign p 1.1e-14; vs ceiling -2.7 [-6.9, +1.2]
+    seed 42: alone 52, ours 86, ceiling 88
+    seed 43: alone 50, ours 84, ceiling 88
+    seed 44: alone 52, ours 86, ceiling 89
+    seed 45: alone 53, ours 83, ceiling 84
+    seed 46: alone 50, ours 87, ceiling 93
+     stage 1/2 right          498: ours  387  ceiling  387  lost  30  gained  30  {'II_13_23': 3, 'test_8': 3, 'I_15_3x': 3, 'II_24_17': 2, 'I_40_1': 2, 'test_9': 2, 'I_30_3': 2, 'I_13_4': 2, 'II_35_18': 2}
+     stage 1/2 n>d             21: ours    7  ceiling   12  lost   5  gained   0  {'I_6_2a': 2, 'I_40_1': 1, 'I_24_6': 1, 'III_4_33': 1}
+     stage 1/2 n<d             67: ours   27  ceiling   38  lost  17  gained   6  {'test_7': 5, 'test_19': 5, 'II_36_38': 3, 'test_12': 2, 'III_4_33': 1, 'I_29_16': 1}
+     stage 1/2 no-reduction     8: ours    5  ceiling    5  lost   0  gained   0  {}
+     stage 1/2 rows             1: ours    0  ceiling    0  lost   0  gained   0  {}

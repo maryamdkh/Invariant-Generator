@@ -1400,3 +1400,27 @@ kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows a
 - **Honest notes.** The threshold 3.2e-4 was fixed earlier and is not moved, although two rh3 seeds miss it by
   8% or less. The equal-start evidence for [64, 64] through the full sweep is one seed (42).
 - **Contribution supported.** The Hill result, but not yet at the robustness the paper needs.
+
+## PAPER-FINAL (RESEARCH_LOG 142; tables in reports/paper_final_results.md; replaces PAPER-SEEDS / PAPER-YIELD "ours")
+
+### Yield, 5 seeds
+
+- **Result.** 5/5 recovered on all four surfaces; the true Hill tensor in 20/20 runs. PySR alone 0/4 on hill
+  and rh3, 4/4 on vm25 and vm100.
+- **Why.** The equal start gives every invariant, including I11, a fair weight at the beginning, so training
+  no longer depends on the luck of the random start.
+- **Honest notes.** On vm25 and vm100 PySR alone also succeeds and is more accurate. In 4/20 runs the row has
+  extra terms that cancel (together <= 0.35% of I11): same function, less clean formula. Do not write "I11
+  alone in every run". The data split is fixed, seeds change training and search.
+- **Contribution supported.** Core Hill result, now robust over seeds.
+
+### Feynman ladder, 5 seeds
+
+- **Result.** Ours 70.6 / 68.7 / 71.6% on L1 / L2 / L3 against PySR alone 42.7 / 23.2 / 43.2 and 74.3% on the
+  original inputs: 88-91% of the loss caused by redundancy is restored. Original inputs: no difference.
+- **Why.** With the right variables ours equals PySR on the original inputs (1132 vs 1144 of 1474), so the
+  remaining gap comes from the 17% of runs where Stage 1-2 do not give exactly those variables.
+- **Honest notes.** The Stage 1 rule and network were changed after seeing L1-L3, so no level is held out. The
+  gap to 74.3% is real on L1 and L2. 74.3% is PySR's own limit under this budget, not a limit of the encoder.
+- **Contribution supported.** Main claim.
+

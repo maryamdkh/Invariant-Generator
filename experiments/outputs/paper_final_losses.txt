@@ -1,0 +1,87 @@
+== L1
+   lost s42 III_4_33   d 4 n 5 n>d  curve {1: 0.1392, 2: 0.0217, 3: 0.0103, 4: 0.0103, 5: 0.0011, 6: 0.0013} snapped True
+   lost s42 II_36_38   d 8 n 6 n<d  curve {1: 0.2049, 2: 0.1335, 3: 0.115, 4: 0.0811, 5: 0.0372, 6: 0.0234, 7: 0.021} snapped True
+   lost s42 I_29_16    d 4 n 3 n<d  curve {1: 0.5323, 2: 0.1919, 3: 0.0071, 4: 0.009} snapped True
+   lost s42 test_12    d 5 n 4 n<d  curve {1: 0.1722, 2: 0.119, 3: 0.0287, 4: 0.0027, 5: 0.0028} snapped True
+   lost s42 test_19    d 6 n 5 n<d  curve {1: 0.2535, 2: 0.1735, 3: 0.1186, 4: 0.0794, 5: 0.0303, 6: 0.0385} snapped True
+   lost s42 test_7     d 5 n 4 n<d  curve {1: 0.1252, 2: 0.0434, 3: 0.0057, 4: 0.004, 5: 0.0038} snapped True
+   lost s43 test_12    d 5 n 4 n<d  curve {1: 0.1724, 2: 0.1188, 3: 0.0285, 4: 0.0027, 5: 0.0028} snapped True
+   lost s43 test_19    d 6 n 5 n<d  curve {1: 0.2557, 2: 0.1754, 3: 0.1176, 4: 0.0794, 5: 0.0278, 6: 0.0272} snapped False
+   lost s43 test_7     d 5 n 4 n<d  curve {1: 0.1175, 2: 0.0366, 3: 0.0048, 4: 0.0035, 5: 0.0033} snapped True
+   lost s44 III_4_33   d 4 n 5 n>d  curve {1: 0.1392, 2: 0.0216, 3: 0.0103, 4: 0.0103, 5: 0.0014, 6: 0.0012} snapped True
+   lost s44 III_8_54   d 3 n None none curve {1: 0.6242, 2: 0.2964, 3: 0.2986, 4: 0.2269, 5: 0.1965} snapped None
+   lost s44 I_15_3x    d 4 n 5 n>d  curve {1: 0.0962, 2: 0.0832, 3: 0.0287, 4: 0.0037, 5: 0.0029, 6: 0.0035} snapped True
+   lost s44 I_48_2     d 3 n 4 n>d  curve {1: 0.1073, 2: 0.0057, 3: 0.0014, 4: 0.0011, 5: 0.0015} snapped True
+   lost s44 test_19    d 6 n 5 n<d  curve {1: 0.2515, 2: 0.1752, 3: 0.1176, 4: 0.0795, 5: 0.0278, 6: 0.0438} snapped False
+   lost s44 test_7     d 5 n 4 n<d  curve {1: 0.1253, 2: 0.0434, 3: 0.0057, 4: 0.0038, 5: 0.0039} snapped True
+   lost s45 I_11_19    d 6 n 7 n>d  curve {1: 0.2222, 2: 0.1786, 3: 0.1294, 4: 0.1119, 5: 0.0825, 6: 0.0808, 7: 0.002, 8: 0.002} snapped False
+   lost s45 test_19    d 6 n 5 n<d  curve {1: 0.2554, 2: 0.1752, 3: 0.1174, 4: 0.0795, 5: 0.03, 6: 0.0433} snapped True
+   lost s45 test_7     d 5 n 4 n<d  curve {1: 0.1176, 2: 0.0366, 3: 0.0048, 4: 0.0036, 5: 0.003} snapped True
+   lost s46 III_8_54   d 3 n None none curve {1: 0.6231, 2: 0.2659, 3: 0.3016, 4: 0.3179, 5: 0.2036} snapped None
+   lost s46 I_48_2     d 3 n 4 n>d  curve {1: 0.1073, 2: 0.0057, 3: 0.0022, 4: 0.001, 5: 0.0015} snapped True
+   lost s46 test_19    d 6 n 5 n<d  curve {1: 0.258, 2: 0.1739, 3: 0.1174, 4: 0.0792, 5: 0.0317, 6: 0.0394} snapped True
+   lost s46 test_7     d 5 n 4 n<d  curve {1: 0.1176, 2: 0.0367, 3: 0.0047, 4: 0.0036, 5: 0.0035} snapped True
+  seeds 43-46: {'eqs': 475, 'old': 336, 'new': 341, 'ceiling': 353, 'old right': 381, 'new right': 391}
+  not right, by equation: {'III_8_54 none': 5, 'III_9_52 n<d': 5, 'II_2_42 n<d': 5, 'I_29_16 n<d': 5, 'I_6_2b n<d': 5, 'I_8_14 n<d': 5, 'I_9_18 n<d': 5, 'test_12 n<d': 5, 'test_19 n<d': 5, 'test_2 n<d': 5, 'test_3 n<d': 5, 'test_5 n<d': 5, 'test_7 n<d': 5, 'III_4_33 n>d': 4, 'test_4 rows': 3, 'test_4 n<d': 2, 'I_30_5 n>d': 2, 'I_48_2 n>d': 2, 'test_20 n>d': 2, 'II_15_4 n>d': 2, 'II_36_38 n<d': 1, 'I_12_2 n>d': 1, 'I_13_12 n>d': 1, 'I_16_6 n>d': 1, 'II_11_3 n>d': 1, 'II_8_31 n>d': 1, 'I_15_3t n>d': 1, 'III_10_19 n>d': 1, 'III_19_51 n>d': 1, 'I_15_3x n>d': 1}
+== L2
+   lost s42 III_8_54   d 3 n None none curve {1: 0.623, 2: 0.2963, 3: 0.2086, 4: 0.3054, 5: 0.2334, 6: 0.2301, 7: 0.3832, 8: 0.2439} snapped None
+   lost s42 II_24_17   d 3 n 4 n>d  curve {1: 0.0894, 2: 0.0274, 3: 0.0017, 4: 0.0013, 5: 0.0015} snapped True
+   lost s42 II_8_7     d 3 n 4 n>d  curve {1: 0.1793, 2: 0.0971, 3: 0.0028, 4: 0.0019, 5: 0.0027} snapped False
+   lost s42 I_15_10    d 3 n 4 n>d  curve {1: 0.1382, 2: 0.0512, 3: 0.002, 4: 0.0014, 5: 0.0017} snapped True
+   lost s42 I_34_8     d 4 n 5 n>d  curve {1: 0.2057, 2: 0.1617, 3: 0.1215, 4: 0.1217, 5: 0.0038, 6: 0.0044} snapped False
+   lost s42 I_48_2     d 3 n 4 n>d  curve {1: 0.1066, 2: 0.0059, 3: 0.0017, 4: 0.0009, 5: 0.0016} snapped True
+   lost s42 I_6_2b     d 3 n 2 n<d  curve {1: 0.4594, 2: 0.0011, 3: 0.0014} snapped True
+   lost s42 test_12    d 5 n 4 n<d  curve {1: 0.1722, 2: 0.1195, 3: 0.0287, 4: 0.0024, 5: 0.0029} snapped True
+   lost s42 test_19    d 6 n 5 n<d  curve {1: 0.2518, 2: 0.1771, 3: 0.125, 4: 0.081, 5: 0.0318, 6: 0.0394} snapped True
+   lost s43 III_8_54   d 3 n None none curve {1: 0.6278, 2: 0.2753, 3: 0.2353, 4: 0.2121, 5: 0.2219, 6: 0.2894, 7: 0.2114, 8: 0.2439} snapped None
+   lost s43 II_36_38   d 8 n 5 n<d  curve {1: 0.2054, 2: 0.1359, 3: 0.1176, 4: 0.0829, 5: 0.0377, 6: 0.0327} snapped True
+   lost s43 I_11_19    d 6 n 7 n>d  curve {1: 0.2208, 2: 0.176, 3: 0.1286, 4: 0.1138, 5: 0.0816, 6: 0.0028, 7: 0.0017, 8: 0.0021} snapped False
+   lost s43 test_12    d 5 n 4 n<d  curve {1: 0.1722, 2: 0.1195, 3: 0.0286, 4: 0.0024, 5: 0.0029} snapped True
+   lost s43 test_19    d 6 n 5 n<d  curve {1: 0.252, 2: 0.176, 3: 0.1245, 4: 0.0825, 5: 0.0288, 6: 0.0383} snapped True
+   lost s43 test_7     d 5 n 4 n<d  curve {1: 0.1175, 2: 0.0369, 3: 0.005, 4: 0.0038, 5: 0.0032} snapped True
+   lost s44 III_4_33   d 4 n 3 n<d  curve {1: 0.1396, 2: 0.0216, 3: 0.0104, 4: 0.0104} snapped True
+   lost s44 III_8_54   d 3 n None none curve {1: 0.6278, 2: 0.2753, 3: 0.3064, 4: 0.2032, 5: 0.1914, 6: 0.24, 7: 0.2114, 8: 0.245} snapped None
+   lost s44 II_34_29a  d 3 n 5 n>d  curve {1: 0.1813, 2: 0.0977, 3: 0.0977, 4: 0.002, 5: 0.0015, 6: 0.0026} snapped False
+   lost s44 II_36_38   d 8 n 6 n<d  curve {1: 0.2054, 2: 0.1363, 3: 0.1176, 4: 0.0828, 5: 0.0371, 6: 0.0239, 7: 0.0211} snapped True
+   lost s44 I_11_19    d 6 n 8 n>d  curve {1: 0.2217, 2: 0.176, 3: 0.1286, 4: 0.1137, 5: 0.0814, 6: 0.1089, 7: 0.0828, 8: 0.0024, 9: 0.0022} snapped False
+   lost s44 I_24_6     d 4 n 5 n>d  curve {1: 0.1226, 2: 0.0893, 3: 0.0558, 4: 0.0032, 5: 0.0024, 6: 0.0029} snapped True
+   lost s44 I_40_1     d 6 n 7 n>d  curve {1: 0.2719, 2: 0.208, 3: 0.1796, 4: 0.1255, 5: 0.1463, 6: 0.1292, 7: 0.0083, 8: 0.0088} snapped False
+   lost s44 I_48_2     d 3 n 4 n>d  curve {1: 0.1067, 2: 0.0058, 3: 0.0022, 4: 0.0016, 5: 0.0015} snapped True
+   lost s44 test_19    d 6 n 5 n<d  curve {1: 0.2523, 2: 0.176, 3: 0.1251, 4: 0.0833, 5: 0.0288, 6: 0.026} snapped True
+   lost s44 test_7     d 5 n 4 n<d  curve {1: 0.1257, 2: 0.0438, 3: 0.0061, 4: 0.0041, 5: 0.0038} snapped True
+   lost s45 III_8_54   d 3 n None none curve {1: 0.6265, 2: 0.2848, 3: 0.1627, 4: 0.1892, 5: 0.1818, 6: 0.2467, 7: 0.2799, 8: 0.245} snapped None
+   lost s45 II_36_38   d 8 n 6 n<d  curve {1: 0.2066, 2: 0.1361, 3: 0.1177, 4: 0.0905, 5: 0.0376, 6: 0.0238, 7: 0.0206} snapped True
+   lost s45 test_19    d 6 n 6 rows curve {1: 0.2515, 2: 0.1783, 3: 0.1251, 4: 0.0842, 5: 0.0975, 6: 0.026, 7: 0.0417} snapped True
+   lost s45 test_7     d 5 n 4 n<d  curve {1: 0.1255, 2: 0.0441, 3: 0.006, 4: 0.0042, 5: 0.0045} snapped True
+   lost s46 III_8_54   d 3 n None none curve {1: 0.6265, 2: 0.2848, 3: 0.3069, 4: 0.3096, 5: 0.1945, 6: 0.331, 7: 0.148, 8: 0.3174} snapped None
+   lost s46 II_36_38   d 8 n 6 n<d  curve {1: 0.2066, 2: 0.1355, 3: 0.1169, 4: 0.0822, 5: 0.0379, 6: 0.0238, 7: 0.0206} snapped True
+   lost s46 I_40_1     d 6 n 7 n>d  curve {1: 0.2706, 2: 0.2089, 3: 0.1798, 4: 0.1698, 5: 0.0667, 6: 0.1458, 7: 0.0087, 8: 0.011} snapped True
+   lost s46 test_14    d 5 n None none curve {1: 0.932, 2: 0.2304, 3: 0.1372, 4: 0.1205, 5: 0.0402, 6: 0.0609, 7: 0.0764, 8: 0.0997, 9: 0.1137, 10: 0.0766, 11: 0.1232, 12: 0.12, 13: 0.1421, 14: 0.1732} snapped None
+   lost s46 test_19    d 6 n 6 rows curve {1: 0.2515, 2: 0.1758, 3: 0.1248, 4: 0.0828, 5: 0.0432, 6: 0.0356, 7: 0.0417} snapped False
+  seeds 43-46: {'eqs': 476, 'old': 308, 'new': 328, 'ceiling': 354, 'old right': 363, 'new right': 388}
+  not right, by equation: {'III_8_54 none': 5, 'III_9_52 n<d': 5, 'I_29_16 n<d': 5, 'I_8_14 n<d': 5, 'I_9_18 n<d': 5, 'test_12 n<d': 5, 'test_2 n<d': 5, 'test_3 n<d': 5, 'test_4 n<d': 5, 'test_5 n<d': 5, 'II_2_42 n<d': 4, 'I_40_1 n>d': 4, 'I_6_2b n<d': 4, 'II_36_38 n<d': 4, 'I_11_19 n>d': 3, 'test_14 none': 3, 'test_19 n<d': 3, 'test_20 none': 3, 'test_7 n<d': 3, 'I_48_2 n>d': 2, 'III_4_33 n<d': 2, 'II_8_31 n>d': 2, 'II_11_28 n>d': 2, 'test_19 rows': 2, 'II_24_17 n>d': 1, 'II_35_18 n>d': 1, 'II_36_38 n>d': 1, 'II_8_7 n>d': 1, 'I_15_10 n>d': 1, 'I_34_8 n>d': 1}
+== L3
+   lost s42 III_4_33   d 4 n 3 n<d  curve {1: 0.1395, 2: 0.0217, 3: 0.0104, 4: 0.0104} snapped True
+   lost s42 II_36_38   d 8 n 6 n<d  curve {1: 0.2055, 2: 0.1333, 3: 0.1159, 4: 0.0825, 5: 0.0373, 6: 0.0242, 7: 0.0218} snapped True
+   lost s42 I_40_1     d 6 n 7 n>d  curve {1: 0.2745, 2: 0.2105, 3: 0.1841, 4: 0.123, 5: 0.1502, 6: 0.1408, 7: 0.0078, 8: 0.0084} snapped True
+   lost s42 test_12    d 5 n 4 n<d  curve {1: 0.1722, 2: 0.1196, 3: 0.0288, 4: 0.0026, 5: 0.0026} snapped True
+   lost s42 test_19    d 6 n 5 n<d  curve {1: 0.2585, 2: 0.1757, 3: 0.1203, 4: 0.0788, 5: 0.0318, 6: 0.0523} snapped True
+   lost s42 test_7     d 5 n 4 n<d  curve {1: 0.1173, 2: 0.0364, 3: 0.0049, 4: 0.0033, 5: 0.003} snapped True
+   lost s43 II_36_38   d 8 n 6 n<d  curve {1: 0.2056, 2: 0.1337, 3: 0.1157, 4: 0.0824, 5: 0.0382, 6: 0.0241, 7: 0.0218} snapped True
+   lost s43 I_24_6     d 4 n 6 n>d  curve {1: 0.1397, 2: 0.0947, 3: 0.0522, 4: 0.0527, 5: 0.0524, 6: 0.0022, 7: 0.0018} snapped True
+   lost s43 test_12    d 5 n 4 n<d  curve {1: 0.1713, 2: 0.1196, 3: 0.0287, 4: 0.0026, 5: 0.0027} snapped True
+   lost s43 test_19    d 6 n 5 n<d  curve {1: 0.2578, 2: 0.1786, 3: 0.1194, 4: 0.0816, 5: 0.0318, 6: 0.0506} snapped True
+   lost s43 test_7     d 5 n 4 n<d  curve {1: 0.1174, 2: 0.0364, 3: 0.0049, 4: 0.0033, 5: 0.0028} snapped True
+   lost s44 III_4_33   d 4 n 5 n>d  curve {1: 0.1396, 2: 0.0216, 3: 0.0104, 4: 0.0016, 5: 0.0012, 6: 0.0011} snapped True
+   lost s44 II_36_38   d 8 n 7 n<d  curve {1: 0.2056, 2: 0.1335, 3: 0.1157, 4: 0.0817, 5: 0.0377, 6: 0.0246, 7: 0.0176, 8: 0.022} snapped True
+   lost s44 test_19    d 6 n 5 n<d  curve {1: 0.2582, 2: 0.171, 3: 0.1157, 4: 0.0785, 5: 0.0351, 6: 0.0444} snapped True
+   lost s44 test_7     d 5 n 4 n<d  curve {1: 0.1167, 2: 0.0364, 3: 0.0047, 4: 0.0033, 5: 0.0029} snapped True
+   lost s45 I_6_2a     d 1 n 2 n>d  curve {1: 0.0002, 2: 0.0001} snapped True
+   lost s45 test_19    d 6 n 5 n<d  curve {1: 0.2562, 2: 0.171, 3: 0.1192, 4: 0.0785, 5: 0.0355, 6: 0.0444} snapped True
+   lost s45 test_7     d 5 n 4 n<d  curve {1: 0.1167, 2: 0.0364, 3: 0.0047, 4: 0.0033, 5: 0.0029} snapped True
+   lost s46 I_29_16    d 4 n 3 n<d  curve {1: 0.5327, 2: 0.1923, 3: 0.0089, 4: 0.0082} snapped True
+   lost s46 I_6_2a     d 1 n 2 n>d  curve {1: 0.0002, 2: 0.0001} snapped True
+   lost s46 test_19    d 6 n 5 n<d  curve {1: 0.2568, 2: 0.1747, 3: 0.1214, 4: 0.0806, 5: 0.0397, 6: 0.0517} snapped True
+   lost s46 test_7     d 5 n 4 n<d  curve {1: 0.1173, 2: 0.0365, 3: 0.0047, 4: 0.0034, 5: 0.0033} snapped True
+  seeds 43-46: {'eqs': 476, 'old': 326, 'new': 340, 'ceiling': 354, 'old right': 372, 'new right': 399}
+  not right, by equation: {'III_8_54 none': 5, 'III_9_52 n<d': 5, 'I_29_16 n<d': 5, 'I_6_2b n<d': 5, 'I_8_14 n<d': 5, 'I_9_18 n<d': 5, 'test_12 n<d': 5, 'test_19 n<d': 5, 'test_3 n<d': 5, 'test_4 n<d': 5, 'test_5 n<d': 5, 'test_7 n<d': 5, 'II_2_42 n<d': 4, 'test_2 n<d': 4, 'II_36_38 n<d': 3, 'test_20 none': 3, 'III_4_33 n>d': 3, 'I_24_6 n>d': 3, 'I_32_5 n>d': 2, 'I_32_17 n>d': 2, 'I_37_4 n>d': 2, 'I_6_2a n>d': 2, 'III_4_33 n<d': 1, 'I_14_4 n>d': 1, 'I_40_1 n>d': 1, 'test_2 rows': 1, 'III_12_43 n>d': 1, 'test_1 n>d': 1, 'test_10 n>d': 1, 'test_20 n>d': 1}

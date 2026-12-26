@@ -3471,3 +3471,35 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   running), ours L1 / L2 / L3 / orig 11096749-11096752 (595 each, 14 at once),
   PySR alone seed 42 orig / L1 / L2 11096753-11096755 (119 each, 6 at once).
   Files after packing: 33,026 / 60,000, expected peak ~52,000.
+
+## 142. PAPER-FINAL scored: yield 5/5 everywhere, L1-L3 at 70.6 / 68.7 / 71.6% (2026-12-26)
+
+- All 2,757 tasks finished; 5 Feynman tasks (jobs 11096749_444, _513,
+  11096750_331, _468, 11096751_567) had state FAILED and passed on a rerun with
+  the same command and seeds. Cause not looked up in the logs.
+- Table `reports/paper_final_results.md`; probes `paper_final_score.py`,
+  `paper_final_yield_rows.py`, `paper_final_losses.py`, outputs of the same
+  names in `experiments/outputs/`.
+- Yield: recovered 5 / 5 on vm25, vm100, hill, rh3 (random start: 3, 4, 5, 2).
+  True Hill tensor in 20 / 20 runs (1 - cos <= 3.7e-7). Row = I11 alone in 16 /
+  20. The other 4 (vm25, vm100, rh3 seed 46; hill seed 43) also carry I2, I6, I7
+  (vm25 also I1, I4, I5) terms that are each large (up to 90% of the I11 term)
+  but cancel: their sum is 0.35 / 0.004 / 0.06 / 0.04% of the I11 term. Reason: a
+  second-order tensor a near the identity makes I6 and I7 copies of I2 (I4, I5
+  of I1). The 1% drop looks at one term at a time, so it cannot see this.
+- Feynman (PySR alone -> ours, original inputs 74.3): orig 74.3 -> 73.9, L1 42.7
+  -> 70.6, L2 23.2 -> 68.7, L3 43.2 -> 71.6. Ours restores 88 / 89 / 91% of what
+  the redundant inputs cost. Gap to the original inputs -3.7 / -5.5 / -2.7
+  points (interval includes 0 only on L3). Forecast was ~71-73: L2 is below it.
+- Same seeds 43-46, old -> new setting: L1 336 -> 341, L2 308 -> 328, L3 326 ->
+  340 (ceiling 353 / 354 / 354); right variables 381 -> 391, 363 -> 388, 372 ->
+  399. L1's +5 is within noise.
+- With the right variables ours = the original inputs: 1132 vs 1144 of 1474.
+- What stays lost: n one too small on test_7 and test_19 (nearly every seed),
+  II_36_38, test_12; III_8_54 (no network fits it); on L2 also n one too large
+  on scattered equations (12 lost runs), where the network at the true n
+  trained worse than at n + 1.
+- Not tuned further: every remaining change would be fitted to these results.
+- Open: GRAD-SUB (entry 140) used the old n and the old reference network, so it
+  no longer matches ours. A rerun with the new n and network is needed before it
+  goes next to these numbers.

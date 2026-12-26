@@ -1,0 +1,20 @@
+vm25  seed 42: 1-cos 1.3e-09  y=c*J1 5.0e-05  y=c*I11 5.0e-05  sum of other terms / I11 term 0.0e+00
+vm25  seed 43: 1-cos 8.3e-10  y=c*J1 2.9e-05  y=c*I11 2.9e-05  sum of other terms / I11 term 0.0e+00
+vm25  seed 44: 1-cos 6.0e-10  y=c*J1 2.7e-05  y=c*I11 2.7e-05  sum of other terms / I11 term 0.0e+00
+vm25  seed 45: 1-cos 2.6e-09  y=c*J1 5.4e-05  y=c*I11 5.4e-05  sum of other terms / I11 term 0.0e+00
+vm25  seed 46: 1-cos 3.7e-07  y=c*J1 2.5e-04  y=c*I11 7.0e-04  sum of other terms / I11 term 3.5e-03  row {'I1': '1 (size 0.018)', 'I2': '-66 (size 0.504)', 'I4': '-2 (size 0.032)', 'I5': '1 (size 0.014)', 'I6': '29 (size 0.207)', 'I7': '45 (size 0.300)', 'I11': '-126 (size 1.000)'}
+vm100 seed 42: 1-cos 1.3e-10  y=c*J1 1.2e-05  y=c*I11 1.2e-05  sum of other terms / I11 term 0.0e+00
+vm100 seed 43: 1-cos 2.1e-11  y=c*J1 4.9e-06  y=c*I11 4.9e-06  sum of other terms / I11 term 0.0e+00
+vm100 seed 44: 1-cos 2.6e-11  y=c*J1 2.6e-06  y=c*I11 2.6e-06  sum of other terms / I11 term 0.0e+00
+vm100 seed 45: 1-cos 1.3e-09  y=c*J1 3.7e-05  y=c*I11 3.7e-05  sum of other terms / I11 term 0.0e+00
+vm100 seed 46: 1-cos 8.0e-10  y=c*J1 4.4e-06  y=c*I11 1.3e-05  sum of other terms / I11 term 4.4e-05  row {'I2': '-2 (size 0.746)', 'I6': '1 (size 0.373)', 'I7': '1 (size 0.373)', 'I11': '-3 (size 1.000)'}
+hill  seed 42: 1-cos 4.3e-11  y=c*J1 3.6e-06  y=c*I11 3.6e-06  sum of other terms / I11 term 0.0e+00
+hill  seed 43: 1-cos 7.8e-09  y=c*J1 2.0e-05  y=c*I11 7.5e-05  sum of other terms / I11 term 3.6e-04  row {'I2': '1 (size 0.895)', 'I6': '-1 (size 0.895)', 'I11': '2 (size 1.000)'}
+hill  seed 44: 1-cos 8.3e-10  y=c*J1 3.5e-05  y=c*I11 3.5e-05  sum of other terms / I11 term 0.0e+00
+hill  seed 45: 1-cos 6.1e-09  y=c*J1 8.5e-05  y=c*I11 8.5e-05  sum of other terms / I11 term 0.0e+00
+hill  seed 46: 1-cos 2.8e-09  y=c*J1 5.9e-05  y=c*I11 5.9e-05  sum of other terms / I11 term 0.0e+00
+rh3   seed 42: 1-cos 1.2e-10  y=c*J1 5.6e-06  y=c*I11 5.6e-06  sum of other terms / I11 term 0.0e+00
+rh3   seed 43: 1-cos 3.5e-10  y=c*J1 1.8e-05  y=c*I11 1.8e-05  sum of other terms / I11 term 0.0e+00
+rh3   seed 44: 1-cos 5.2e-10  y=c*J1 2.2e-05  y=c*I11 2.2e-05  sum of other terms / I11 term 0.0e+00
+rh3   seed 45: 1-cos 7.6e-10  y=c*J1 3.2e-05  y=c*I11 3.2e-05  sum of other terms / I11 term 0.0e+00
+rh3   seed 46: 1-cos 1.4e-08  y=c*J1 5.1e-05  y=c*I11 1.3e-04  sum of other terms / I11 term 5.8e-04  row {'I2': '-2 (size 0.895)', 'I6': '1 (size 0.448)', 'I7': '1 (size 0.448)', 'I11': '-5 (size 1.000)'}
