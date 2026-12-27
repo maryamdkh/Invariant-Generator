@@ -1,0 +1,14 @@
+Recovered (fresh relative L2 < 1e-6) of 119; deterministic apart from the hold-out split
+orig  ANY VARIANT 44 (37.0%)  high degree 18  poly 15 (12.6%)  power law 38 (31.9%)  either 42 (35.3%)  | library median 35, max 220, library > rows: 0  | terms kept when poly recovers: median 1, max 6
+      poly: III_12_43 II_27_18 II_34_2 II_37_1 II_8_31 I_11_19 I_12_1 I_12_5 I_13_4 I_14_3 I_14_4 I_34_27 I_39_1 I_43_31 I_8_14
+      poly misses, median error: 6.5e-02 | near misses (< 1e-5): []
+L1    ANY VARIANT 18 (15.1%)  high degree 18  poly 15 (12.6%)  power law 0 (0.0%)  either 15 (12.6%)  | library median 165, max 1330, library > rows: 0  | terms kept when poly recovers: median 6, max 20
+      poly: III_12_43 II_27_18 II_34_2 II_37_1 II_8_31 I_11_19 I_12_1 I_12_5 I_13_4 I_14_3 I_14_4 I_34_27 I_39_1 I_43_31 I_8_14
+      poly misses, median error: 6.4e-02 | near misses (< 1e-5): []
+L2    ANY VARIANT 16 (13.4%)  high degree 16  poly 15 (12.6%)  power law 0 (0.0%)  either 15 (12.6%)  | library median 455, max 4060, library > rows: 2  | terms kept when poly recovers: median 18, max 54
+      poly: III_12_43 II_27_18 II_34_2 II_37_1 II_8_31 I_11_19 I_12_1 I_12_5 I_13_4 I_14_3 I_14_4 I_34_27 I_39_1 I_43_31 I_8_14
+      poly misses, median error: 7.2e-02 | near misses (< 1e-5): []
+L3    ANY VARIANT 16 (13.4%)  high degree 16  poly 15 (12.6%)  power law 0 (0.0%)  either 15 (12.6%)  | library median 455, max 4060, library > rows: 2  | terms kept when poly recovers: median 6, max 20
+      poly: III_12_43 II_27_18 II_34_2 II_37_1 II_8_31 I_11_19 I_12_1 I_12_5 I_13_4 I_14_3 I_14_4 I_34_27 I_39_1 I_43_31 I_8_14
+      poly misses, median error: 7.2e-02 | near misses (< 1e-5): []
+seconds per task: max 63

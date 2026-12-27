@@ -1424,3 +1424,16 @@ kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows a
   gap to 74.3% is real on L1 and L2. 74.3% is PySR's own limit under this budget, not a limit of the encoder.
 - **Contribution supported.** Main claim.
 
+
+## FEY-D: sparse linear regression on the Feynman ladder (RESEARCH_LOG 143)
+
+- **Result.** 37% on the original inputs, 15 / 13 / 13% on L1 / L2 / L3; ours 74 / 71 / 69 / 72%.
+- **Meaning.** The answer to "why not just use sparse regression?". It only chooses weights for a list of terms
+  fixed in advance, so it works when the answer is a short sum from that list. Hill is such a case (y^2 is a
+  quadratic); most Feynman equations are not (division, roots, sines, exponentials).
+- **Honest notes.** (1) On Hill sparse regression is exact and faster than ours; the paper must say so and must
+  not claim Hill is unsolvable without us. Its 21 coefficients on rh3 can be arranged into the Hill matrix by
+  someone who knows the theory. (2) Counting any of three versions favours the baseline. (3) A library with
+  ratios or sines was not tested. (4) One data split.
+- **Contribution supported.** Main claim: the front end keeps the open-ended search of PySR, which a fixed list
+  does not have.

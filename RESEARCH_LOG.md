@@ -3503,3 +3503,21 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
 - Open: GRAD-SUB (entry 140) used the old n and the old reference network, so it
   no longer matches ours. A rerun with the new n and network is needed before it
   goes next to these numbers.
+
+## 143. FEY-D: sparse linear regression on the Feynman ladder (2026-12-27)
+
+- Goal: the author asked how we differ from sparse regression, which solves every yield surface tested. It had
+  never been run on Feynman.
+- `experiments/probes/fey_sparse_linear.py` (Mac, no PySR, no shared code changed): same library, thresholds and
+  hold-out rule as `run_sparse_linear`; matches it on 3 equations (I_12_1 orig / L1, I_9_18 L2). Two stronger
+  versions added: degree up to 6 (<= 1500 terms) and a power law in log space. Recovered if any version is
+  < 1e-6 on the same fresh samples.
+- Recovered: original 44, L1 18, L2 16, L3 16 of 119 (37.0 / 15.1 / 13.4 / 13.4%); ours 73.9 / 70.6 / 68.7 /
+  71.6%. Degree 3 alone: 15 at every level.
+- Splitting does not hurt the polynomial part (a split polynomial is still a polynomial, with more terms: I_8_14
+  has 6 terms on the original inputs and 42 on L2) but removes the power law: some split parts are negative, so
+  the log cannot be taken, and a product of sums is not a power law.
+- Per equation (`fey_sparse_vs_ours.py`): on L1-L3 ours (>= 3 of 5 seeds) recovers 70 / 68 / 68 equations that
+  sparse regression does not; the reverse is 1 / 1 / 0 (III_10_19, I_13_4).
+- Not tested: libraries with ratios, sines or exponentials (SINDy-PI and similar).
+- Decision: include as a baseline on Feynman and yield. `experiments/runs/FEY-D/`.

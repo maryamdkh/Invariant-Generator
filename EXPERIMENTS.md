@@ -226,7 +226,7 @@ the equation index (about 10 equations per d, 5 seeds).
 | FEY-A | Feynman, original inputs (`data/feynman_all`, 119) | Ours, same frozen config as the L-ladder (`configs/feynman_redundant_linear_knee_signed.toml`) | R | done on Vera | 1 (42) | `9d97a50` | 89/119 vs FEY-B 93; Stage 1 reduces on 15 (ours 4, FEY-B 8; 1 gained I_9_18, 5 lost), no reduction on 104 (= PySR alone) | 27, 101, 103 |
 | FEY-B | Feynman | PySR alone (PySR-paper budget, `configs/feynman_pysr_paper.toml`, 119 equations) | R | done | 1/5 (42) | `bf38ba6` | 93/119 recovered (78.2%; test_9 run on the Mac); same as 15-min budget on common 109 (87 vs 86) | 83, 84 |
 | FEY-C | Feynman | Distillation | R | planned | | | | |
-| FEY-D | Feynman | Sparse linear | o | planned | | | | |
+| FEY-D | Feynman original, L1, L2, L3 (119 each) | Sparse linear (degree 3; degree <= 6; power law; any of them counts) | R | done | 1 split | `039940f`+ | 44 / 18 / 16 / 16 of 119 | 143 |
 | FEY-E | Feynman | PySR + library | o | planned | | | | |
 | FEY-F | Feynman | Structure recovery (n vs true groups) | R | blocked (FEY-A) (old: 93/102, 8/8) | | | | 27 |
 | FEY-G | Feynman | PySR select_k_features | o | dropped (author, 2026-12-04) | | | not run: it keeps or drops whole columns, so it cannot undo the split variables of L1/L2, and on L3 dropping the distractors at best returns PySR to L1 (54) | 108 |

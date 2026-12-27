@@ -156,6 +156,9 @@ surfaces, true tensor 20/20; ours L1 / L2 / L3 70.6 / 68.7 / 71.6% vs PySR alone
 42.7 / 23.2 / 43.2, original inputs 74.3. These are the paper's numbers. OPEN:
 GRAD-SUB must be rerun with the new n and network.
 
+FEY-D (entry 143, 2026-12-27): sparse linear regression on the ladder, any of three versions: 44 / 18 / 16 / 16
+of 119 (ours 73.9 / 70.6 / 68.7 / 71.6%). It solves the Hill surfaces exactly; say so in the paper.
+
 ## Next steps (agreed)
 
 1. Done: LLM-SRBench 5 seeds (entry 32).

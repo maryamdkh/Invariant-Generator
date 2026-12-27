@@ -1,0 +1,4 @@
+orig: sparse 44; of these ours recovers in >= 3 of 5 seeds 42; ours >= 3 of 5 and sparse not 45; sparse only (ours < 3): [('III_10_19', 0), ('I_13_4', 2)]
+L1: sparse 18; of these ours recovers in >= 3 of 5 seeds 17; ours >= 3 of 5 and sparse not 70; sparse only (ours < 3): [('III_10_19', 0)]
+L2: sparse 16; of these ours recovers in >= 3 of 5 seeds 15; ours >= 3 of 5 and sparse not 68; sparse only (ours < 3): [('I_13_4', 2)]
+L3: sparse 16; of these ours recovers in >= 3 of 5 seeds 16; ours >= 3 of 5 and sparse not 68; sparse only (ours < 3): []
