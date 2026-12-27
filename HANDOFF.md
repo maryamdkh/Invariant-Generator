@@ -159,6 +159,10 @@ GRAD-SUB must be rerun with the new n and network.
 FEY-D (entry 143, 2026-12-27): sparse linear regression on the ladder, any of three versions: 44 / 18 / 16 / 16
 of 119 (ours 73.9 / 70.6 / 68.7 / 71.6%). It solves the Hill surfaces exactly; say so in the paper.
 
+GRAD-FINAL (entry 144): gradient baseline at the final setting, 1824 tasks, seeds 42-46, prepared for Vera
+(`cluster/grad_final.sh`, steps in `cluster/README.md`); the author submits. PCA with the true n finds the needed
+variables on 0 / 367 problems, so no PCA + PySR run.
+
 ## Next steps (agreed)
 
 1. Done: LLM-SRBench 5 seeds (entry 32).

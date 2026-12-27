@@ -3521,3 +3521,19 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   sparse regression does not; the reverse is 1 / 1 / 0 (III_10_19, I_13_4).
 - Not tested: libraries with ratios, sines or exponentials (SINDy-PI and similar).
 - Decision: include as a baseline on Feynman and yield. `experiments/runs/FEY-D/`.
+
+## 144. PCA cannot find the right variables; GRAD-FINAL prepared (2026-12-27)
+
+- Author's questions: is ours just sparse regression + PySR, and why not PCA + PySR.
+- PCA-SUB (`experiments/probes/pca_subspace.py`, Mac, no network, no PySR): PCA of the inputs is given the true
+  n. Its top n components contain the needed variables on 0 / 10 original, 0 / 119 L1, 0 / 119 L2, 0 / 119 L3
+  problems (n < inputs), plain or standardized; the bottom n: also 0. The top n explain a median 25 / 18 / 24% of
+  the worst needed variable on L1 / L2 / L3. Holding all of them exactly needs all components, i.e. no
+  reduction. Stresses (vm25, vm100, hill, rh3): every component has 13-24% of the variance, nothing to drop.
+- Reason: PCA never sees y. On L1 (w = x - z) the largest spread is along w - z, which y does not depend on.
+- No PCA + PySR run: without the right variables an exact formula (1e-6) is not available to PySR.
+- The text of Cranmer 2020 (ar5iv 2006.11287, searched) does not mention PCA; it uses a bottleneck, L1 or KL.
+- GRAD-FINAL (replaces GRAD-SUB): `grad_subspace.py --final` = final config, one result file per task;
+  `experiments/probes/grad_final_make.py` -> `cluster/tasks_grad_final.txt`, 1824 tasks (every run ours reduces,
+  its n, seeds 42-46; L1 589, L2 584, L3 587, orig 64); `cluster/grad_final.sh` pack | run | check. The script
+  was dry-run with fake SLURM commands. No shared code changed.

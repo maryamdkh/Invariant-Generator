@@ -1437,3 +1437,14 @@ kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows a
   ratios or sines was not tested. (4) One data split.
 - **Contribution supported.** Main claim: the front end keeps the open-ended search of PySR, which a fixed list
   does not have.
+
+## PCA-SUB: why not PCA + PySR? (RESEARCH_LOG 144)
+
+- **Result.** Given the true n, PCA keeps the needed variables on 0 of 367 redundant problems (original, L1-L3).
+  On the yield stresses all six components have similar variance, so there is nothing to drop.
+- **Meaning.** PCA keeps the directions in which the INPUTS vary most and never looks at y. The needed direction is
+  the one y depends on. A PCA row is readable, but it is the wrong combination.
+- **Honest notes.** (1) Checked on the subspace, not by running PySR. (2) How the parts vary follows from how we
+  split x; on other data PCA can happen to match, but nothing in it aims at y. (3) Our own supervised version of
+  this idea is the gradient baseline (GRAD-FINAL), which is the fair competitor.
+- **Contribution supported.** Main claim: the reduction must be learned from y.

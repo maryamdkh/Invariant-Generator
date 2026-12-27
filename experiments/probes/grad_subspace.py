@@ -12,6 +12,13 @@ One task = "LEVEL EQUATION N" from cluster/tasks_gradsub.txt
 results/gradsub/<level>/<equation>/result.json and keeps only small files.
 
     uv run python experiments/probes/grad_subspace.py L1 feynman_I_12_1 2
+
+GRAD-FINAL (RESEARCH_LOG 144): the same at the paper's final setting, 5 seeds, ours' n of
+the same seed (cluster/tasks_grad_final.txt, cluster/grad_final.sh). With --final the config is
+configs/paper/final/feynman.toml and each task leaves one file,
+results/grad_final/seed<S>/<level>/<equation>.json (Vera file quota).
+
+    uv run python experiments/probes/grad_subspace.py L1 feynman_I_12_1 2 --seed 42 --final
 """
 from __future__ import annotations
 
@@ -30,8 +37,15 @@ sys.path.insert(0, str(Path(__file__).parent))
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "gradsub"
 CONFIG = "configs/feynman_redundant_linear_knee_signed_gate.toml"
+FINAL_CONFIG = "configs/paper/final/feynman.toml"
 DATA = {"orig": "data/feynman_all", "L1": "data/feynman_redundant/L1",
         "L2": "data/feynman_redundant/L2", "L3": "data/feynman_redundant/L3"}
+
+
+def out_dir(args: argparse.Namespace) -> Path:
+    if args.final:
+        return ROOT / "results" / "grad_final" / f"seed{args.seed}" / args.level / args.equation
+    return OUT / args.level / args.equation
 
 
 def run(level: str, eq: str, n: int, args: argparse.Namespace) -> dict:
@@ -53,9 +67,10 @@ def run(level: str, eq: str, n: int, args: argparse.Namespace) -> dict:
 
     data_dir = ROOT / DATA[level]
     entry = {e["equation_id"]: e for e in json.loads((data_dir / "manifest.json").read_text())}[eq]
-    out = OUT / level / eq
+    out = out_dir(args)
     work = out / "work"
-    base = load_config(ROOT / CONFIG)
+    config_path = FINAL_CONFIG if args.final else CONFIG
+    base = load_config(ROOT / config_path)
     base.data.data_dir = data_dir
     base.train.seed = args.seed
     base.symbolic.random_state = args.seed
@@ -65,7 +80,7 @@ def run(level: str, eq: str, n: int, args: argparse.Namespace) -> dict:
         base.train.epochs = args.epochs
         base.sparsification.masked_refit_epochs = args.epochs
     result: dict = {"level": level, "equation_id": eq, "n": n, "formula": entry.get("formula"),
-                    "config": CONFIG, "seed": args.seed, "pysr_timeout_hours": base.symbolic.timeout_hours}
+                    "config": config_path, "seed": args.seed, "pysr_timeout_hours": base.symbolic.timeout_hours}
 
     # Reference and Stage 1 target exactly as ours (choose_stage1_target, then the reference).
     config = problem_config(base, entry, results_dir=work)
@@ -142,8 +157,9 @@ def main() -> None:
     p.add_argument("--pysr-hours", type=float, default=None, help="Smoke tests only.")
     p.add_argument("--stage2-only", action="store_true")
     p.add_argument("--keep-work", action="store_true")
+    p.add_argument("--final", action="store_true", help="GRAD-FINAL: the paper's final setting.")
     args = p.parse_args()
-    out = OUT / args.level / args.equation
+    out = out_dir(args)
     shutil.rmtree(out / "work", ignore_errors=True)  # a rerun after a crash starts clean
     started = time.perf_counter()
     result = run(args.level, args.equation, args.n, args)
@@ -151,7 +167,15 @@ def main() -> None:
     if args.epochs or args.stage2_only or args.pysr_hours is not None:
         result["smoke"] = True
     out.mkdir(parents=True, exist_ok=True)
-    (out / "result.json").write_text(json.dumps(result, indent=1, default=str))
+    text = json.dumps(result, indent=1, default=str)
+    if args.final:
+        done = out.with_name(out.name + ".json")
+        done.with_suffix(".tmp").write_text(text)
+        done.with_suffix(".tmp").replace(done)  # never a half-written result
+        if not args.keep_work:
+            shutil.rmtree(out, ignore_errors=True)
+    else:
+        (out / "result.json").write_text(text)
     if not args.keep_work:
         shutil.rmtree(out / "work", ignore_errors=True)  # Vera file quota: keep only small files
     print(f"{args.level} {args.equation} n={args.n}: snapped {result.get('snapped')} "

@@ -340,3 +340,18 @@ only unfinished tasks are submitted. Results on the Mac:
 
     rsync -av --exclude '*.pt' --exclude '*.pkl' <user>@vera2.c3se.chalmers.se:~/Invariant-Generator/results/feynman_benchmark/ results/feynman_benchmark/
     rsync -av <user>@vera2.c3se.chalmers.se:~/Invariant-Generator/results/yield_benchmark/paper_final_a results/yield_benchmark/
+
+## GRAD-FINAL: gradient baseline at the final setting (RESEARCH_LOG 144, Vera CPU)
+
+Ours with the trained encoder replaced by the gradient directions of a normal network, same n, seeds 42-46
+(1824 tasks). On Vera, with an empty queue:
+
+    git pull
+    bash cluster/grad_final.sh pack    # zip PAPER-FINAL results (all on the Mac) to free files
+    bash cluster/grad_final.sh run     # submit; after a crash wait for an empty queue and run it again
+    bash cluster/grad_final.sh check   # finished / not finished
+
+After `pack`, `paper_final.sh check` reports everything as unfinished: ignore it and do not resubmit. Results on
+the Mac:
+
+    rsync -av <user>@vera2.c3se.chalmers.se:~/Invariant-Generator/results/grad_final results/

@@ -267,6 +267,8 @@ Data `data/feynman_redundant/{L1,L2,L3}` (`scripts/prepare_redundant_feynman.py`
 | PAPER-YIELD | vm25, vm100, hill, rh3 | Paper's final setting: unified Stage 1 rule, 3 restarts, snap Stage 2, PySR 1 h (`configs/paper/yield/`); ours seeds 42-46, PySR alone 43-46 | R | done; ours replaced by PAPER-FINAL | 5 (42-46) | ours vm25 3/5, vm100 4/5, hill 5/5, rh3 2/5; PySR alone 4/4, 4/4, 0/4, 0/4 | | 138-140 |
 | GRAD-SUB | Feynman, the 322 equations ours reduces (seed 42) | Gradient-subspace front end: reference-gradient top-n rows at ours' n, snap, PySR 1 h (`experiments/probes/grad_subspace.py`) | R | done; needs a rerun at the PAPER-FINAL n and network | 1 (42) | 236/322, ties with ours (old setting) | | 138-140 |
 | PAPER-FINAL | Feynman ladder orig, L1, L2, L3; vm25, vm100, hill, rh3 | Ours with one setting for all data: [256]*3, equal start, threshold cap 0.04 instead of the gate, snap + 1% term drop (`configs/paper/final/`, `cluster/paper_final.sh`); PySR alone seed 42 orig / L1 / L2 rerun on Vera | R | done | 5 (42-46) | yield 5/5 on all four; orig 74.3 -> 73.9%, L1 42.7 -> 70.6, L2 23.2 -> 68.7, L3 43.2 -> 71.6 | original inputs 74.3% | 141-142 |
+| PCA-SUB | Feynman ladder (n < inputs), yield stresses | Does PCA with the true n keep the needed variables? (`experiments/probes/pca_subspace.py`, no PySR) | R | done | - | 0 / 367 problems | | 144 |
+| GRAD-FINAL | Feynman ladder, every run ours reduces (1824) | Gradient directions instead of the trained encoder, final setting, ours' n (`cluster/grad_final.sh`) | R | prepared for Vera | 5 (42-46) | replaces GRAD-SUB | | 144 |
 
 ### 6. Noise robustness
 

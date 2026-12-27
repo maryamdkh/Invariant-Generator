@@ -1,0 +1,25 @@
+orig: 10 problems with n < inputs; components needed = all inputs in 10
+   top                    right variables   0/10  smallest sin 0.05  explained: median 0.11, best 1.00
+   top, standardized      right variables   0/10  smallest sin 0.60  explained: median 0.28, best 0.65
+   bottom                 right variables   0/10  smallest sin 0.52  explained: median 0.24, best 0.72
+   bottom, standardized   right variables   0/10  smallest sin 0.62  explained: median 0.04, best 0.60
+L1: 119 problems with n < inputs; components needed = all inputs in 119
+   top                    right variables   0/119  smallest sin 0.97  explained: median 0.25, best 0.28
+   top, standardized      right variables   0/119  smallest sin 0.99  explained: median 0.12, best 0.15
+   bottom                 right variables   0/119  smallest sin 0.23  explained: median 0.69, best 0.73
+   bottom, standardized   right variables   0/119  smallest sin 0.17  explained: median 0.83, best 0.86
+L2: 119 problems with n < inputs; components needed = all inputs in 119
+   top                    right variables   0/119  smallest sin 0.99  explained: median 0.18, best 0.22
+   top, standardized      right variables   0/119  smallest sin 0.91  explained: median 0.07, best 0.10
+   bottom                 right variables   0/119  smallest sin 0.14  explained: median 0.75, best 0.79
+   bottom, standardized   right variables   0/119  smallest sin 0.09  explained: median 0.88, best 0.91
+L3: 119 problems with n < inputs; components needed = all inputs in 119
+   top                    right variables   0/119  smallest sin 0.97  explained: median 0.24, best 0.28
+   top, standardized      right variables   0/119  smallest sin 0.99  explained: median 0.12, best 0.15
+   bottom                 right variables   0/119  smallest sin 0.23  explained: median 0.69, best 0.73
+   bottom, standardized   right variables   0/119  smallest sin 0.17  explained: median 0.83, best 0.86
+Yield, 6 stresses: share of variance per principal component
+   vm25   [stress, 1000 rows] [0.236 0.163 0.162 0.152 0.145 0.142]
+   vm100  [stress, 1000 rows] [0.236 0.163 0.162 0.152 0.145 0.142]
+   hill   [stress, 1000 rows] [0.237 0.174 0.157 0.151 0.147 0.133]
+   rh3    [stress, 1000 rows] [0.236 0.171 0.164 0.153 0.143 0.132]
