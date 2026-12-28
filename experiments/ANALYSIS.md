@@ -1463,6 +1463,7 @@ kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows a
 - **Honest notes.** (1) The n comparison uses only runs ours reduces, which favours ours. (2) Ours already starts
   its first restart from these gradient directions, so the two are related by design. (3) PySR on the 5 gradient
   directions of hill and rh3 has not been run; the formula there is close to a sum of 5 squares, so it might do
-  better than PySR on the raw stresses.
+  better than PySR on the raw stresses. The 5 squares alone leave about 1% error on hill and rh3 (log 146), 30 times
+  the recovery threshold, so an exact recovery is unlikely.
 - **Contribution supported.** Main claim (reduce first, then search). Not supported: "a trained encoder is needed"
   on linear redundancy.

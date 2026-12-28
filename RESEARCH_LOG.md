@@ -3558,3 +3558,11 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   share 0 on vm, 3.6-3.7% on hill and rh3), so a failure of PySR there must not be assumed.
 - Decision: report it as an ablation ("ours without encoder training"). Do not claim that encoder training is
   needed on Feynman.
+
+## 146. Hill in the 5 gradient directions: the short formula is not enough (2026-12-28)
+
+- Follow-up to the open point of entry 145. `experiments/probes/grad_yield_five.py`, exact slopes from the data's
+  quadratic form, no network, no PySR.
+- Best "square root of 5 weighted squares" in those directions: error 9.5e-3 on hill, 1.0e-2 on rh3 (vm25: exact).
+  Recovery needs 3.2e-4, so the 10 small cross terms are needed too: 15 terms (raw stresses: hill 9, rh3 21).
+- Expectation: PySR (maxsize 40) gets to about 1% but does not recover hill or rh3 from the 5 variables. Not run.

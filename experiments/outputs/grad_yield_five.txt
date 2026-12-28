@@ -1,0 +1,3 @@
+vm25 raw quadratic terms >1e-6: 9 | 5 squares only, error 7.9e-16 | 15 terms, error 7.5e-16 | cross terms: [0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+hill raw quadratic terms >1e-6: 9 | 5 squares only, error 9.5e-03 | 15 terms, error 8.8e-16 | cross terms: [0.069 0.029 0.024 0.023 0.012 0.01  0.008 0.008 0.006 0.001]
+rh3 raw quadratic terms >1e-6: 21 | 5 squares only, error 1.0e-02 | 15 terms, error 1.6e-15 | cross terms: [0.043 0.038 0.036 0.032 0.024 0.021 0.02  0.018 0.014 0.007]
