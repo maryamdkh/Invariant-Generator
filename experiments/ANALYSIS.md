@@ -1448,3 +1448,21 @@ kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows a
   split x; on other data PCA can happen to match, but nothing in it aims at y. (3) Our own supervised version of
   this idea is the gradient baseline (GRAD-FINAL), which is the fair competitor.
 - **Contribution supported.** Main claim: the reduction must be learned from y.
+
+## GRAD-FINAL: is training the encoder needed? (RESEARCH_LOG 145)
+
+- **Result.** Gradient directions + our n + our snap + PySR: 72.9 / 69.2 / 71.1% on L1 / L2 / L3; ours 70.6 / 68.7 /
+  71.6%; PySR alone 42.7 / 23.2 / 43.2%. Every interval of the difference includes 0. Five seeds.
+- **Meaning.** Both find the same variables (exact rows in 1612 vs 1607 of 1760 runs). The gain on Feynman comes
+  from handing PySR the right few variables, not from how the encoder was trained. This supports the front-end
+  idea and rules out a claim about encoder training.
+- **How to present it.** An ablation of ours, not an outside method: it uses our n, snap and Stage 3. Name the
+  gradient step "active subspaces" and cite it.
+- **What remains ours.** (1) n: our sweep is right on 92%, the slopes alone on 85%. (2) Yield: linear combinations
+  of the stresses need 5 variables (exact rank), ours needs 1, because it also learns the tensor.
+- **Honest notes.** (1) The n comparison uses only runs ours reduces, which favours ours. (2) Ours already starts
+  its first restart from these gradient directions, so the two are related by design. (3) PySR on the 5 gradient
+  directions of hill and rh3 has not been run; the formula there is close to a sum of 5 squares, so it might do
+  better than PySR on the raw stresses.
+- **Contribution supported.** Main claim (reduce first, then search). Not supported: "a trained encoder is needed"
+  on linear redundancy.

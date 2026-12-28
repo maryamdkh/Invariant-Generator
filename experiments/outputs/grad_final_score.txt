@@ -1,0 +1,8 @@
+orig: alone 74.3 +- 2.7%  gradient 74.3 +- 2.4%  ours 73.9 +- 1.8%  ours - gradient -0.3 [-1.0, +0.3]
+    same PySR inputs 36: ours 21, gradient 22 | different inputs 28: ours 11, gradient 12 | gradient rows exactly right 52
+L1: alone 42.7 +- 5.5%  gradient 72.9 +- 1.4%  ours 70.6 +- 2.7%  ours - gradient -2.4 [-5.0, +0.3]
+    same PySR inputs 517: ours 385, gradient 397 | different inputs 72: ours 31, gradient 33 | gradient rows exactly right 538
+L2: alone 23.2 +- 1.9%  gradient 69.2 +- 2.4%  ours 68.7 +- 2.7%  ours - gradient -0.5 [-3.4, +2.5]
+    same PySR inputs 509: ours 382, gradient 390 | different inputs 75: ours 27, gradient 22 | gradient rows exactly right 528
+L3: alone 43.2 +- 1.1%  gradient 71.1 +- 1.4%  ours 71.6 +- 1.4%  ours - gradient +0.5 [-2.4, +3.2]
+    same PySR inputs 531: ours 398, gradient 393 | different inputs 56: ours 23, gradient 25 | gradient rows exactly right 541

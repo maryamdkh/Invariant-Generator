@@ -3537,3 +3537,24 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   `experiments/probes/grad_final_make.py` -> `cluster/tasks_grad_final.txt`, 1824 tasks (every run ours reduces,
   its n, seeds 42-46; L1 589, L2 584, L3 587, orig 64); `cluster/grad_final.sh` pack | run | check. The script
   was dry-run with fake SLURM commands. No shared code changed.
+
+## 145. GRAD-FINAL scored: the gradient baseline ties with ours on Feynman (2026-12-28)
+
+- 1824 / 1824 results from Vera (1 task crashed in Julia and was rerun). `grad_final_score.py`; independent recount and
+  two extra checks in `experiments/probes/grad_final_checks.py`; outputs of the same names in
+  `experiments/outputs/`. No shared code changed.
+- What it is: ours with the encoder training removed. Encoder rows = top directions of a normal network's slopes
+  (known as active subspaces); OUR n, OUR snap and the same PySR step.
+- Recovered, PySR alone / gradient / ours: orig 74.3 / 74.3 / 73.9, L1 42.7 / 72.9 / 70.6, L2 23.2 / 69.2 / 68.7,
+  L3 43.2 / 71.1 / 71.6%. Ours - gradient: -0.3 [-1.0, +0.3], -2.4 [-5.0, +0.3], -0.5 [-3.4, +2.5], +0.5 [-2.4, +3.2].
+  A tie at every level.
+- Exact rows when reduced (L1 / L2 / L3): ours 538 / 531 / 543, gradient 538 / 528 / 541, of 589 / 584 / 587 runs.
+  Where PySR gets the same inputs (1557 runs on L1-L3) ours recovers 1165, gradient 1180: search noise.
+- n from the slopes alone, right on L1-L3 (1760 runs ours reduces, which favours ours): our sweep 1614 (92%),
+  largest gap 1490 (85%), best single cutoff chosen with the answers known 1480 (84%).
+- Yield, exact algebra on the data (y^2 = s'Ms fits to 1e-14): M has rank 5 on vm25, vm100, hill, rh3. So linear
+  combinations of the 6 stresses cannot go below 5 variables; ours gives PySR 1 (I11 with a learned tensor).
+  Not tested: PySR on those 5 directions. In them y^2 is close to a weighted sum of 5 squares (off-diagonal
+  share 0 on vm, 3.6-3.7% on hill and rh3), so a failure of PySR there must not be assumed.
+- Decision: report it as an ablation ("ours without encoder training"). Do not claim that encoder training is
+  needed on Feynman.

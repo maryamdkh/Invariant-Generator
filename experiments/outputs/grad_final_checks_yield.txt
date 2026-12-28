@@ -1,0 +1,6 @@
+
+== 3. Yield: how far can linear combinations of the stresses go?
+vm25: target 1 (points lie on the yield surface): quadratic fit error 4.8e-15; eigenvalues of M [1. 1. 1. 1. 1. 0.]; rank 5; gradient spectrum [1.     0.9977 0.965  0.9394 0.9332 0.    ]; off-diagonal share 0.000
+vm100: target 1 (points lie on the yield surface): quadratic fit error 4.8e-15; eigenvalues of M [1. 1. 1. 1. 1. 0.]; rank 5; gradient spectrum [1.     0.9977 0.965  0.9394 0.9332 0.    ]; off-diagonal share 0.000
+hill: target 1 (points lie on the yield surface): quadratic fit error 1.1e-14; eigenvalues of M [1.      0.79297 0.65742 0.59766 0.53789 0.     ]; rank 5; gradient spectrum [1.     0.8392 0.7325 0.6837 0.6534 0.    ]; off-diagonal share 0.036
+rh3: target 1 (points lie on the yield surface): quadratic fit error 1.2e-15; eigenvalues of M [1.      0.79297 0.65742 0.59766 0.53789 0.     ]; rank 5; gradient spectrum [1.     0.8633 0.7713 0.6925 0.6549 0.    ]; off-diagonal share 0.037

@@ -1,0 +1,15 @@
+== 1. Recount on the runs ours reduces
+orig runs 64: ours 32, gradient 34 | per seed ours [7, 6, 6, 7, 6] gradient [7, 6, 6, 7, 8]
+     n is the true n 52; rows exactly right: ours 52, gradient 52, both 52
+L1   runs 589: ours 416, gradient 430 | per seed ours [78, 87, 84, 83, 84] gradient [88, 87, 86, 85, 84]
+     n is the true n 538; rows exactly right: ours 538, gradient 538, both 538
+L2   runs 584: ours 409, gradient 412 | per seed ours [81, 84, 78, 80, 86] gradient [83, 86, 79, 84, 80]
+     n is the true n 533; rows exactly right: ours 531, gradient 528, both 528
+L3   runs 587: ours 421, gradient 418 | per seed ours [85, 83, 85, 82, 86] gradient [83, 85, 84, 81, 85]
+     n is the true n 543; rows exactly right: ours 543, gradient 541, both 541
+
+== 2. n from the slopes alone
+orig 64 runs, right n: ours 52, largest gap 51, best cutoff (1.2e-02) 53
+L1   589 runs, right n: ours 538, largest gap 522, best cutoff (1.2e-02) 499
+L2   584 runs, right n: ours 533, largest gap 485, best cutoff (1.2e-02) 493
+L3   587 runs, right n: ours 543, largest gap 483, best cutoff (1.2e-02) 488

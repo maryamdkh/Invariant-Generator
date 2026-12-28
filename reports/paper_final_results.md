@@ -32,3 +32,18 @@ the original inputs 1144 of the same equation-seeds.
 
 Old setting vs new, same seeds 43-46: L1 336 -> 341 of 475, L2 308 -> 328 of 476, L3 326 -> 340 of 476
 (PySR on the original inputs 353 / 354 / 354).
+
+## Ablation: ours without encoder training (GRAD-FINAL, scored 2026-12-28)
+
+Encoder rows read off the slopes of a normal network (active subspaces) instead of trained; same n, snap and PySR as ours.
+Sources: `experiments/outputs/grad_final_score.txt`, `grad_final_checks_feynman.txt`, `grad_final_checks_yield.txt`.
+
+| Level | PySR alone | Without encoder training | Ours | Ours minus ablation (95% interval) |
+|---|---|---|---|---|
+| Original | 74.3% | 74.3 +- 2.4% | 73.9 +- 1.8% | -0.3 (-1.0 to +0.3) |
+| L1 | 42.7% | 72.9 +- 1.4% | 70.6 +- 2.7% | -2.4 (-5.0 to +0.3) |
+| L2 | 23.2% | 69.2 +- 2.4% | 68.7 +- 2.7% | -0.5 (-3.4 to +2.5) |
+| L3 | 43.2% | 71.1 +- 1.4% | 71.6 +- 1.4% | +0.5 (-2.4 to +3.2) |
+
+Right n on L1-L3 (1760 runs ours reduces): our sweep 92%, largest gap in the slopes 85%.
+Yield: linear combinations of the 6 stresses need at least 5 variables on all four surfaces; ours uses 1.
