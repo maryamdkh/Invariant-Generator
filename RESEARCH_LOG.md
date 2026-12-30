@@ -3573,7 +3573,7 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   `results/yield_benchmark/paper_final_d/`), relative L2 on fresh states: vm25 2.9e-11 (9 terms), vm100 2.9e-11 (9),
   hill 3.8e-11 (9), rh3 3.4e-11 (21); 0.08 s each. vm100 was the missing case.
 - Final runs, unit-norm A vs true tensor, 5 seeds: hill and rh3 1 - cos <= 1.4e-8, entries within 8e-5, eigenvalues
-  within 1.2e-4; vm25 and vm100 1 - cos <= 3.7e-7, entries within 3e-4.
+  within about 1e-4; vm25 and vm100 1 - cos <= 3.7e-7, entries within 3e-4.
 - Corrections to the draft: PySR alone on rh3 does find some cross terms (seeds 43-46); yield data are 6,000 samples
   (5,400 training, 600 held out), not 5,000. The supplement still has the old settings.
 - Figure 2 from the final runs: `experiments/probes/plot_tensor_alignment_final.py` ->
