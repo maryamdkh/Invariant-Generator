@@ -1467,3 +1467,10 @@ kept if the refit stays within 2x of the unrounded rows, else the Stage 1 rows a
   the recovery threshold, so an exact recovery is unlikely.
 - **Contribution supported.** Main claim (reduce first, then search). Not supported: "a trained encoder is needed"
   on linear redundancy.
+
+## Stage 1 ablation at the final setting (RESEARCH_LOG 148)
+
+- **Result.** Right n on 437 of 476 equations; 402 without test 4, 367 without test 3, 338 with one fixed tolerance.
+- **Meaning.** Both tests are needed: without either one, Stage 1 stops too early and merges needed variables.
+- **Honest notes.** One seed, replay only (right n, not recovery); the constants were chosen on this ladder.
+- **Contribution supported.** The choice of n is a real part of the method.

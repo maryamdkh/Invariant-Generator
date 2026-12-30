@@ -3578,3 +3578,15 @@ scored by `scripts/score_noisy_benchmark.py`, `noisy_scores.json`):
   (5,400 training, 600 held out), not 5,000. The supplement still has the old settings.
 - Figure 2 from the final runs: `experiments/probes/plot_tensor_alignment_final.py` ->
   `paper/ijcai27/figures/tensor_alignment_final.pdf`.
+
+## 148. One ablation table for section 5.3 (2026-12-30)
+
+- `experiments/probes/paper_ablation_table.py` -> `experiments/outputs/paper_ablation_table.txt`: Stage 1 variants at
+  the final setting, replayed on the saved full sweeps (seed 42, no training). Right n of 119, orig / L1 / L2 / L3:
+  ours 117 / 108 / 103 / 109 (437 of 476); without test 4 (one more variable) 116 / 101 / 91 / 94 (402); without
+  test 3 (reference) 99 / 91 / 88 / 89 (367); without the 0.04 cap 117 / 106 / 99 / 106 (428); one fixed tolerance
+  (0.02, chosen on L1 dev) 103 / 89 / 70 / 76 (338), best per level in hindsight 358; [64, 64] 421.
+- Dropping a test makes n too small: 58 and 101 of 476, against 12 for ours.
+- Plan for the paper: main text = encoder training (GRAD-FINAL) + the Stage 1 tests in one table; decoder size, r,
+  kappa and the cap go to the supplement.
+- Caveats: one seed; the constants of our rule were chosen on this ladder. No ablation of Stage 2 exists.

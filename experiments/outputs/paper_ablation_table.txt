@@ -1,0 +1,7 @@
+ours                                             orig 117/119 L1 108/119 L2 103/119 L3 109/119 | total 437 | too small 12 too large 17 none 10 unknown 0
+without test 4                                   orig 116/119 L1 101/119 L2 91/119 L3 94/119 | total 402 | too small 58 too large 6 none 10 unknown 0
+without test 3                                   orig 99/119 L1 91/119 L2 88/119 L3 89/119 | total 367 | too small 101 too large 8 none 0 unknown 0
+without the 0.04 cap                             orig 117/119 L1 106/119 L2 99/119 L3 106/119 | total 428 | too small 33 too large 15 none 0 unknown 0
+one fixed tolerance (0.019953, chosen on L1 dev) orig 103/119 L1 89/119 L2 70/119 L3 76/119 | total 338 | too small 59 too large 3 none 76 unknown 0
+[64, 64] decoder                                 orig 114/119 L1 102/119 L2 100/119 L3 105/119 | total 421 | too small 8 too large 18 none 29 unknown 0
+best tolerance per level in hindsight: [113, 89, 75, 81] 358 ['0.002512..0.00631', '0.019953', '0.039811', '0.025119..0.031623']
